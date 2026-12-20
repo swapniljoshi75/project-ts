@@ -2,22 +2,22 @@
  * Sample items hung on the landing-page wall. Purely decorative: they show new
  * visitors what a wall can hold (photos, polaroids, paintings, quotes, tickets).
  *
- * Items are laid out as a staggered masonry in a fixed 1440 × 900 "wall space",
- * which is scaled to cover the screen. Every item appears once.
+ * Items are laid out as a staggered masonry, one column per 180px of a wall
+ * that is 900px tall and scaled to the screen height. Wider screens get extra
+ * columns at the sides. Every item appears once.
  * Image credits: public/wall/CREDITS.md.
  */
 
 const photo = (name) => `/wall/${name}.jpg`;
 
-export const WALL_WIDTH = 1440;
 export const WALL_HEIGHT = 900;
+export const COLUMN_WIDTH = 180;
 
 /** Items are drawn a little smaller than their natural size so the wall breathes. */
 export const ITEM_SCALE = 0.84;
 
-const COLUMN_WIDTH = WALL_WIDTH / 8;
-
-const COLUMNS = [
+/** The core wall, always shown. */
+const BASE_COLUMNS = [
   [
     { type: 'polaroid', src: photo('friends-sunset'), w: 150, h: 132, caption: 'best summer', tape: 1 },
     { type: 'frame', src: photo('art-starry-night'), w: 150, h: 130, finish: 'gold' },
@@ -76,6 +76,41 @@ const COLUMNS = [
   ],
 ];
 
+/** Extra columns for wider screens, added alternately on the left and right. */
+const EXTRA_COLUMNS = [
+  [
+    { type: 'print', src: photo('mountain-trip'), w: 150, h: 120, tape: 2 },
+    { type: 'frame', src: photo('art-impression-sunrise'), w: 150, h: 125, finish: 'black' },
+    { type: 'polaroid', src: photo('baby-toys'), w: 140, caption: 'first toys', tape: 5 },
+    { type: 'note', w: 140, h: 140, bg: '#f7eedb', size: 26, tape: 3, text: ['the best is', 'yet to come'] },
+    { type: 'print', src: photo('balloons'), w: 150, h: 130, pin: '#c9584f' },
+  ],
+  [
+    { type: 'frame', src: photo('art-water-lilies'), w: 140, h: 150, finish: 'gold' },
+    { type: 'print', src: photo('portrait-pink'), w: 140, h: 170, tape: 1 },
+    { type: 'print', src: photo('wedding-chairs'), w: 150, h: 120, pin: '#3e8a7a' },
+    { type: 'frame', src: photo('art-bedroom'), w: 150, h: 130, finish: 'white' },
+    { type: 'polaroid', src: photo('turquoise-lake'), w: 150, h: 120, caption: 'lake days', tape: 4 },
+  ],
+  [
+    { type: 'polaroid', src: photo('valley-view'), w: 150, h: 120, caption: 'road trip', tape: 6 },
+    { type: 'quote', w: 140, h: 170, finish: 'oak', lines: ['Life is a', 'beautiful'], emphasis: 'journey.', size: 19 },
+    { type: 'print', src: photo('confetti'), w: 150, h: 120, tape: 2 },
+    { type: 'frame', src: photo('art-grande-jatte'), w: 150, h: 125, finish: 'gold' },
+    { type: 'print', src: photo('bouquet'), w: 140, h: 165, pin: '#e0a43c' },
+  ],
+  [
+    { type: 'frame', src: photo('art-moulin-galette'), w: 150, h: 130, finish: 'black' },
+    { type: 'print', src: photo('travel-plans'), w: 140, h: 165, tape: 3 },
+    { type: 'note', w: 140, h: 150, bg: '#fbe0d7', size: 25, tape: 1, text: ['say yes to', 'new adventures'] },
+    { type: 'print', src: photo('flower'), w: 130, h: 165, pin: '#c9584f' },
+    { type: 'frame', src: photo('art-wheatfield'), w: 150, h: 110, finish: 'oak' },
+  ],
+];
+
+export const MIN_COLUMNS = BASE_COLUMNS.length;
+export const MAX_COLUMNS = BASE_COLUMNS.length + EXTRA_COLUMNS.length;
+
 /** Natural (unscaled) size of an item, matching how WallItem draws it. */
 function naturalSize(item) {
   switch (item.type) {
@@ -91,32 +126,52 @@ function naturalSize(item) {
 }
 
 // Fixed "random" offsets so the layout looks hand-hung but never changes.
-const TOP_OFFSETS = [26, 64, 16, 48, 34, 16, 56, 28];
-const BOTTOM_OFFSETS = [40, 18, 52, 22, 16, 44, 20, 34];
+const TOP_OFFSETS = [26, 64, 16, 48, 34, 16, 56, 28, 42, 20, 60, 30];
+const BOTTOM_OFFSETS = [40, 18, 52, 22, 16, 44, 20, 34, 24, 50, 16, 38];
 const SIDE_JITTER = [-8, 10, -4, 12, -12, 6, -6, 8, 2, -10];
 
 /**
- * Stacks each column's items from its own top offset down to its own bottom
+ * Stacks one column's items from its own top offset down to its own bottom
  * offset, spreading the spare height as gaps, so no row lines up across columns.
  */
-export const WALL_ITEMS = COLUMNS.flatMap((column, c) => {
+function layoutColumn(column, c, key) {
   const sizes = column.map((item) => naturalSize(item));
   const used = sizes.reduce((sum, s) => sum + s.h * ITEM_SCALE, 0);
-  const free = WALL_HEIGHT - TOP_OFFSETS[c] - BOTTOM_OFFSETS[c] - used;
-  const gap = free / (column.length - 1);
+  const top = TOP_OFFSETS[key % TOP_OFFSETS.length];
+  const bottom = BOTTOM_OFFSETS[key % BOTTOM_OFFSETS.length];
+  const gap = (WALL_HEIGHT - top - bottom - used) / (column.length - 1);
 
-  let y = TOP_OFFSETS[c];
+  let y = top;
   return column.map((item, i) => {
     const w = sizes[i].w * ITEM_SCALE;
     const h = sizes[i].h * ITEM_SCALE;
     const placed = {
       ...item,
-      id: `${c}-${i}`,
-      x: c * COLUMN_WIDTH + (COLUMN_WIDTH - w) / 2 + SIDE_JITTER[(c * 5 + i) % SIDE_JITTER.length],
+      id: `${key}-${i}`,
+      x: c * COLUMN_WIDTH + (COLUMN_WIDTH - w) / 2 + SIDE_JITTER[(key * 5 + i) % SIDE_JITTER.length],
       y,
-      rotate: ((((c * 5 + i) * 7) % 7) - 3) * 0.7,
+      rotate: ((((key * 5 + i) * 7) % 7) - 3) * 0.7,
     };
     y += h + gap;
     return placed;
   });
-});
+}
+
+/**
+ * Builds a wall with `count` columns (MIN_COLUMNS to MAX_COLUMNS): the core
+ * columns in the middle, with extra columns added left, right, left, right.
+ */
+export function buildWall(count) {
+  const extras = EXTRA_COLUMNS.slice(0, Math.max(0, count - BASE_COLUMNS.length));
+  const left = extras.filter((_, i) => i % 2 === 0).reverse();
+  const right = extras.filter((_, i) => i % 2 === 1);
+  const columns = [
+    ...left.map((col) => ({ col, key: BASE_COLUMNS.length + EXTRA_COLUMNS.indexOf(col) })),
+    ...BASE_COLUMNS.map((col, i) => ({ col, key: i })),
+    ...right.map((col) => ({ col, key: BASE_COLUMNS.length + EXTRA_COLUMNS.indexOf(col) })),
+  ];
+  return {
+    width: columns.length * COLUMN_WIDTH,
+    items: columns.flatMap(({ col, key }, c) => layoutColumn(col, c, key)),
+  };
+}

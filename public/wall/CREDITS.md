@@ -38,6 +38,17 @@ Free photos from [Unsplash](https://unsplash.com), used under the
 | best-buddies.jpg | photo-1548199973-03cce0bbc87b |
 | lake-boat.jpg | photo-1476514525535-07fb3b4ae5f1 |
 | beach-sunset.jpg | photo-1507525428034-b723cf961d3e |
+| mountain-trip.jpg | photo-1464822759023-fed622ff2c3b |
+| valley-view.jpg | photo-1469474968028-56623f02e42e |
+| travel-plans.jpg | photo-1488646953014-85cb44e25828 |
+| portrait-pink.jpg | photo-1500917293891-ef795e70e1f6 |
+| turquoise-lake.jpg | photo-1501785888041-af3ef285b470 |
+| balloons.jpg | photo-1504196606672-aef5c9cefc92 |
+| confetti.jpg | photo-1513151233558-d860c5398176 |
+| baby-toys.jpg | photo-1515488042361-ee00e0ddd4e4 |
+| bouquet.jpg | photo-1519741497674-611481863552 |
+| wedding-chairs.jpg | photo-1522673607200-164d1b6ce486 |
+| flower.jpg | photo-1525310072745-f49212b5ac6d |
 
 ## Paintings
 
@@ -54,3 +65,9 @@ Public-domain reproductions from [Wikimedia Commons](https://commons.wikimedia.o
 | art-irises.jpg | Vincent van Gogh, *Irises* (1889) |
 | art-boating-party.jpg | Pierre-Auguste Renoir, *Luncheon of the Boating Party* (1881) |
 | art-poppy-field.jpg | Claude Monet, *Poppy Field* (1873) |
+| art-impression-sunrise.jpg | Claude Monet, *Impression, Sunrise* (1872) |
+| art-bedroom.jpg | Vincent van Gogh, *The Bedroom* (1888) |
+| art-water-lilies.jpg | Claude Monet, *Water Lilies* (1906) |
+| art-grande-jatte.jpg | Georges Seurat, *A Sunday on La Grande Jatte* (1884) |
+| art-moulin-galette.jpg | Pierre-Auguste Renoir, *Bal du moulin de la Galette* (1876) |
+| art-wheatfield.jpg | Vincent van Gogh, *Wheatfield with Crows* (1890) |
