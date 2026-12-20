@@ -140,25 +140,25 @@ svg.wall-sticker {
 .couch-back {
   left: 95px; width: 810px; top: 20px; height: 230px;
   border-radius: 46px 46px 18px 18px;
-  background: linear-gradient(180deg, #8f949a, #7b8086 70%, #6f747a);
+  background: linear-gradient(180deg, #e4502a, #cf4622 70%, #bd3f1d);
   box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.12), inset 0 -20px 30px rgba(0, 0, 0, 0.18);
 }
 .couch-arm {
   top: 120px; width: 130px; height: 200px;
   border-radius: 56px 56px 16px 16px;
-  background: linear-gradient(180deg, #8a8f95, #73787e);
+  background: linear-gradient(180deg, #dd4b26, #bf401d);
   box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.12), inset 0 -14px 24px rgba(0, 0, 0, 0.2), 0 10px 20px -8px rgba(0, 0, 0, 0.35);
 }
 .couch-seat {
   top: 228px; width: 375px; height: 78px;
   border-radius: 22px;
-  background: linear-gradient(180deg, #9a9fa5, #83888e);
+  background: linear-gradient(180deg, #ee6a43, #d6532c);
   box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.14), 0 6px 10px -4px rgba(0, 0, 0, 0.35);
 }
 .couch-skirt {
   left: 58px; width: 884px; top: 296px; height: 40px;
   border-radius: 0 0 14px 14px;
-  background: linear-gradient(180deg, #666b70, #5a5f64);
+  background: linear-gradient(180deg, #a5361a, #8e2e15);
 }
 .couch-leg {
   top: 334px; width: 16px; height: 30px;

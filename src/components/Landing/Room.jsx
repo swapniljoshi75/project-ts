@@ -1,5 +1,5 @@
 /**
- * The cozy living room in front of the photo wall: a wooden floor, a grey couch
+ * The cozy living room in front of the photo wall: a wooden floor, a red-orange couch (the logo color)
  * in the left corner and a sideboard with a lamp. Decorative only.
  *
  * The furniture is drawn in a fixed 1000-unit scene and scaled with `scale`,
