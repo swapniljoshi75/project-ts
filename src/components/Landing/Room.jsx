@@ -57,6 +57,10 @@ export function Room({ scale, lampOn, onToggleLamp }) {
           <span className="lamp-cord">
             <span className="lamp-bead" />
           </span>
+          {/* A sticker that keeps popping, saying what the lamp does. */}
+          <span aria-hidden className="lamp-sticker wall-sticker font-hand">
+            {lampOn ? 'turn off' : 'turn on'}
+          </span>
         </button>
         <div aria-hidden className="sideboard-books" />
         {/* Potted plant on the right end of the sideboard. */}
