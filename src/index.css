@@ -98,6 +98,15 @@ svg.wall-sticker {
     0 12px 24px -10px rgba(200, 60, 20, 0.65);
 }
 
+/* Wide screens: the wall hangs only to the left of the welcome card
+   (card: 560px wide, 16px margin, 4vw from the right edge, plus a 40px gap). */
+@media (min-width: 64rem) {
+  .wall-area {
+    right: calc(4vw + 616px);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 80px), transparent);
+  }
+}
+
 /* ---- Living room in front of the wall (see Room.jsx) ---- */
 .room {
   /* Room geometry, all derived from --room-scale (set from JS). */
