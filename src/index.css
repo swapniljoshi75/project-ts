@@ -300,44 +300,6 @@ svg.wall-sticker {
 .lamp-on .lamp-bead::after { border-color: #ffd28c; box-shadow: 0 0 6px rgba(255, 210, 140, 0.55); }
 .lamp-switch:hover .lamp-cord,
 .lamp-switch:focus-visible .lamp-cord { animation-duration: 1.2s; }
-/* Tooltip beside the bead. The sideboard is scaled with the room, so sizes
-   are divided by --room-scale to stay the same on screen. */
-.lamp-tooltip {
-  position: absolute;
-  display: block;
-  left: 50%; top: calc(100% + 24px + 8px / var(--room-scale));
-  padding: calc(5px / var(--room-scale)) calc(10px / var(--room-scale));
-  border-radius: calc(8px / var(--room-scale));
-  background: #2b1d14;
-  color: #fff;
-  font-size: calc(12.5px / var(--room-scale));
-  font-weight: 600;
-  line-height: 1.2;
-  white-space: nowrap;
-  box-shadow: 0 calc(4px / var(--room-scale)) calc(12px / var(--room-scale)) rgba(20, 12, 6, 0.3);
-  opacity: 0;
-  translate: -50% calc(-4px / var(--room-scale));
-  transition: opacity 0.15s ease, translate 0.15s ease;
-  pointer-events: none;
-}
-.lamp-tooltip::before {
-  content: '';
-  position: absolute;
-  top: calc(-5px / var(--room-scale)); left: 50%;
-  border: calc(5px / var(--room-scale)) solid transparent;
-  border-top: 0;
-  border-bottom-color: #2b1d14;
-  translate: -50% 0;
-}
-/* Hold the cord still while its tooltip is showing, so the tooltip is level. */
-.lamp-switch .lamp-cord:hover { animation: none; }
-.lamp-on .lamp-tooltip { background: #f4ece3; color: #2b1d14; }
-.lamp-on .lamp-tooltip::before { border-bottom-color: #f4ece3; }
-.lamp-cord:hover .lamp-tooltip,
-.lamp-switch:focus-visible .lamp-tooltip {
-  opacity: 1;
-  translate: -50% 0;
-}
 @keyframes cord-sway {
   0%, 100% { transform: rotate(-5deg); }
   50% { transform: rotate(5deg); }
