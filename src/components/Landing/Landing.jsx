@@ -3,13 +3,13 @@ import { Plus } from 'lucide-react';
 import { WallItem } from './WallItem';
 import { WALL_HEIGHT, WALL_ITEMS, WALL_WIDTH } from './wallItems';
 
-/** Scale that fits the sample wall (with its top and bottom margins) to the screen height. */
+/** Scale that makes the fixed-size sample wall cover its container. */
 function useWallScale(ref) {
   const [scale, setScale] = useState(1);
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
-    const update = () => setScale(el.clientHeight / WALL_HEIGHT);
+    const update = () => setScale(Math.max(el.clientWidth / WALL_WIDTH, el.clientHeight / WALL_HEIGHT));
     update();
     const observer = new ResizeObserver(update);
     observer.observe(el);

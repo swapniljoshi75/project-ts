@@ -141,7 +141,7 @@ const VIEWS = { polaroid: Polaroid, print: Print, frame: Frame, quote: Quote, no
 export function WallItem({ item }) {
   const View = VIEWS[item.type];
   return (
-    <div className="absolute" style={{ left: item.x, top: item.y, rotate: `${item.rotate}deg`, scale: ITEM_SCALE }}>
+    <div className="absolute origin-top-left" style={{ left: item.x, top: item.y, rotate: `${item.rotate}deg`, scale: ITEM_SCALE }}>
       <div className="relative">
         <View item={item} />
       </div>

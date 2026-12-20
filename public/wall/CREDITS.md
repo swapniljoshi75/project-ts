@@ -30,6 +30,14 @@ Free photos from [Unsplash](https://unsplash.com), used under the
 | campfire.jpg | photo-1478131143081-80f7f84ca84d |
 | heart-hands.jpg | photo-1516589178581-6cd7833ae3b2 |
 | art-day.jpg | photo-1503454537195-1dcabb73ffb9 |
+| concert.jpg | photo-1470229722913-7c0e2dbbafd3 |
+| family-beach.jpg | photo-1475503572774-15a45e5d60b9 |
+| pug.jpg | photo-1517849845537-4d257902454a |
+| holding-hands.jpg | photo-1520854221256-17451cc331bf |
+| party.jpg | photo-1517457373958-b7bdd4587205 |
+| best-buddies.jpg | photo-1548199973-03cce0bbc87b |
+| lake-boat.jpg | photo-1476514525535-07fb3b4ae5f1 |
+| beach-sunset.jpg | photo-1507525428034-b723cf961d3e |
 
 ## Paintings
 
