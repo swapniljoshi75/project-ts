@@ -3,13 +3,13 @@ import { Plus } from 'lucide-react';
 import { WallItem } from './WallItem';
 import { WALL_HEIGHT, WALL_ITEMS, WALL_WIDTH } from './wallItems';
 
-/** Scale that makes the fixed-size sample wall cover its container. */
-function useCoverScale(ref) {
+/** Scale that fits the sample wall (with its top and bottom margins) to the screen height. */
+function useWallScale(ref) {
   const [scale, setScale] = useState(1);
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
-    const update = () => setScale(Math.max(el.clientWidth / WALL_WIDTH, el.clientHeight / WALL_HEIGHT));
+    const update = () => setScale(el.clientHeight / WALL_HEIGHT);
     update();
     const observer = new ResizeObserver(update);
     observer.observe(el);
@@ -21,7 +21,7 @@ function useCoverScale(ref) {
 /** First-run landing: a sample gallery wall that shows what yours could hold. */
 export function Landing() {
   const mainRef = useRef(null);
-  const scale = useCoverScale(mainRef);
+  const scale = useWallScale(mainRef);
 
   return (
     <main ref={mainRef} className="wall-warm relative flex min-h-0 flex-1 items-center justify-center overflow-hidden">
