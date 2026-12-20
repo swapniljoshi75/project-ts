@@ -42,19 +42,6 @@
 .wall-shadow {
   box-shadow: 0 1px 2px rgba(40, 25, 10, 0.12), 0 10px 22px -10px rgba(40, 25, 10, 0.38);
 }
-.wall-frame--gold {
-  background: linear-gradient(135deg, #c9a46a, #8f6a35 50%, #d4b27a);
-}
-.wall-frame--oak {
-  background: linear-gradient(135deg, #d8bf98, #b89468 50%, #dcc6a2);
-}
-.wall-frame--black {
-  background: #2a2522;
-}
-.wall-frame--white {
-  background: #fbfaf7;
-  box-shadow: inset 0 0 0 1px #e8e2d8, 0 1px 2px rgba(40, 25, 10, 0.12), 0 10px 22px -10px rgba(40, 25, 10, 0.38);
-}
 /* Washi tape: translucent, striped, with torn ends. */
 .wall-tape {
   position: absolute;

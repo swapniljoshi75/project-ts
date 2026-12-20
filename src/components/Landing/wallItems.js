@@ -27,7 +27,7 @@ const BASE_COLUMNS = [
   ],
   [
     { type: 'quote', w: 140, h: 170, finish: 'white', lines: ['Collect', 'moments,'], emphasis: 'not things.', byline: 'Life note', size: 18 },
-    { type: 'print', src: photo('wedding-rings'), w: 150, h: 120, pin: '#c9584f' },
+    { type: 'print', src: photo('wedding-rings'), w: 180, h: 160, pin: '#c9584f' },
     { type: 'note', w: 140, h: 160, bg: '#e9dcc4', size: 24, tape: 4, text: ['“Not all those', 'who wander', 'are lost.”'] },
     { type: 'polaroid', src: photo('family-sunset'), w: 150, h: 120, caption: 'family ♡', tape: 6 },
     { type: 'note', w: 140, h: 140, bg: '#fbe0d7', size: 27, tape: 5, text: ['enjoy the', 'little things ♡'] },
@@ -55,6 +55,7 @@ const BASE_COLUMNS = [
   ],
   [
     { type: 'tickets' },
+    { type: 'print', src: photo('heart-hands'), w: 150, h: 120, tape: 2 },
     { type: 'frame', src: photo('big-win'), w: 130, h: 170, finish: 'white' },
     { type: 'print', src: photo('wedding-day'), w: 150, h: 120, pin: '#c9584f' },
     { type: 'frame', src: photo('kids-meadow'), w: 150, h: 125, finish: 'white' },
@@ -62,9 +63,8 @@ const BASE_COLUMNS = [
   ],
   [
     { type: 'polaroid', src: photo('little-champ'), w: 140, caption: 'little champ', tape: 5 },
-    { type: 'strip', srcs: [photo('booth-1'), photo('booth-2'), photo('booth-3')], w: 76, tape: 1 },
+    { type: 'strip', srcs: [photo('booth-1'), photo('booth-2'), photo('booth-3')], w: 130, tape: 1 },
     { type: 'polaroid', src: photo('dad-kids'), w: 140, caption: 'Sunday', tape: 3 },
-    { type: 'print', src: photo('heart-hands'), w: 130, h: 170, tape: 2 },
     { type: 'print', src: photo('bike-ride'), w: 150, h: 120, pin: '#e0a43c' },
   ],
   [
@@ -89,7 +89,7 @@ const EXTRA_COLUMNS = [
     { type: 'frame', src: photo('baby-first-bite'), w: 140, h: 150, finish: 'white' },
     { type: 'print', src: photo('portrait-pink'), w: 140, h: 170, tape: 1 },
     { type: 'print', src: photo('hat-smile'), w: 150, h: 120, pin: '#3e8a7a' },
-    { type: 'frame', src: photo('good-times'), w: 150, h: 130, finish: 'white' },
+    { type: 'frame', src: photo('good-times'), w: 180, h: 160, finish: 'white' },
     { type: 'polaroid', src: photo('patio-dinner'), w: 150, h: 120, caption: 'dinner nights', tape: 4 },
   ],
   [

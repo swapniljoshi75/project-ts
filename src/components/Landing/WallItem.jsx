@@ -49,24 +49,17 @@ function Print({ item }) {
   );
 }
 
-function Frame({ item, children }) {
-  // Photos get a tight white border, like a print; only quote cards keep the framed mat.
-  if (!children) return <Print item={item} />;
-  return (
-    <div className={`wall-shadow wall-frame wall-frame--${item.finish} p-2.5`} style={{ width: item.w }}>
-      <div className="bg-[#faf7f1] p-3">{children}</div>
-      <Extras item={item} />
-    </div>
-  );
+/** Framed photos are shown as prints: just a tight white border. */
+function Frame({ item }) {
+  return <Print item={item} />;
 }
-
 function Quote({ item }) {
   return (
-    <Frame item={item}>
+    <div className="wall-shadow relative" style={{ width: item.w }}>
       <div
-        className="-m-3 flex flex-col items-center justify-center p-4 text-center"
+        className="flex flex-col items-center justify-center bg-[#faf7f1] p-4 text-center"
         style={{
-          height: item.h - 20,
+          height: item.h,
           background: item.wash ? 'linear-gradient(160deg,#f4dcc9,#f7efe2 55%,#dfe8dc)' : undefined,
         }}
       >
@@ -80,7 +73,8 @@ function Quote({ item }) {
         </p>
         {item.byline && <p className="mt-2.5 text-[9.5px] font-medium tracking-[0.18em] text-[#8a7a6c] uppercase">{item.byline}</p>}
       </div>
-    </Frame>
+      <Extras item={item} />
+    </div>
   );
 }
 
