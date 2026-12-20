@@ -91,7 +91,7 @@ const SMALL_PHOTOS = [
   { type: 'frame', src: photo('together'), w: 120, h: 125, finish: 'white' },
   { type: 'polaroid', src: photo('study-buddies'), w: 140, h: 88, caption: 'study gang', tape: 2 },
   { type: 'print', src: photo('lazy-sunday'), w: 140, h: 100, pin: '#c9584f' },
-  { type: 'frame', src: photo('city-wander'), w: 120, h: 120, finish: 'white' },
+  { type: 'frame', src: photo('city-wander'), w: 155, h: 155, finish: 'white' },
 ];
 
 /** Quote cards and handwritten notes: one in every third column. */
