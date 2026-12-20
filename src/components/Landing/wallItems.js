@@ -100,8 +100,8 @@ const EXTRA_COLUMNS = [
     { type: 'print', src: photo('together'), w: 140, h: 170, pin: '#e0a43c' },
   ],
   [
-    { type: 'frame', src: photo('graduation'), w: 150, h: 130, finish: 'white', sticker: { kind: 'pill', text: 'we did it!', color: '#3e8a7a', tilt: -6 } },
-    { type: 'print', src: photo('study-buddies'), w: 190, h: 220, tape: 3 },
+    { type: 'frame', src: photo('graduation'), w: 150, h: 130, finish: 'white' },
+    { type: 'print', src: photo('study-buddies'), w: 190, h: 220, tape: 3, sticker: { kind: 'pill', text: 'we did it!', color: '#3e8a7a', tilt: -6 } },
     { type: 'note', w: 140, h: 150, bg: '#fbe0d7', size: 25, tape: 1, text: ['say yes to', 'new adventures'] },
     { type: 'print', src: photo('city-wander'), w: 130, h: 165, pin: '#c9584f' },
     { type: 'frame', src: photo('golden-hour'), w: 150, h: 110, finish: 'white' },
