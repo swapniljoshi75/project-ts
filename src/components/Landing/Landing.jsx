@@ -12,8 +12,8 @@ import { buildWall } from './wallItems';
  * photo. On the wide wall the columns in between hold smaller photos.
  */
 const WIDE_SCREEN = 1024;
-// The wide wall is one strip of 12 columns, using only the first 15 regular photos.
-const WALLS = { wide: buildWall(3, { columns: 12, small: true, photoLimit: 15 }), narrow: buildWall(5) };
+// The wide wall is one strip of 12 columns, using the first 16 regular photos.
+const WALLS = { wide: buildWall(3, { columns: 12, small: true, photoLimit: 16 }), narrow: buildWall(5) };
 
 /** How far the couch back rises above the bottom of the screen, in room-scene units (see Room.jsx). */
 const COUCH_TOP = 433;
