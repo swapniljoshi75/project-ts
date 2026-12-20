@@ -55,8 +55,14 @@ export function Landing() {
   const mainRef = useRef(null);
   const { wall, scale, copies, pad, roomScale } = useWallFit(mainRef);
 
+  // Smaller screens center the card a little above the middle, clear of the
+  // furniture; wide screens tuck it into the bottom-right corner.
   return (
-    <main ref={mainRef} className="wall-warm relative flex min-h-0 flex-1 items-center justify-center overflow-hidden lg:items-end lg:justify-end lg:pr-[4vw] lg:pb-10">
+    <main
+      ref={mainRef}
+      className="wall-warm relative flex min-h-0 flex-1 items-center justify-center overflow-hidden pb-[calc(300px*var(--room-scale))] lg:items-end lg:justify-end lg:pr-[4vw] lg:pb-10"
+      style={{ '--room-scale': roomScale }}
+    >
       {/* Sample wall: photos of life moments, quotes, notes and stickers, scrolling sideways. Decorative only. */}
       <div
         aria-hidden
