@@ -1,3 +1,10 @@
+import { useRef, useState } from 'react';
+
+/** How far (in scene units) the bead must be pulled down to switch the lamp. */
+const PULL_TO_SWITCH = 24;
+/** The longest the cord stretches while being pulled. */
+const MAX_PULL = 60;
+
 /**
  * The cozy living room in front of the photo wall: a wooden floor, a red-orange couch (the logo color)
  * in the left corner and a sideboard with a lamp.
@@ -6,10 +13,12 @@
  * so it keeps its proportions on every screen size.
  *
  * The lamp is the switch between light and dark mode: it has a pull cord
- * with a softly pulsing bead, and clicking the lamp switches it on (dark room,
- * lamp lighting the wall) or off (daylight). Everything else is decorative.
+ * with a softly pulsing bead. Clicking the lamp, or pulling the bead down,
+ * switches it on (dark room, lamp lighting the wall) or off (daylight).
+ * Everything else is decorative.
  */
 export function Room({ scale, lampOn, onToggleLamp }) {
+  const lamp = useLampPull(onToggleLamp);
   return (
     <div className="room pointer-events-none absolute inset-0 select-none" style={{ '--room-scale': scale }}>
       <div aria-hidden className="room-baseboard" />
@@ -45,8 +54,13 @@ export function Room({ scale, lampOn, onToggleLamp }) {
         <div aria-hidden className="sideboard-leg" style={{ right: 24 }} />
         <button
           type="button"
-          className="lamp-switch"
-          onClick={onToggleLamp}
+          className={`lamp-switch ${lamp.className}`}
+          style={{ '--pull': `${lamp.pull}px` }}
+          onClick={lamp.onClick}
+          onPointerDown={lamp.onPointerDown}
+          onPointerMove={lamp.onPointerMove}
+          onPointerUp={lamp.onPointerUp}
+          onPointerCancel={lamp.onPointerCancel}
           aria-pressed={lampOn}
           aria-label={lampOn ? 'Turn the lamp off (light mode)' : 'Turn the lamp on (dark mode)'}
         >
@@ -71,4 +85,60 @@ export function Room({ scale, lampOn, onToggleLamp }) {
       </div>
     </div>
   );
+}
+
+/**
+ * Click-or-pull behaviour for the lamp. A click anywhere on the lamp switches
+ * it. Grabbing the cord or bead and pulling down stretches the cord; letting
+ * go past PULL_TO_SWITCH switches the lamp, and the cord springs back. Every
+ * switch also gives the cord a short tug, so a click looks like a pull too.
+ */
+function useLampPull(onToggle) {
+  const drag = useRef(null);
+  const skipClick = useRef(false);
+  const [pull, setPull] = useState(0);
+  const [tugs, setTugs] = useState(0);
+
+  const toggle = () => {
+    setTugs((n) => n + 1);
+    onToggle();
+  };
+
+  return {
+    pull,
+    className: `${drag.current ? 'lamp-pulling' : ''} ${tugs ? `lamp-tug-${tugs % 2}` : ''}`,
+    onClick() {
+      if (skipClick.current) {
+        skipClick.current = false;
+        return;
+      }
+      toggle();
+    },
+    onPointerDown(event) {
+      if (!event.target.closest('.lamp-cord')) return;
+      const box = event.currentTarget.getBoundingClientRect();
+      drag.current = { startY: event.clientY, unitsPerPx: 150 / box.height };
+      event.currentTarget.setPointerCapture(event.pointerId);
+      setPull(0);
+    },
+    onPointerMove(event) {
+      if (!drag.current) return;
+      const units = (event.clientY - drag.current.startY) * drag.current.unitsPerPx;
+      setPull(Math.max(0, Math.min(MAX_PULL, units)));
+    },
+    onPointerUp() {
+      if (!drag.current) return;
+      drag.current = null;
+      // A real pull switches here; a plain tap is left to the click handler.
+      if (pull >= PULL_TO_SWITCH) {
+        skipClick.current = true;
+        toggle();
+      }
+      setPull(0);
+    },
+    onPointerCancel() {
+      drag.current = null;
+      setPull(0);
+    },
+  };
 }

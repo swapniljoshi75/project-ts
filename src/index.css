@@ -257,10 +257,24 @@ svg.wall-sticker {
 .lamp-on .lamp-light { opacity: 1; }
 /* The pull cord hangs from the shade; its bead pulses gently to invite a pull. */
 .lamp-cord {
-  bottom: 8px; left: 122px; width: 4px; height: 58px;
+  top: 84px; left: 122px; width: 4px;
+  /* --pull stretches the cord while the bead is being pulled down. */
+  height: calc(58px + var(--pull, 0px));
   background: #8a6f55;
   transform-origin: 50% 0;
   animation: cord-sway 3.2s ease-in-out infinite;
+  transition: height 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.lamp-switch { touch-action: none; }
+.lamp-pulling .lamp-cord { animation: none; transition: none; cursor: grabbing; }
+/* Each switch gives the cord a quick tug (two names, so every switch replays it). */
+.lamp-tug-0 .lamp-cord { animation: cord-tug-0 0.45s ease-out, cord-sway 3.2s ease-in-out 0.45s infinite; }
+.lamp-tug-1 .lamp-cord { animation: cord-tug-1 0.45s ease-out, cord-sway 3.2s ease-in-out 0.45s infinite; }
+@keyframes cord-tug-0 {
+  0% { height: 58px; } 35% { height: 84px; } 70% { height: 54px; } 100% { height: 58px; }
+}
+@keyframes cord-tug-1 {
+  0% { height: 58px; } 35% { height: 84px; } 70% { height: 54px; } 100% { height: 58px; }
 }
 .lamp-bead {
   position: absolute;
@@ -276,17 +290,16 @@ svg.wall-sticker {
   position: absolute;
   inset: -12px;
   border-radius: 50%;
-  border: 7px solid #e4502a;
-  box-shadow: 0 0 10px rgba(228, 80, 42, 0.6);
+  border: 4px solid #e4502a;
+  box-shadow: 0 0 6px rgba(228, 80, 42, 0.45);
   animation: bead-pulse 2s ease-out infinite;
 }
 /* A second ring, half a beat behind, so the ripple reads clearly. */
 .lamp-bead::before { animation-delay: 1s; }
 .lamp-on .lamp-bead::before,
-.lamp-on .lamp-bead::after { border-color: #ffd28c; box-shadow: 0 0 10px rgba(255, 210, 140, 0.7); }
+.lamp-on .lamp-bead::after { border-color: #ffd28c; box-shadow: 0 0 6px rgba(255, 210, 140, 0.55); }
 .lamp-switch:hover .lamp-cord,
 .lamp-switch:focus-visible .lamp-cord { animation-duration: 1.2s; }
-.lamp-switch:active .lamp-cord { animation: none; transform: scaleY(1.25); }
 @keyframes cord-sway {
   0%, 100% { transform: rotate(-5deg); }
   50% { transform: rotate(5deg); }
