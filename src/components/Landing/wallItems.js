@@ -23,7 +23,7 @@ const BASE_COLUMNS = [
     { type: 'frame', src: photo('friends-jump'), w: 150, h: 130, finish: 'white' },
     { type: 'print', src: photo('toddler-joy'), w: 140, h: 180, tape: 2 },
     { type: 'frame', src: photo('smile-denim'), w: 140, h: 180, finish: 'white' },
-    { type: 'print', src: photo('hiking-friends'), w: 250, h: 200, tape: 4 },
+    { type: 'print', src: photo('hiking-friends'), w: 250, h: 200, tape: 4, sticker: { kind: 'pill', text: 'good vibes', color: '#e0a43c', tilt: 6 } },
   ],
   [
     { type: 'quote', w: 140, h: 170, finish: 'white', lines: ['Collect', 'moments,'], emphasis: 'not things.', byline: 'Life note', size: 18 },
@@ -80,7 +80,7 @@ const BASE_COLUMNS = [
 const EXTRA_COLUMNS = [
   [
     { type: 'print', src: photo('pure-joy'), w: 150, h: 120, tape: 2 },
-    { type: 'frame', src: photo('family-sea'), w: 210, h: 170, finish: 'white', sticker: { kind: 'heart', color: '#e46a8a', tilt: -8 } },
+    { type: 'frame', src: photo('family-sea'), w: 210, h: 170, finish: 'white', sticker: { kind: 'pill', text: 'forever ♡', color: '#e46a8a', corner: 'tr', tilt: 6 } },
     { type: 'polaroid', src: photo('baby-toys'), w: 140, caption: 'first toys', tape: 5 },
     { type: 'note', w: 140, h: 140, bg: '#f7eedb', size: 26, tape: 3, text: ['the best is', 'yet to come'] },
     { type: 'print', src: photo('coffee-laugh'), w: 150, h: 130, pin: '#c9584f' },
@@ -95,7 +95,7 @@ const EXTRA_COLUMNS = [
   [
     { type: 'polaroid', src: photo('kids-laughing'), w: 150, h: 120, caption: 'pure giggles', tape: 6 },
     { type: 'quote', w: 140, h: 170, finish: 'white', lines: ['Life is a', 'beautiful'], emphasis: 'journey.', size: 19 },
-    { type: 'print', src: photo('street-laughs'), w: 150, h: 120, tape: 2, sticker: { kind: 'pill', text: 'good vibes', color: '#e0a43c', tilt: 6 } },
+    { type: 'print', src: photo('street-laughs'), w: 150, h: 120, tape: 2 },
     { type: 'frame', src: photo('street-friends'), w: 150, h: 125, finish: 'white' },
     { type: 'print', src: photo('together'), w: 140, h: 170, pin: '#e0a43c' },
   ],
