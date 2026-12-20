@@ -45,7 +45,7 @@ const PHOTOS = [
   { type: 'frame', src: photo('little-photographer'), w: 130, h: 160, finish: 'white' },
   { type: 'print', src: photo('family-beach'), w: 140, h: 140, pin: '#3e8a7a' },
   { type: 'print', src: photo('holding-hands'), w: 195, h: 120, tape: 6 },
-  { type: 'polaroid', src: photo('kids-forest'), w: 130, caption: 'summer camp', tape: 1 },
+  { type: 'polaroid', src: photo('kids-forest'), w: 130, caption: 'summer camp' },
   { type: 'frame', src: photo('sleeping-baby'), w: 130, h: 160, finish: 'white' },
   { type: 'print', src: photo('campfire'), w: 150, h: 115, pin: '#3e8a7a', sticker: { kind: 'pill', text: 'cozy nights', color: '#4f8a83', tilt: -6 } },
   { type: 'print', src: photo('wedding-day'), w: 150, h: 120, pin: '#c9584f' },
