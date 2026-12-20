@@ -57,25 +57,28 @@ export function Landing() {
   const { wall, scale, copies, pad, roomScale } = useWallFit(mainRef);
 
   // Smaller screens center the card a little above the middle, clear of the
-  // furniture; wide screens tuck it into the bottom-right corner.
+  // furniture. Wide screens set the card's content straight onto the middle of
+  // the wall, and the photos fade out as they scroll past it.
   return (
     <main
       ref={mainRef}
-      className="wall-warm relative flex min-h-0 flex-1 items-center justify-center overflow-hidden pb-[calc(300px*var(--room-scale))] lg:items-end lg:justify-end lg:pr-[4vw] lg:pb-10"
+      className="wall-warm relative flex min-h-0 flex-1 items-center justify-center overflow-hidden pb-[calc(300px*var(--room-scale))] lg:pb-[calc(380px*var(--room-scale))]"
       style={{ '--room-scale': roomScale }}
     >
-      {/* Sample wall: photos of life moments, quotes, notes and stickers, scrolling sideways. Decorative only. */}
-      <div
-        aria-hidden
-        className="fade-in pointer-events-none absolute top-0 left-0 origin-top-left select-none"
-        style={{ height: wall.height, top: pad, transform: `scale(${scale})` }}
-      >
-        <div className="wall-scroll relative" style={{ '--strip': `${wall.width}px`, width: wall.width * copies, height: wall.height }}>
-          {Array.from({ length: copies }, (_, copy) =>
-            wall.items.map((item) => (
-              <WallItem key={`${copy}:${item.id}`} item={{ ...item, x: item.x + copy * wall.width }} />
-            )),
-          )}
+      {/* Sample wall: photos of life moments, quotes, notes and stickers, scrolling sideways. Decorative only.
+          On wide screens the photos fade out in a band down the middle, where the welcome text sits. */}
+      <div aria-hidden className="wall-area pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          className="fade-in absolute top-0 left-0 origin-top-left select-none"
+          style={{ height: wall.height, top: pad, transform: `scale(${scale})` }}
+        >
+          <div className="wall-scroll relative" style={{ '--strip': `${wall.width}px`, width: wall.width * copies, height: wall.height }}>
+            {Array.from({ length: copies }, (_, copy) =>
+              wall.items.map((item) => (
+                <WallItem key={`${copy}:${item.id}`} item={{ ...item, x: item.x + copy * wall.width }} />
+              )),
+            )}
+          </div>
         </div>
       </div>
 
