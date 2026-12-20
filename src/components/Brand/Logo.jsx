@@ -1,11 +1,15 @@
-/** touchstack logo: the name handwritten on a taped paper label. */
+/** touchstack logo: a flowing signature with a brush underline and a spaced-out tagline. */
 export function Logo({ className = '' }) {
   return (
-    <div className={`flex ${className}`}>
-      <div className="relative -rotate-3 bg-white px-9 pt-5 pb-4 text-center shadow-[0_2px_4px_rgba(40,20,10,.08),0_18px_36px_-16px_rgba(40,20,10,.4)] sm:px-11">
-        <span className="wall-tape" style={{ '--tape': '#f7a07b', width: 96, marginLeft: -48, top: -12, rotate: '3deg' }} />
-        <div className="font-hand text-[56px] leading-none font-bold text-[#e4502a] sm:text-[72px]">touchstack</div>
-        <div className="mt-1.5 pl-[0.4em] text-[10.5px] font-semibold tracking-[0.4em] text-ink uppercase sm:text-[12px]">a wall of moments</div>
+    <div className={`text-center ${className}`}>
+      <div className="relative inline-block -rotate-[5deg] font-[Pacifico,cursive] text-[50px] leading-[1.15] text-[#e4502a] sm:text-[68px]">
+        touchstack
+        <svg aria-hidden viewBox="0 0 400 30" preserveAspectRatio="none" className="absolute bottom-[-12px] left-[8%] h-4 w-[84%] sm:bottom-[-16px] sm:h-5">
+          <path d="M4 20 C120 4 280 4 396 16" fill="none" stroke="#f08a5d" strokeWidth="5" strokeLinecap="round" />
+        </svg>
+      </div>
+      <div className="mt-7 pl-[0.42em] text-[11px] font-semibold tracking-[0.42em] text-ink uppercase sm:mt-8 sm:text-[13px]">
+        a wall of moments
       </div>
     </div>
   );
