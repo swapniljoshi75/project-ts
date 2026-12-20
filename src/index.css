@@ -281,6 +281,56 @@ svg.wall-sticker {
 .lamp-switch:hover .lamp-cord,
 .lamp-switch:focus-visible .lamp-cord { animation-duration: 1.2s; }
 .lamp-switch:active .lamp-cord { animation: none; transform: scaleY(1.25); }
+/* A small moon (sun in dark mode) floating above the shade: the switch's
+   meaning without words. */
+.lamp-mode-badge {
+  bottom: 146px; left: 56px; width: 44px; height: 44px;
+  display: grid !important; place-items: center;
+  border-radius: 50%;
+  background: #fffaf2;
+  color: #e4502a;
+  box-shadow: 0 3px 10px rgba(60, 30, 10, 0.25);
+  animation: badge-bob 2.8s ease-in-out infinite;
+}
+.lamp-mode-badge svg { width: 24px; height: 24px; stroke-width: 2.4; }
+.lamp-on .lamp-mode-badge { background: #2c221c; color: #ffd98f; }
+.lamp-switch:hover .lamp-mode-badge { transform: scale(1.12); animation-play-state: paused; }
+@keyframes badge-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+/* First-visit demo: a hand reaches for the bead and tugs it, the bead
+   follows, and the shade flickers on for a moment, every few seconds. */
+.lamp-hint-hand {
+  bottom: -62px; left: 100px; width: 60px; height: 60px;
+  color: #3b2a1e;
+  filter: drop-shadow(0 2px 2px rgba(255, 255, 255, 0.9));
+  pointer-events: none;
+  opacity: 0;
+  animation: hint-hand 4.5s ease-in-out infinite 1s;
+}
+.lamp-hint-hand svg { width: 100%; height: 100%; fill: #fffaf2; stroke-width: 1.6; }
+.lamp-dark .lamp-hint-hand { color: #f4ece3; }
+.lamp-dark .lamp-hint-hand svg { fill: #2c221c; }
+.lamp-hinting .lamp-bead { animation: hint-tug 4.5s ease-in-out infinite 1s; }
+.lamp-switch.lamp-hinting:not(:hover) .sideboard-lamp-shade { animation: hint-flicker 4.5s ease-in-out infinite 1s; }
+.lamp-on .lamp-hinting .sideboard-lamp-shade { animation: none; }
+@keyframes hint-hand {
+  0%, 10% { opacity: 0; transform: translate(40px, 50px); }
+  25% { opacity: 1; transform: translate(0, 0); }
+  35%, 45% { opacity: 1; transform: translate(0, 22px); }
+  55% { opacity: 1; transform: translate(0, 0); }
+  70%, 100% { opacity: 0; transform: translate(30px, 40px); }
+}
+@keyframes hint-tug {
+  0%, 25% { transform: translateY(0); }
+  35%, 45% { transform: translateY(22px); }
+  55%, 100% { transform: translateY(0); }
+}
+@keyframes hint-flicker {
+  0%, 36%, 52%, 100% { filter: brightness(1.06); }
+  40%, 48% { filter: brightness(1.18) drop-shadow(0 0 14px rgba(255, 200, 110, 0.9)); }
+}
 @keyframes cord-sway {
   0%, 100% { transform: rotate(-5deg); }
   50% { transform: rotate(5deg); }
@@ -392,7 +442,12 @@ html.lamp-dark body { background: #121823; }
   .rise-in,
   .wall-scroll,
   .lamp-cord,
-  .lamp-bead::after {
+  .lamp-bead::after,
+  .lamp-mode-badge,
+  .lamp-hinting .lamp-bead,
+  .lamp-hinting .sideboard-lamp-shade {
     animation: none;
   }
+  /* Without motion, the hand simply rests on the bead. */
+  .lamp-hint-hand { animation: none; opacity: 1; }
 }

@@ -1,3 +1,5 @@
+import { Moon, Pointer, Sun } from 'lucide-react';
+
 /**
  * The cozy living room in front of the photo wall: a wooden floor, a red-orange couch (the logo color)
  * in the left corner and a sideboard with a lamp.
@@ -6,10 +8,13 @@
  * so it keeps its proportions on every screen size.
  *
  * The lamp is the switch between light and dark mode: it has a pull cord
- * with a softly pulsing bead, and clicking the lamp switches it on (dark room,
- * lamp lighting the wall) or off (daylight). Everything else is decorative.
+ * with a softly pulsing bead and a small moon (or sun) badge that shows what
+ * it will switch to. Until the lamp has been used once, a hand shows how:
+ * it reaches for the bead and tugs it, and the shade flickers on. Clicking
+ * the lamp switches it on (dark mode) or off (light mode). Everything else
+ * is decorative.
  */
-export function Room({ scale, lampOn, onToggleLamp }) {
+export function Room({ scale, lampOn, onToggleLamp, showLampHint }) {
   return (
     <div className="room pointer-events-none absolute inset-0 select-none" style={{ '--room-scale': scale }}>
       <div aria-hidden className="room-baseboard" />
@@ -45,7 +50,7 @@ export function Room({ scale, lampOn, onToggleLamp }) {
         <div aria-hidden className="sideboard-leg" style={{ right: 24 }} />
         <button
           type="button"
-          className="lamp-switch"
+          className={`lamp-switch ${showLampHint ? 'lamp-hinting' : ''}`}
           onClick={onToggleLamp}
           aria-pressed={lampOn}
           aria-label={lampOn ? 'Turn the lamp off (light mode)' : 'Turn the lamp on (dark mode)'}
@@ -57,6 +62,16 @@ export function Room({ scale, lampOn, onToggleLamp }) {
           <span className="lamp-cord">
             <span className="lamp-bead" />
           </span>
+          {/* What the lamp does: a moon to go dark, a sun to go back to light. */}
+          <span aria-hidden className="lamp-mode-badge">
+            {lampOn ? <Sun /> : <Moon />}
+          </span>
+          {/* First-visit demo: a hand pulls the cord. */}
+          {showLampHint && (
+            <span aria-hidden className="lamp-hint-hand">
+              <Pointer />
+            </span>
+          )}
         </button>
         <div aria-hidden className="sideboard-books" />
         {/* Potted plant on the right end of the sideboard. */}
