@@ -238,9 +238,9 @@ svg.wall-sticker {
   bottom: 64px; left: 28px; width: 100px; height: 72px;
   background: linear-gradient(180deg, #f5ead9, #e2cfb2);
   clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);
+  filter: brightness(1.06);
   transition: background 0.4s ease, filter 0.4s ease;
 }
-.lamp-switch:hover .sideboard-lamp-shade { filter: brightness(1.06); }
 .lamp-on .sideboard-lamp-shade {
   background: linear-gradient(180deg, #fff6df, #ffd98f);
   filter: drop-shadow(0 0 18px rgba(255, 200, 110, 0.9));
