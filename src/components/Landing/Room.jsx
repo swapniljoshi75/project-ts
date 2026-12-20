@@ -28,7 +28,7 @@ export function Room({ scale }) {
         <div className="couch-arm" style={{ left: 40 }} />
         <div className="couch-arm" style={{ left: 830 }} />
 
-        {/* Sideboard with a lamp, books, a vase and a plant. */}
+        {/* Sideboard with a lamp, books and a plant. */}
         <div className="sideboard">
           <div className="sideboard-glow" />
           <div className="sideboard-body" />
@@ -37,7 +37,6 @@ export function Room({ scale }) {
           <div className="sideboard-lamp-base" />
           <div className="sideboard-lamp-shade" />
           <div className="sideboard-books" />
-          <div className="sideboard-vase" />
           {/* Potted plant on the right end of the sideboard. */}
           <div className="plant">
             <div className="plant-leaf" style={{ transform: 'rotate(-48deg)' }} />
