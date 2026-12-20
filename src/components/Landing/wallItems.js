@@ -39,7 +39,6 @@ const PHOTOS = [
   { type: 'polaroid', src: photo('toddler-joy'), w: 140, h: 130, caption: 'first steps', tape: 2 },
   { type: 'print', src: photo('wedding-rings'), w: 150, h: 120, pin: '#c9584f' },
   { type: 'frame', src: photo('smile-denim'), w: 130, h: 165, finish: 'white' },
-  { type: 'print', src: photo('concert'), w: 150, h: 120, tape: 3 },
   { type: 'frame', src: photo('couple-sunset'), w: 150, h: 120, finish: 'white', sticker: { kind: 'heart', color: '#e4502a', corner: 'tr', tilt: 10 } },
   { type: 'print', src: photo('mom-kids-sofa'), w: 150, h: 120, tape: 2 },
   { type: 'polaroid', src: photo('family-sunset'), w: 150, h: 112, caption: 'family ♡', tape: 6 },
@@ -82,23 +81,18 @@ const BIG_PHOTOS = [
 const SMALL_PHOTOS = [
   { type: 'print', src: photo('friends-jump'), w: 140, h: 100, tape: 2 },
   { type: 'frame', src: photo('portrait-pink'), w: 126, h: 140, finish: 'white' },
-  { type: 'polaroid', src: photo('kids-laughing'), w: 140, h: 88, caption: 'giggles', tape: 5 },
   { type: 'print', src: photo('coffee-laugh'), w: 140, h: 100, pin: '#c9584f' },
+  { type: 'print', src: photo('mother-son-beach'), w: 140, h: 100, tape: 4 },
 
   { type: 'frame', src: photo('hat-smile'), w: 126, h: 140, finish: 'white' },
-  { type: 'print', src: photo('mother-son-beach'), w: 140, h: 100, tape: 4 },
   { type: 'print', src: photo('baby-toys'), w: 140, h: 110, pin: '#3e8a7a', sticker: { kind: 'heart', color: '#e46a8a', corner: 'tr', tilt: 12, size: 36 } },
   { type: 'polaroid', src: photo('bike-ride'), w: 140, h: 88, caption: 'sundays', tape: 1 },
-
   { type: 'print', src: photo('dad-kids'), w: 140, h: 100, tape: 6 },
-  { type: 'polaroid', src: photo('kids-meadow'), w: 140, h: 88, caption: 'play time', tape: 3 },
-  { type: 'frame', src: photo('together'), w: 126, h: 140, finish: 'white' },
-  { type: 'print', src: photo('party'), w: 140, h: 100, pin: '#e0a43c' },
 
+  { type: 'frame', src: photo('together'), w: 120, h: 125, finish: 'white' },
   { type: 'polaroid', src: photo('study-buddies'), w: 140, h: 88, caption: 'study gang', tape: 2 },
-  { type: 'print', src: photo('street-laughs'), w: 140, h: 100, tape: 5 },
-  { type: 'frame', src: photo('city-wander'), w: 126, h: 140, finish: 'white' },
-  { type: 'print', src: photo('lazy-sunday'), w: 140, h: 110, pin: '#c9584f' },
+  { type: 'print', src: photo('lazy-sunday'), w: 140, h: 100, pin: '#c9584f' },
+  { type: 'frame', src: photo('city-wander'), w: 120, h: 120, finish: 'white' },
 ];
 
 /** Quote cards and handwritten notes: one in every third column. */
@@ -183,8 +177,7 @@ export function buildWall(rows, { extraRow = false } = {}) {
   const fitted = [];
   for (let c = 0; ; c++) {
     const kind = ['big', 'quote', 'photo'][c % 3];
-    if (kind === 'photo' && extraRow) {
-      if (pools.small.length < rows + 1) break;
+    if (kind === 'photo' && extraRow && pools.small.length >= rows + 1) {
       fitted.push({ col: pools.small.splice(0, rows + 1).map((item) => ({ ...item, small: true })), key: c });
       continue;
     }
