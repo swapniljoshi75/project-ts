@@ -47,10 +47,10 @@ const BASE_COLUMNS = [
     { type: 'frame', src: photo('little-photographer'), w: 140, h: 170, finish: 'white' },
     { type: 'print', src: photo('mom-kids-sofa'), w: 150, h: 120, tape: 2 },
     { type: 'frame', src: photo('friends-laughing'), w: 210, h: 165, finish: 'white' },
-    { type: 'print', src: photo('family-beach'), w: 140, h: 150, pin: '#3e8a7a' },
+    { type: 'frame', src: photo('couple-sunset'), w: 150, h: 125, finish: 'white', sticker: { kind: 'heart', color: '#e4502a', corner: 'tr', tilt: 10 } },
   ],
   [
-    { type: 'frame', src: photo('couple-sunset'), w: 150, h: 125, finish: 'white', sticker: { kind: 'heart', color: '#e4502a', corner: 'tr', tilt: 10 } },
+    { type: 'print', src: photo('family-beach'), w: 140, h: 150, pin: '#3e8a7a' },
     { type: 'print', src: photo('friends-together'), w: 150, h: 120, pin: '#3e8a7a' },
     { type: 'print', src: photo('lazy-sunday'), w: 200, h: 200, tape: 5 },
     { type: 'polaroid', src: photo('kids-forest'), w: 130, caption: 'summer camp', tape: 1 },
