@@ -58,8 +58,9 @@ export function Landing() {
       <section className="rise-in relative mx-4 w-full max-w-[500px] -rotate-1 bg-[#fffdf9] px-7 pt-10 pb-9 text-center text-ink shadow-[0_2px_6px_rgba(20,12,6,.12),0_40px_80px_-24px_rgba(20,12,6,.65)] sm:px-11 sm:pt-11 sm:pb-10">
         <span className="wall-tape" style={{ '--tape': '#e9cf9a', width: 110, marginLeft: -55 }} />
         <p className="font-hand text-[24px] text-[#a0694a] sm:text-[26px]">a wall that’s all yours</p>
-        <h1 className="font-script mt-1 text-[64px] leading-[1.1] text-black sm:text-[76px]">touchstack</h1>
-        <p className="font-serif text-[21px] leading-snug sm:text-[24px]">Every moment deserves a place.</p>
+        <h1 className="mt-1.5 font-serif text-[29px] leading-[1.15] sm:text-[36px]">
+          Every moment deserves a place on your wall.
+        </h1>
         <p className="mt-3.5 text-[15px] text-ink-soft">
           Photos, quotes, art, tickets and polaroids, taped up just the way you like.
         </p>

@@ -10,7 +10,7 @@ We're building the app one step at a time. Right now it contains only the **firs
 
 - An off-white gallery wall of sample photos, polaroids, paintings, quotes and tickets
   (bundled in `public/wall/`, credits in `public/wall/CREDITS.md`)
-- A taped-up welcome card over a slightly dimmed wall: *touchstack — Every moment deserves a place.*
+- A taped-up welcome card over a slightly dimmed wall: *"Every moment deserves a place on your wall."*
 - An **Add Your First Moment** button, which is visible but **not clickable yet**
 
 ## Run it
@@ -44,4 +44,4 @@ src/
       └─ wallItems.js             # What hangs where on the sample wall
 ```
 
-**Stack:** React 19 · JavaScript (JSX) · Vite · Tailwind CSS v4 · lucide-react. Fonts (Inter, Playfair Display, Caveat, Great Vibes) are bundled from npm, so the page makes no network requests.
+**Stack:** React 19 · JavaScript (JSX) · Vite · Tailwind CSS v4 · lucide-react. Fonts (Inter, Playfair Display, Caveat) are bundled from npm, so the page makes no network requests.
