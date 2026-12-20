@@ -3,11 +3,14 @@
 @theme {
   --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-serif: 'Playfair Display', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
 
   --color-paper: #fbf8f3;
   --color-cream: #f5efe6;
   --color-ink: #2b2420;
   --color-ink-soft: #6b5f55;
+  --color-brand: #d9692e;
+  --color-brand-deep: #b9531f;
 
   --shadow-soft: 0 1px 2px rgba(40, 25, 10, 0.06), 0 8px 24px -10px rgba(40, 25, 10, 0.25);
   --shadow-float: 0 2px 6px rgba(40, 25, 10, 0.06), 0 24px 60px -20px rgba(40, 25, 10, 0.45);
@@ -24,21 +27,58 @@
   }
 }
 
-/* Warm off-white wall with a fine paint grain (inline SVG, no network). */
+/* Off-white wall with a fine paint grain (inline SVG, no network). */
 .wall-warm {
-  background-color: #f2eadf;
+  background-color: #f6f3ee;
   background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.sticker {
-  overflow: visible;
-  filter: drop-shadow(0 0 0 #fffdf8) drop-shadow(0 1.5px 1.2px rgba(40, 25, 10, 0.3));
+/* ---- Items pinned on the wall ---- */
+.wall-shadow {
+  box-shadow: 0 1px 2px rgba(40, 25, 10, 0.12), 0 10px 22px -10px rgba(40, 25, 10, 0.38);
 }
-.sticker path {
-  stroke: #fffdf8;
-  stroke-width: 8;
-  paint-order: stroke;
-  stroke-linejoin: round;
+.wall-frame--gold {
+  background: linear-gradient(135deg, #c9a46a, #8f6a35 50%, #d4b27a);
+}
+.wall-frame--oak {
+  background: linear-gradient(135deg, #d8bf98, #b89468 50%, #dcc6a2);
+}
+.wall-frame--black {
+  background: #2a2522;
+}
+.wall-frame--white {
+  background: #fbfaf7;
+  box-shadow: inset 0 0 0 1px #e8e2d8, 0 1px 2px rgba(40, 25, 10, 0.12), 0 10px 22px -10px rgba(40, 25, 10, 0.38);
+}
+/* Washi tape: translucent, striped, with torn ends. */
+.wall-tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 74px;
+  height: 22px;
+  margin-left: -37px;
+  opacity: 0.85;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0 4px, transparent 4px 8px), var(--tape);
+  clip-path: polygon(2% 0, 98% 4%, 100% 50%, 97% 100%, 3% 96%, 0 50%);
+}
+.wall-pin {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  z-index: 2;
+  width: 13px;
+  height: 13px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff88 0 2px, var(--pin) 3px);
+  box-shadow: 1px 3px 3px rgba(0, 0, 0, 0.3);
+}
+/* Ticket stub with punched notches on both ends. */
+.wall-ticket {
+  mask:
+    radial-gradient(circle at 0 50%, transparent 6px, #000 6.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 6px, #000 6.5px) right / 51% 100% no-repeat;
 }
 
 @keyframes fade-in {

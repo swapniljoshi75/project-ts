@@ -1,4 +1,4 @@
-# Life Moments Wall
+# touchstack
 
 > *Every moment deserves a place.*
 
@@ -8,9 +8,10 @@ A personal memory wall: hang your photographs on a wide, horizontal wall, like a
 
 We're building the app one step at a time. Right now it contains only the **first landing page**:
 
-- A header with the Life Moments logo, name and tagline
-- An empty warm-white wall with soft gallery lighting and dashed "ghost" frames
-- The message *"Your wall is waiting for its first memory."*
+- A header with the touchstack logo (an orange "ts" polaroid), name and tagline
+- An off-white gallery wall of sample photos, polaroids, paintings, quotes and tickets
+  (bundled in `public/wall/`, credits in `public/wall/CREDITS.md`)
+- A taped-up welcome card: *"Every moment deserves a place on your wall."*
 - An **Add Your First Moment** button, which is visible but **not clickable yet**
 
 ## Run it
@@ -39,7 +40,10 @@ src/
 ├─ App.jsx                        # Page layout
 └─ components/
    ├─ Header/Header.jsx           # Logo, name, tagline
-   └─ Landing/Landing.jsx         # Empty-wall landing page
+   └─ Landing/
+      ├─ Landing.jsx              # Landing page: sample wall + welcome card
+      ├─ WallItem.jsx             # Polaroids, prints, frames, notes, tickets, photo strip
+      └─ wallItems.js             # What hangs where on the sample wall
 ```
 
-**Stack:** React 19 · JavaScript (JSX) · Vite · Tailwind CSS v4 · lucide-react. Fonts (Inter, Playfair Display) are bundled from npm, so the page makes no network requests.
+**Stack:** React 19 · JavaScript (JSX) · Vite · Tailwind CSS v4 · lucide-react. Fonts (Inter, Playfair Display, Caveat) are bundled from npm, so the page makes no network requests.

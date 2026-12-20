@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client';
 // Fonts are bundled locally (no requests to font CDNs).
 import '@fontsource-variable/inter';
 import '@fontsource/playfair-display/400.css';
+import '@fontsource/playfair-display/400-italic.css';
+import '@fontsource/caveat/600.css';
 import './index.css';
 import App from './App';
 

@@ -1,74 +1,60 @@
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Plus } from 'lucide-react';
+import { WallItem } from './WallItem';
+import { WALL_HEIGHT, WALL_ITEMS, WALL_WIDTH } from './wallItems';
 
-/** Dashed outlines hinting at frames that will one day hang on the wall. */
-const GHOST_FRAMES = [
-  { w: 160, h: 200, x: -400, y: -60, r: -5 },
-  { w: 220, h: 160, x: 400, y: -150, r: 4 },
-  { w: 130, h: 130, x: -340, y: 190, r: 3 },
-  { w: 150, h: 190, x: 390, y: 140, r: -3 },
-];
-
-function HeartSticker() {
-  return (
-    <svg viewBox="0 0 100 100" width="46" height="46" aria-hidden className="sticker">
-      <path d="M50 86 C18 64 8 46 14 30 C20 14 42 12 50 30 C58 12 80 14 86 30 C92 46 82 64 50 86Z" fill="#e45d62" />
-    </svg>
-  );
+/** Scale that makes the fixed-size sample wall cover its container. */
+function useCoverScale(ref) {
+  const [scale, setScale] = useState(1);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const update = () => setScale(Math.max(el.clientWidth / WALL_WIDTH, el.clientHeight / WALL_HEIGHT));
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref]);
+  return scale;
 }
 
-function SparkleSticker() {
-  return (
-    <svg viewBox="0 0 100 100" width="44" height="44" aria-hidden className="sticker">
-      <path d="M44 10 C47 36 52 41 78 44 C52 47 47 52 44 78 C41 52 36 47 10 44 C36 41 41 36 44 10Z" fill="#f4c55c" />
-      <path d="M76 58 C77 70 79 72 90 73 C79 74 77 76 76 88 C75 76 73 74 62 73 C73 72 75 70 76 58Z" fill="#f7d98a" />
-    </svg>
-  );
-}
-
-/** First-run landing: an empty wall waiting for its first memory. */
+/** First-run landing: a sample gallery wall that shows what yours could hold. */
 export function Landing() {
+  const mainRef = useRef(null);
+  const scale = useCoverScale(mainRef);
+
   return (
-    <main className="wall-warm relative flex min-h-0 flex-1 items-center justify-center overflow-hidden">
-      {/* Gallery lighting */}
+    <main ref={mainRef} className="wall-warm relative flex min-h-0 flex-1 items-center justify-center overflow-hidden">
+      {/* Sample wall: photos, paintings, quotes and keepsakes. Decorative only. */}
+      <div
+        aria-hidden
+        className="fade-in pointer-events-none absolute top-1/2 left-1/2 select-none"
+        style={{ width: WALL_WIDTH, height: WALL_HEIGHT, transform: `translate(-50%, -50%) scale(${scale})` }}
+      >
+        {WALL_ITEMS.map((item) => (
+          <WallItem key={item.id} item={item} />
+        ))}
+      </div>
+
+      {/* Soft gallery lighting, and a gentle fade behind the welcome card. */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(120% 70% at 50% -12%, rgba(255,246,228,.55), transparent 62%), radial-gradient(140% 120% at 50% 45%, transparent 58%, rgba(30,18,8,.12) 100%)',
+            'radial-gradient(30% 34% at 50% 47%, rgba(246,243,238,.7) 60%, rgba(246,243,238,0) 100%), radial-gradient(120% 70% at 30% -10%, rgba(255,250,240,.45), transparent 60%), radial-gradient(140% 120% at 50% 45%, transparent 60%, rgba(30,18,8,.10) 100%)',
         }}
       />
 
-      {GHOST_FRAMES.map((f, i) => (
-        <div
-          key={i}
-          aria-hidden
-          className="fade-in absolute hidden rounded-[3px] border-2 border-dashed border-[#8a6a4a]/25 md:block"
-          style={{
-            width: f.w,
-            height: f.h,
-            left: `calc(50% + ${f.x - f.w / 2}px)`,
-            top: `calc(50% + ${f.y - f.h / 2}px)`,
-            rotate: `${f.r}deg`,
-            animationDelay: `${100 + i * 80}ms`,
-          }}
-        />
-      ))}
-      <div className="fade-in absolute hidden md:block" style={{ left: 'calc(50% - 330px)', top: 'calc(50% - 190px)', rotate: '-12deg', animationDelay: '500ms' }}>
-        <HeartSticker />
-      </div>
-      <div className="fade-in absolute hidden md:block" style={{ left: 'calc(50% + 300px)', top: 'calc(50% - 30px)', rotate: '10deg', animationDelay: '650ms' }}>
-        <SparkleSticker />
-      </div>
-
-      <section className="rise-in relative mx-4 max-w-md rounded-[28px] bg-paper/85 px-7 py-8 text-center text-ink shadow-float ring-1 ring-black/5 backdrop-blur-md sm:px-10 sm:py-10">
-        <div className="mx-auto mb-5 w-fit -rotate-3 bg-white p-2 pb-7 shadow-soft">
-          <div className="grid h-20 w-24 place-items-center bg-gradient-to-br from-[#f3d6bf] to-[#e3b898]">
-            <Plus className="text-white" size={30} strokeWidth={2.5} />
-          </div>
-        </div>
-        <h1 className="font-serif text-[28px] leading-tight sm:text-[32px]">Your wall is waiting for its first memory.</h1>
-        <p className="mt-3 text-[15px] text-ink-soft">Start collecting the moments that make life beautiful.</p>
+      <section className="rise-in relative mx-4 w-full max-w-[500px] -rotate-1 bg-[#fffdf9] px-7 pt-10 pb-9 text-center text-ink shadow-float sm:px-11 sm:pt-11 sm:pb-10">
+        <span className="wall-tape" style={{ '--tape': '#e9cf9a', width: 110, marginLeft: -55 }} />
+        <p className="font-hand text-[24px] text-[#a0694a] sm:text-[26px]">a wall that’s all yours</p>
+        <h1 className="mt-1.5 font-serif text-[29px] leading-[1.15] sm:text-[36px]">
+          Every moment deserves a place on your wall.
+        </h1>
+        <p className="mt-3.5 text-[15px] text-ink-soft">
+          Photos, quotes, art, tickets and polaroids, taped up just the way you like.
+        </p>
         <div className="mt-7 flex justify-center">
           {/* Not wired up yet — the creation flow comes next. */}
           <button
