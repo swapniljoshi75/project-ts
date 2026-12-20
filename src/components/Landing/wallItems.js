@@ -75,8 +75,7 @@ const BIG_PHOTOS = [
 
 /**
  * Smaller photos for the columns that hold one extra item on wide screens
- * (see buildWall's `extraRow`). They are sized so that four fill the height
- * where other columns hold three.
+ * (see buildWall's `small`).
  */
 const SMALL_PHOTOS = [
   { type: 'print', src: photo('friends-jump'), w: 140, h: 100, tape: 2 },
@@ -168,24 +167,35 @@ const BIG_ROWS = [0, 2, 1, 4, 3];
  * Builds one strip of the wall with `rows` items in every column, side by
  * side. Every third column holds one quote card, the column before it holds
  * one bigger photo, and the rest are regular photos. It uses as many columns as
- * the photos can fill completely. With `extraRow`, the regular columns
- * between them hold one more item, all smaller photos. The landing page
+ * the photos can fill completely, or `columns` columns. With `small`, the
+ * regular columns between them hold the smaller photos instead, shared
+ * evenly. `photoLimit` keeps the wall to the first that-many regular photos. The landing page
  * repeats this strip and slides it sideways for an endless horizontal scroll.
  */
-export function buildWall(rows, { extraRow = false } = {}) {
-  const pools = { photo: [...PHOTOS], big: [...BIG_PHOTOS], quote: [...QUOTES], small: [...SMALL_PHOTOS] };
+export function buildWall(rows, { columns = Infinity, small = false, photoLimit = PHOTOS.length } = {}) {
+  const pools = { photo: PHOTOS.slice(0, photoLimit), big: [...BIG_PHOTOS], quote: [...QUOTES], small: [...SMALL_PHOTOS] };
+  const smallColumns = Math.floor(columns / 3);
   const fitted = [];
-  for (let c = 0; ; c++) {
+  for (let c = 0; c < columns; c++) {
     const kind = ['big', 'quote', 'photo'][c % 3];
-    if (kind === 'photo' && extraRow && pools.small.length >= rows + 1) {
-      fitted.push({ col: pools.small.splice(0, rows + 1).map((item) => ({ ...item, small: true })), key: c });
+    if (kind === 'photo' && small) {
+      // Share the small photos evenly between the remaining small columns.
+      const left = smallColumns - fitted.filter((f) => f.small).length;
+      const take = Math.ceil(pools.small.length / Math.max(1, left));
+      if (!take) break;
+      fitted.push({ col: pools.small.splice(0, take).map((item) => ({ ...item, small: true })), key: c, small: true });
       continue;
     }
     const special = kind === 'photo' ? 0 : 1;
-    if (pools.photo.length < rows - special || (special && !pools[kind].length)) break;
-    const col = pools.photo.splice(0, rows - special);
+    if (special && !pools[kind].length) break;
+    // With a column limit, a column takes whatever regular photos are left
+    // rather than stopping the wall short.
+    const need = rows - special;
+    if (pools.photo.length < need && columns === Infinity) break;
+    if (!pools.photo.length && !special) break;
+    const col = pools.photo.splice(0, need);
     if (special) {
-      const at = (kind === 'big' ? BIG_ROWS : QUOTE_ROWS)[Math.floor(c / 3) % 5] % rows;
+      const at = (kind === 'big' ? BIG_ROWS : QUOTE_ROWS)[Math.floor(c / 3) % 5] % (col.length + 1);
       col.splice(at, 0, pools[kind].shift());
     }
     fitted.push({ col, key: c });
