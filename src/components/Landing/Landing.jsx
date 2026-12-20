@@ -13,65 +13,6 @@ import { buildWall } from './wallItems';
 const WIDE_SCREEN = 1024;
 const WALLS = { wide: buildWall(4, { quoteEvery: 3 }), narrow: buildWall(6) };
 
-/** Clear space kept around the welcome text, and how soft its edge is, in px. */
-const TEXT_CLEARANCE = 10;
-const TEXT_FADE = 28;
-
-/**
- * Builds a mask for the wall that hides the photos inside one soft-edged circle
- * around the welcome text, logo and button, so photos scrolling past fade out
- * around it and back in again.
- */
-function useTextMask(mainRef, textRef) {
-  const [mask, setMask] = useState('none');
-  useLayoutEffect(() => {
-    const main = mainRef.current;
-    const text = textRef.current;
-    if (!main || !text) return undefined;
-    const update = () => {
-      const box = main.getBoundingClientRect();
-      const rects = [];
-      // Each rendered line of text...
-      const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
-      const range = document.createRange();
-      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-        if (!node.textContent.trim()) continue;
-        range.selectNodeContents(node);
-        rects.push(...range.getClientRects());
-      }
-      // ...plus the logo swash and the button.
-      text.querySelectorAll('svg, button').forEach((el) => rects.push(el.getBoundingClientRect()));
-
-      // One soft-edged circle that just covers all of it.
-      const live = rects.filter((r) => r.width && r.height);
-      if (!live.length) return;
-      const left = Math.min(...live.map((r) => r.left)) - box.left;
-      const right = Math.max(...live.map((r) => r.right)) - box.left;
-      const top = Math.min(...live.map((r) => r.top)) - box.top;
-      const bottom = Math.max(...live.map((r) => r.bottom)) - box.top;
-      const cx = (left + right) / 2;
-      const cy = (top + bottom) / 2;
-      const radius = Math.max(right - left, bottom - top) / 2 + TEXT_CLEARANCE + TEXT_FADE;
-      const holes = `<circle cx="${cx}" cy="${cy}" r="${radius}"/>`;
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${box.width}" height="${box.height}"><filter id="f"><feGaussianBlur stdDeviation="${TEXT_FADE / 2}"/></filter><rect width="100%" height="100%" fill="#fff"/><g fill="#000" filter="url(#f)">${holes}</g></svg>`;
-      setMask(`url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
-    };
-    update();
-    // Text moves when the screen resizes, once the web fonts arrive...
-    const observer = new ResizeObserver(update);
-    observer.observe(main);
-    observer.observe(text);
-    document.fonts?.ready.then(update);
-    // ...and after its rise-in animation settles.
-    text.addEventListener('animationend', update);
-    return () => {
-      observer.disconnect();
-      text.removeEventListener('animationend', update);
-    };
-  }, [mainRef, textRef]);
-  return mask;
-}
-
 /** How far the couch back rises above the bottom of the screen, in room-scene units (see Room.jsx). */
 const COUCH_TOP = 433;
 
@@ -113,44 +54,28 @@ function useWallFit(ref) {
 /** First-run landing: a slowly scrolling sample gallery wall that shows what yours could hold. */
 export function Landing() {
   const mainRef = useRef(null);
-  const textRef = useRef(null);
   const { wall, scale, copies, pad, roomScale } = useWallFit(mainRef);
-  const textMask = useTextMask(mainRef, textRef);
 
-  // The welcome text sits straight on the wall, centered a little above the
-  // middle so it stays clear of the furniture. Photos fade out around it.
+  // Smaller screens center the card a little above the middle, clear of the
+  // furniture; wide screens tuck it into the bottom-right corner.
   return (
     <main
       ref={mainRef}
-      className="wall-warm relative flex min-h-0 flex-1 items-center justify-center overflow-hidden pb-[calc(300px*var(--room-scale))] lg:pb-[calc(380px*var(--room-scale))]"
+      className="wall-warm relative flex min-h-0 flex-1 items-center justify-center overflow-hidden pb-[calc(300px*var(--room-scale))] lg:items-end lg:justify-end lg:pr-[4vw] lg:pb-10"
       style={{ '--room-scale': roomScale }}
     >
-      {/* Sample wall: photos of life moments, quotes, notes and stickers, scrolling sideways. Decorative only.
-          The photos fade out in a circle around the welcome text. */}
+      {/* Sample wall: photos of life moments, quotes, notes and stickers, scrolling sideways. Decorative only. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-        style={{
-          maskImage: textMask,
-          WebkitMaskImage: textMask,
-          maskSize: '100% 100%',
-          WebkitMaskSize: '100% 100%',
-          // The mask is white with black holes, so it is read by brightness.
-          maskMode: 'luminance',
-          WebkitMaskSourceType: 'luminance',
-        }}
+        className="fade-in pointer-events-none absolute top-0 left-0 origin-top-left select-none"
+        style={{ height: wall.height, top: pad, transform: `scale(${scale})` }}
       >
-        <div
-          className="fade-in absolute top-0 left-0 origin-top-left select-none"
-          style={{ height: wall.height, top: pad, transform: `scale(${scale})` }}
-        >
-          <div className="wall-scroll relative" style={{ '--strip': `${wall.width}px`, width: wall.width * copies, height: wall.height }}>
-            {Array.from({ length: copies }, (_, copy) =>
-              wall.items.map((item) => (
-                <WallItem key={`${copy}:${item.id}`} item={{ ...item, x: item.x + copy * wall.width }} />
-              )),
-            )}
-          </div>
+        <div className="wall-scroll relative" style={{ '--strip': `${wall.width}px`, width: wall.width * copies, height: wall.height }}>
+          {Array.from({ length: copies }, (_, copy) =>
+            wall.items.map((item) => (
+              <WallItem key={`${copy}:${item.id}`} item={{ ...item, x: item.x + copy * wall.width }} />
+            )),
+          )}
         </div>
       </div>
 
@@ -163,7 +88,7 @@ export function Landing() {
 
       <Room scale={roomScale} />
 
-      <IntroCard ref={textRef} />
+      <IntroCard />
     </main>
   );
 }
