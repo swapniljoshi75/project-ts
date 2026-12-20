@@ -1,5 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Plus } from 'lucide-react';
+import { IntroCard } from './IntroCard';
 import { WallItem } from './WallItem';
 import { COLUMN_WIDTH, MAX_COLUMNS, MIN_COLUMNS, WALL_HEIGHT, buildWall } from './wallItems';
 
@@ -55,27 +55,7 @@ export function Landing() {
         }}
       />
 
-      <section className="rise-in relative mx-4 w-full max-w-[500px] -rotate-1 bg-[#fffdf9] px-7 pt-10 pb-9 text-center text-ink shadow-[0_2px_6px_rgba(20,12,6,.12),0_40px_80px_-24px_rgba(20,12,6,.65)] sm:px-11 sm:pt-11 sm:pb-10">
-        <span className="wall-tape" style={{ '--tape': '#e9cf9a', width: 110, marginLeft: -55 }} />
-        <p className="font-hand text-[24px] text-[#a0694a] sm:text-[26px]"><span className="text-[34px] sm:text-[38px]">touchstack</span> - a wall of moments</p>
-        <h1 className="mt-1.5 font-serif text-[29px] leading-[1.15] sm:text-[36px]">
-          Every moment deserves a place on your wall.
-        </h1>
-        <p className="mt-3.5 text-[15px] text-ink-soft">
-          All your favorite moments, together on one digital wall.
-        </p>
-        <div className="mt-7 flex justify-center">
-          {/* Not wired up yet — the creation flow comes next. */}
-          <button
-            type="button"
-            disabled
-            aria-disabled="true"
-            className="flex h-12 cursor-default items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-paper shadow-soft"
-          >
-            <Plus size={18} /> Add Your First Moment
-          </button>
-        </div>
-      </section>
+      <IntroCard />
     </main>
   );
 }

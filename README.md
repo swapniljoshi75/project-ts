@@ -40,6 +40,7 @@ src/
 └─ components/
    └─ Landing/
       ├─ Landing.jsx              # Landing page: sample wall + welcome card
+      ├─ IntroCard.jsx            # The welcome card
       ├─ WallItem.jsx             # Polaroids, prints, frames, notes, tickets, photo strip
       └─ wallItems.js             # What hangs where on the sample wall
 ```
