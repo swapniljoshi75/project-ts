@@ -1,0 +1,42 @@
+/**
+ * The cozy living room in front of the photo wall: a wooden floor, a grey couch
+ * in the left corner and a sideboard with a lamp. Decorative only.
+ *
+ * The furniture is drawn in a fixed 1000-unit scene and scaled with `scale`,
+ * so it keeps its proportions on every screen size.
+ */
+export function Room({ scale }) {
+  return (
+    <div aria-hidden className="room pointer-events-none absolute inset-0 select-none" style={{ '--room-scale': scale }}>
+      <div className="room-baseboard" />
+      <div className="room-floor" />
+
+      <div className="room-scene">
+        {/* Couch, tucked into the left corner. */}
+        <div className="couch-shadow" />
+        <div className="couch-leg" style={{ left: 90 }} />
+        <div className="couch-leg" style={{ left: 894 }} />
+        <div className="couch-back" />
+        <div className="couch-seat" style={{ left: 130 }} />
+        <div className="couch-seat" style={{ left: 495 }} />
+        <div className="couch-skirt" />
+        <div className="couch-arm" style={{ left: 40 }} />
+        <div className="couch-arm" style={{ left: 830 }} />
+        <div className="couch-pillow couch-pillow-navy" />
+        <div className="couch-pillow couch-pillow-cream" />
+
+        {/* Sideboard with a lamp, books and a vase. */}
+        <div className="sideboard">
+          <div className="sideboard-glow" />
+          <div className="sideboard-body" />
+          <div className="sideboard-leg" style={{ left: 24 }} />
+          <div className="sideboard-leg" style={{ right: 24 }} />
+          <div className="sideboard-lamp-base" />
+          <div className="sideboard-lamp-shade" />
+          <div className="sideboard-books" />
+          <div className="sideboard-vase" />
+        </div>
+      </div>
+    </div>
+  );
+}
