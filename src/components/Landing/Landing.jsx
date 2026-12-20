@@ -15,12 +15,12 @@ const WALLS = { wide: buildWall(4, { quoteEvery: 3 }), narrow: buildWall(6) };
 
 /** Clear space kept around the welcome text, and how soft its edge is, in px. */
 const TEXT_CLEARANCE = 10;
-const TEXT_FADE = 14;
+const TEXT_FADE = 28;
 
 /**
- * Builds a mask for the wall that hides the photos only where the welcome text,
- * logo and button are, hugging each line of text, so photos scrolling past fade
- * out around the words and back in again.
+ * Builds a mask for the wall that hides the photos inside one soft-edged circle
+ * around the welcome text, logo and button, so photos scrolling past fade out
+ * around it and back in again.
  */
 function useTextMask(mainRef, textRef) {
   const [mask, setMask] = useState('none');
@@ -42,14 +42,17 @@ function useTextMask(mainRef, textRef) {
       // ...plus the logo swash and the button.
       text.querySelectorAll('svg, button').forEach((el) => rects.push(el.getBoundingClientRect()));
 
-      const pad = TEXT_CLEARANCE + TEXT_FADE;
-      const holes = rects
-        .filter((r) => r.width && r.height)
-        .map(
-          (r) =>
-            `<rect x="${r.left - box.left - pad}" y="${r.top - box.top - pad}" width="${r.width + pad * 2}" height="${r.height + pad * 2}" rx="${pad}"/>`,
-        )
-        .join('');
+      // One soft-edged circle that just covers all of it.
+      const live = rects.filter((r) => r.width && r.height);
+      if (!live.length) return;
+      const left = Math.min(...live.map((r) => r.left)) - box.left;
+      const right = Math.max(...live.map((r) => r.right)) - box.left;
+      const top = Math.min(...live.map((r) => r.top)) - box.top;
+      const bottom = Math.max(...live.map((r) => r.bottom)) - box.top;
+      const cx = (left + right) / 2;
+      const cy = (top + bottom) / 2;
+      const radius = Math.max(right - left, bottom - top) / 2 + TEXT_CLEARANCE + TEXT_FADE;
+      const holes = `<circle cx="${cx}" cy="${cy}" r="${radius}"/>`;
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${box.width}" height="${box.height}"><filter id="f"><feGaussianBlur stdDeviation="${TEXT_FADE / 2}"/></filter><rect width="100%" height="100%" fill="#fff"/><g fill="#000" filter="url(#f)">${holes}</g></svg>`;
       setMask(`url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
     };
@@ -123,7 +126,7 @@ export function Landing() {
       style={{ '--room-scale': roomScale }}
     >
       {/* Sample wall: photos of life moments, quotes, notes and stickers, scrolling sideways. Decorative only.
-          The photos fade out around the welcome text, hugging each line. */}
+          The photos fade out in a circle around the welcome text. */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 overflow-hidden"
