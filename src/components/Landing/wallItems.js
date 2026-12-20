@@ -11,7 +11,7 @@
 const photo = (name) => `/wall/${name}.jpg`;
 
 export const WALL_HEIGHT = 900;
-export const COLUMN_WIDTH = 168;
+export const COLUMN_WIDTH = 180;
 
 /** Items are drawn a little smaller than their natural size so the wall breathes. */
 export const ITEM_SCALE = 0.8;
@@ -55,7 +55,6 @@ const BASE_COLUMNS = [
   ],
   [
     { type: 'tickets' },
-    { type: 'print', src: photo('heart-hands'), w: 150, h: 120, tape: 2 },
     { type: 'frame', src: photo('big-win'), w: 130, h: 170, finish: 'white' },
     { type: 'print', src: photo('wedding-day'), w: 150, h: 120, pin: '#c9584f' },
     { type: 'frame', src: photo('kids-meadow'), w: 150, h: 125, finish: 'white' },
@@ -65,6 +64,7 @@ const BASE_COLUMNS = [
     { type: 'polaroid', src: photo('little-champ'), w: 140, caption: 'little champ', tape: 5 },
     { type: 'strip', srcs: [photo('booth-1'), photo('booth-2'), photo('booth-3')], w: 105, tape: 1 },
     { type: 'polaroid', src: photo('dad-kids'), w: 140, caption: 'Sunday', tape: 3 },
+    { type: 'print', src: photo('heart-hands'), w: 150, h: 120, tape: 2 },
     { type: 'print', src: photo('bike-ride'), w: 150, h: 120, pin: '#e0a43c' },
   ],
   [
@@ -126,6 +126,8 @@ function naturalSize(item) {
 // Fixed "random" offsets so the layout looks hand-hung but never changes.
 const TOP_OFFSETS = [26, 64, 16, 48, 34, 16, 56, 28, 42, 20, 60, 30];
 const BOTTOM_OFFSETS = [40, 18, 52, 22, 16, 44, 20, 34, 24, 50, 16, 38];
+const MIN_GAP = 50;
+const MAX_GAP = 80;
 const SIDE_JITTER = [-8, 10, -4, 12, -12, 6, -6, 8, 2, -10];
 
 /**
@@ -135,9 +137,13 @@ const SIDE_JITTER = [-8, 10, -4, 12, -12, 6, -6, 8, 2, -10];
 function layoutColumn(column, c, key) {
   const sizes = column.map((item) => naturalSize(item));
   const used = sizes.reduce((sum, s) => sum + s.h * ITEM_SCALE, 0);
-  const top = TOP_OFFSETS[key % TOP_OFFSETS.length];
   const bottom = BOTTOM_OFFSETS[key % BOTTOM_OFFSETS.length];
-  const gap = (WALL_HEIGHT - top - bottom - used) / (column.length - 1);
+  // Keep the space between items within MIN_GAP–MAX_GAP: a crowded column starts
+  // higher up, and a sparse one keeps the extra space below its last item.
+  const spare = (top) => (WALL_HEIGHT - top - bottom - used) / (column.length - 1);
+  let top = TOP_OFFSETS[key % TOP_OFFSETS.length];
+  if (spare(top) < MIN_GAP) top = Math.max(8, WALL_HEIGHT - bottom - used - MIN_GAP * (column.length - 1));
+  const gap = Math.min(MAX_GAP, Math.max(MIN_GAP, spare(top)));
 
   let y = top;
   return column.map((item, i) => {
