@@ -72,6 +72,21 @@ export function Room({ scale, lampOn, onToggleLamp }) {
             <span className="lamp-bead" />
           </span>
         </button>
+        {/* A small blue elephant figurine between the lamp and the sunflower. */}
+        <svg aria-hidden className="elephant" viewBox="0 0 100 76">
+          <path className="elephant-tail" d="M16 38 C8 40 6 48 9 54" />
+          <rect x="20" y="52" width="11" height="22" rx="4" />
+          <rect x="34" y="54" width="11" height="20" rx="4" />
+          <rect x="52" y="54" width="11" height="20" rx="4" />
+          <rect x="62" y="52" width="11" height="22" rx="4" />
+          <ellipse cx="44" cy="42" rx="30" ry="20" />
+          <circle cx="74" cy="30" r="16" />
+          <path d="M84 36 C94 40 96 52 92 60 C90 64 84 63 86 58 C88 52 86 46 80 44 Z" />
+          <ellipse className="elephant-ear" cx="66" cy="31" rx="11" ry="13" />
+          <ellipse className="elephant-ear-inner" cx="66" cy="31" rx="6.5" ry="8.5" />
+          <circle className="elephant-eye" cx="80" cy="26" r="2.2" />
+          <path className="elephant-tusk" d="M84 41 C88 44 90 46 93 45" />
+        </svg>
         {/* Potted sunflower on the right end of the sideboard: in full bloom in
             light mode, closed up and drooping in dark mode. */}
         <div aria-hidden className="plant">

@@ -337,6 +337,7 @@ html.lamp-dark body { background: #1f1f21; }
 .room-baseboard,
 .sideboard-body,
 .sideboard-leg,
+.elephant,
 .plant { transition: filter 0.6s ease; }
 /* Photos stay clear, just a little softer, like in a dim room. */
 .lamp-dark .wall-scroll { filter: brightness(0.8) saturate(0.92); }
@@ -345,6 +346,7 @@ html.lamp-dark body { background: #1f1f21; }
 .lamp-dark .room-baseboard { filter: brightness(0.3); }
 .lamp-dark .sideboard-body,
 .lamp-dark .sideboard-leg,
+.lamp-dark .elephant,
 .lamp-dark .plant { filter: brightness(0.75); }
 
 /* The welcome card follows the room into dark mode. */
@@ -359,6 +361,13 @@ html.lamp-dark body { background: #1f1f21; }
 .lamp-dark .intro-card .text-ink { color: #f4ece3; }
 .lamp-dark .intro-card .text-ink-soft { color: #c8b8a8; }
 
+.elephant { position: absolute; bottom: 178px; left: 178px; width: 100px; height: 76px; overflow: visible; }
+.elephant rect, .elephant ellipse, .elephant circle, .elephant path { fill: #6f9fd8; }
+.elephant .elephant-ear { fill: #5c8bc6; }
+.elephant .elephant-ear-inner { fill: #e9a9b4; }
+.elephant .elephant-eye { fill: #23324a; }
+.elephant .elephant-tail { fill: none; stroke: #6f9fd8; stroke-width: 3; stroke-linecap: round; }
+.elephant .elephant-tusk { fill: none; stroke: #fbf6ec; stroke-width: 3.5; stroke-linecap: round; }
 .plant { bottom: 180px; left: 305px; width: 90px; height: 230px; }
 .plant > div { position: absolute; }
 .plant-pot {
