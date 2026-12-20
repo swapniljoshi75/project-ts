@@ -27,7 +27,7 @@ const BASE_COLUMNS = [
   ],
   [
     { type: 'quote', w: 140, h: 170, finish: 'white', lines: ['Collect', 'moments,'], emphasis: 'not things.', byline: 'Life note', size: 18 },
-    { type: 'print', src: photo('wedding-rings'), w: 210, h: 170, pin: '#c9584f' },
+    { type: 'print', src: photo('wedding-rings'), w: 245, h: 235, pin: '#c9584f' },
     { type: 'note', w: 140, h: 160, bg: '#e9dcc4', size: 24, tape: 4, text: ['“Not all those', 'who wander', 'are lost.”'] },
     { type: 'polaroid', src: photo('family-sunset'), w: 150, h: 120, caption: 'family ♡', tape: 6 },
     { type: 'note', w: 140, h: 140, bg: '#fbe0d7', size: 27, tape: 5, text: ['enjoy the', 'little things ♡'] },
@@ -42,8 +42,8 @@ const BASE_COLUMNS = [
   [
     { type: 'frame', src: photo('couple-sunset'), w: 150, h: 125, finish: 'white', sticker: { kind: 'heart', color: '#e4502a', corner: 'tr', tilt: 10 } },
     { type: 'print', src: photo('friends-together'), w: 150, h: 120, pin: '#3e8a7a' },
-    { type: 'print', src: photo('lazy-sunday'), w: 140, h: 160, tape: 5 },
-    { type: 'polaroid', src: photo('kids-forest'), w: 140, caption: 'summer camp', tape: 1 },
+    { type: 'print', src: photo('lazy-sunday'), w: 200, h: 200, tape: 5 },
+    { type: 'polaroid', src: photo('kids-forest'), w: 130, caption: 'summer camp', tape: 1 },
     { type: 'print', src: photo('holding-hands'), w: 150, h: 120, tape: 6 },
   ],
   [
