@@ -5,9 +5,9 @@
  * The furniture is drawn in a fixed 1000-unit scene and scaled with `scale`,
  * so it keeps its proportions on every screen size.
  *
- * Light and dark mode are switched with a wall switchboard beside the lamp:
- * the lamp is plugged into its socket, and flipping the rocker turns the
- * lamp on (dark mode) or off (light mode). Everything else is decorative.
+ * The lamp is the switch between light and dark mode: it has a pull cord
+ * with a softly pulsing bead, and clicking the lamp switches it on (dark room,
+ * lamp lighting the wall) or off (daylight). Everything else is decorative.
  */
 export function Room({ scale, lampOn, onToggleLamp }) {
   return (
@@ -43,30 +43,19 @@ export function Room({ scale, lampOn, onToggleLamp }) {
         <div aria-hidden className="sideboard-body" />
         <div aria-hidden className="sideboard-leg" style={{ left: 24 }} />
         <div aria-hidden className="sideboard-leg" style={{ right: 24 }} />
-        {/* The lamp's cable runs along the sideboard to the wall socket. */}
-        <svg aria-hidden className="lamp-cable" viewBox="0 0 300 120">
-          <path d="M98 114 C150 122 196 116 203 72" />
-        </svg>
-        <div aria-hidden className="lamp-switch">
-          <span className="lamp-light" />
-          <span className="sideboard-lamp-base" />
-          <span className="sideboard-lamp-shade" />
-        </div>
-        {/* Wall switchboard: a socket with the lamp's plug, and the switch. */}
         <button
           type="button"
-          className="wall-switch"
+          className="lamp-switch"
           onClick={onToggleLamp}
           aria-pressed={lampOn}
           aria-label={lampOn ? 'Turn the lamp off (light mode)' : 'Turn the lamp on (dark mode)'}
         >
-          <span className="wall-switch-plate">
-            <span className="wall-switch-socket">
-              <span className="wall-switch-plug" />
-            </span>
-            <span className="wall-switch-rocker">
-              <span className="wall-switch-dot" />
-            </span>
+          <span className="lamp-light" />
+          <span className="sideboard-lamp-base" />
+          <span className="sideboard-lamp-shade" />
+          {/* Pull cord with a bead: the hint that the lamp can be switched. */}
+          <span className="lamp-cord">
+            <span className="lamp-bead" />
           </span>
         </button>
         <div aria-hidden className="sideboard-books" />
