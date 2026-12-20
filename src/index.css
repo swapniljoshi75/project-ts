@@ -19,6 +19,13 @@
   body,
   #root {
     height: 100%;
+    /* The landing page fills the screen exactly: no scrolling, and no elastic
+       overscroll bounce that would reveal blank space at the edges. */
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  html {
+    background: #f6f3ee;
   }
   body {
     @apply bg-cream font-sans text-ink antialiased;
