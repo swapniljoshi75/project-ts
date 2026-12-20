@@ -1,14 +1,15 @@
-/** touchstack logo: an editorial italic serif wordmark with a ruled tagline. */
+/** touchstack logo: a flowing signature with a brush underline and a spaced-out tagline. */
 export function Logo({ className = '' }) {
   return (
     <div className={`text-center ${className}`}>
-      <div className="font-serif text-[50px] leading-none font-semibold tracking-[-0.01em] text-[#e4502a] italic sm:text-[66px]">
+      <div className="relative inline-block -rotate-[5deg] font-[Pacifico,cursive] text-[50px] leading-[1.15] text-[#e4502a] sm:text-[68px]">
         touchstack
+        <svg aria-hidden viewBox="0 0 400 30" preserveAspectRatio="none" className="absolute bottom-[-12px] left-[8%] h-4 w-[84%] sm:bottom-[-16px] sm:h-5">
+          <path d="M4 20 C120 4 280 4 396 16" fill="none" stroke="#f08a5d" strokeWidth="5" strokeLinecap="round" />
+        </svg>
       </div>
-      <div className="mt-3.5 flex items-center justify-center gap-3 text-[10.5px] font-semibold tracking-[0.3em] whitespace-nowrap sm:gap-3.5 sm:tracking-[0.42em] text-ink uppercase sm:text-[12px]">
-        <span aria-hidden className="h-px w-6 bg-current opacity-50 sm:w-11" />
-        <span className="pl-[0.3em] sm:pl-[0.42em]">a wall of moments</span>
-        <span aria-hidden className="h-px w-6 bg-current opacity-50 sm:w-11" />
+      <div className="mt-7 pl-[0.42em] text-[11px] font-semibold tracking-[0.42em] text-ink uppercase sm:mt-8 sm:text-[13px]">
+        a wall of moments
       </div>
     </div>
   );
