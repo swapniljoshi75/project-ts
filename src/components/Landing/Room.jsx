@@ -28,25 +28,26 @@ export function Room({ scale }) {
         <div className="couch-skirt" />
         <div className="couch-arm" style={{ left: 40 }} />
         <div className="couch-arm" style={{ left: 830 }} />
+      </div>
 
-        {/* Sideboard with a lamp, books and a plant. */}
-        <div className="sideboard">
-          <div className="sideboard-glow" />
-          <div className="sideboard-body" />
-          <div className="sideboard-leg" style={{ left: 24 }} />
-          <div className="sideboard-leg" style={{ right: 24 }} />
-          <div className="sideboard-lamp-base" />
-          <div className="sideboard-lamp-shade" />
-          <div className="sideboard-books" />
-          {/* Potted plant on the right end of the sideboard. */}
-          <div className="plant">
-            <div className="plant-leaf" style={{ transform: 'rotate(-48deg)' }} />
-            <div className="plant-leaf" style={{ transform: 'rotate(-22deg)', height: 150 }} />
-            <div className="plant-leaf" style={{ transform: 'rotate(4deg)', height: 170 }} />
-            <div className="plant-leaf" style={{ transform: 'rotate(28deg)', height: 145 }} />
-            <div className="plant-leaf" style={{ transform: 'rotate(52deg)' }} />
-            <div className="plant-pot" />
-          </div>
+      {/* Sideboard with a lamp, books and a plant: beside the couch on wide
+          screens, in the bottom-right corner when the card is centered. */}
+      <div className="sideboard">
+        <div className="sideboard-glow" />
+        <div className="sideboard-body" />
+        <div className="sideboard-leg" style={{ left: 24 }} />
+        <div className="sideboard-leg" style={{ right: 24 }} />
+        <div className="sideboard-lamp-base" />
+        <div className="sideboard-lamp-shade" />
+        <div className="sideboard-books" />
+        {/* Potted plant on the right end of the sideboard. */}
+        <div className="plant">
+          <div className="plant-leaf" style={{ transform: 'rotate(-48deg)' }} />
+          <div className="plant-leaf" style={{ transform: 'rotate(-22deg)', height: 150 }} />
+          <div className="plant-leaf" style={{ transform: 'rotate(4deg)', height: 170 }} />
+          <div className="plant-leaf" style={{ transform: 'rotate(28deg)', height: 145 }} />
+          <div className="plant-leaf" style={{ transform: 'rotate(52deg)' }} />
+          <div className="plant-pot" />
         </div>
       </div>
     </div>

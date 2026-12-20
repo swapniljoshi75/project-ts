@@ -130,7 +130,6 @@ svg.wall-sticker {
   transform-origin: 0 100%;
 }
 .room-scene > div { position: absolute; }
-/* Couch legs end 106 units above the scene bottom; the sideboard sits on the same line. */
 
 .couch-shadow {
   left: 40px; right: 40px; bottom: 58px; height: 60px;
@@ -172,7 +171,25 @@ svg.wall-sticker {
   background: #5a3418;
   clip-path: polygon(0 0, 100% 0, 75% 100%, 25% 100%);
 }
-.sideboard { left: 1080px; bottom: 106px; width: 420px; height: 300px; }
+/* The sideboard is scaled like the scene, and its legs end on the same floor
+   line as the couch legs (106 units above the scene bottom). */
+.sideboard {
+  position: absolute;
+  right: 16px;
+  bottom: calc(89px * var(--room-scale));
+  width: 420px;
+  height: 300px;
+  transform: scale(var(--room-scale));
+  transform-origin: 100% 100%;
+}
+/* On wide screens it stands beside the couch, 1080 units into the scene. */
+@media (min-width: 64rem) {
+  .sideboard {
+    right: auto;
+    left: calc(880px * var(--room-scale));
+    transform-origin: 0 100%;
+  }
+}
 .sideboard > div { position: absolute; }
 .sideboard-glow {
   bottom: 150px; left: -80px; width: 320px; height: 320px;
