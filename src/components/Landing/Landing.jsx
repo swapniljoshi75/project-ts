@@ -1,5 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Plus } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { WallItem } from './WallItem';
 import { COLUMN_WIDTH, MAX_COLUMNS, MIN_COLUMNS, WALL_HEIGHT, buildWall } from './wallItems';
 
@@ -72,7 +72,7 @@ export function Landing() {
             aria-disabled="true"
             className="flex h-12 cursor-default items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-paper shadow-soft"
           >
-            <Plus size={18} /> Add Your First Moment
+            Let’s Start <ArrowRight size={18} />
           </button>
         </div>
       </section>
