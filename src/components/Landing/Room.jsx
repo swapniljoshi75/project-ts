@@ -1,25 +1,18 @@
 /**
- * The cozy living room in front of the photo wall: a wooden floor, a red-orange
- * couch (the logo color) under the gallery wall, and a sideboard with a lamp.
- * Decorative only.
+ * The cozy living room in front of the photo wall: a wooden floor, a red-orange couch (the logo color)
+ * in the left corner and a sideboard with a lamp. Decorative only.
  *
  * The furniture is drawn in a fixed 1000-unit scene and scaled with `scale`,
- * so it keeps its proportions on every screen size. `couchX` is the couch's
- * center in pixels; `sideboardX` is the sideboard's left edge in pixels, or
- * null to leave the sideboard out (smaller screens).
+ * so it keeps its proportions on every screen size.
  */
-export function Room({ scale, couchX, sideboardX }) {
+export function Room({ scale }) {
   return (
-    <div
-      aria-hidden
-      className="room pointer-events-none absolute inset-0 select-none"
-      style={{ '--room-scale': scale, '--couch-x': `${couchX}px`, '--sideboard-x': `${sideboardX ?? 0}px` }}
-    >
+    <div aria-hidden className="room pointer-events-none absolute inset-0 select-none" style={{ '--room-scale': scale }}>
       <div className="room-baseboard" />
       <div className="room-floor" />
 
       <div className="room-scene">
-        {/* Couch, centered under the gallery wall. */}
+        {/* Couch, tucked into the left corner. */}
         <div className="couch-shadow" />
         <div className="couch-leg" style={{ left: 90 }} />
         <div className="couch-leg" style={{ left: 492 }} />
@@ -37,8 +30,8 @@ export function Room({ scale, couchX, sideboardX }) {
         <div className="couch-arm" style={{ left: 830 }} />
       </div>
 
-      {/* Sideboard with a lamp, books and a plant, left of the couch on wide screens. */}
-      {sideboardX != null && (
+      {/* Sideboard with a lamp, books and a plant: beside the couch on wide
+          screens, in the bottom-right corner when the card is centered. */}
       <div className="sideboard">
         <div className="sideboard-glow" />
         <div className="sideboard-body" />
@@ -57,7 +50,6 @@ export function Room({ scale, couchX, sideboardX }) {
           <div className="plant-pot" />
         </div>
       </div>
-      )}
     </div>
   );
 }
