@@ -1,12 +1,10 @@
 /**
  * The cozy living room in front of the photo wall: a wooden floor, a red-orange
- * couch (the logo color) under the gallery wall, and a sideboard with a lamp.
- * Decorative only.
+ * couch (the logo color) and a sideboard with a lamp. Decorative only.
  *
  * The furniture is drawn in a fixed 1000-unit scene and scaled with `scale`,
  * so it keeps its proportions on every screen size. `couchX` is the couch's
- * center in pixels; `sideboardX` is the sideboard's left edge in pixels, or
- * null to leave the sideboard out (smaller screens).
+ * center in pixels; `sideboardX` is the sideboard's left edge in pixels.
  */
 export function Room({ scale, couchX, sideboardX }) {
   return (
@@ -19,7 +17,7 @@ export function Room({ scale, couchX, sideboardX }) {
       <div className="room-floor" />
 
       <div className="room-scene">
-        {/* Couch, centered under the gallery wall. */}
+        {/* Couch: under the gallery wall on wide screens, in the left corner on smaller ones. */}
         <div className="couch-shadow" />
         <div className="couch-leg" style={{ left: 90 }} />
         <div className="couch-leg" style={{ left: 492 }} />
@@ -37,8 +35,8 @@ export function Room({ scale, couchX, sideboardX }) {
         <div className="couch-arm" style={{ left: 830 }} />
       </div>
 
-      {/* Sideboard with a lamp, books and a plant, left of the couch on wide screens. */}
-      {sideboardX != null && (
+      {/* Sideboard with a lamp, books and a plant: left of the couch on wide
+          screens, in the bottom-right corner on smaller ones. */}
       <div className="sideboard">
         <div className="sideboard-glow" />
         <div className="sideboard-body" />
@@ -57,7 +55,6 @@ export function Room({ scale, couchX, sideboardX }) {
           <div className="plant-pot" />
         </div>
       </div>
-      )}
     </div>
   );
 }

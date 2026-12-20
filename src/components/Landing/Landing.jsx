@@ -1,15 +1,16 @@
+import { WandSparkles } from 'lucide-react';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Logo } from '../Brand/Logo';
-import { EmptyFrame } from './EmptyFrame';
 import { Room } from './Room';
 import { WallItem } from './WallItem';
-import { WALLS } from './wallItems';
+import { WALL } from './wallItems';
 
 /**
- * Two layouts. Wide screens: the headline on the left of the wall, over the
- * sideboard, and the gallery wall on the right, over the couch. Smaller
- * screens: the headline on top, the gallery wall below it, the couch centered
- * and no sideboard. The breakpoint matches Tailwind's `lg`.
+ * Two layouts. Wide screens: the headline and button on the left of the wall,
+ * over the sideboard, and a short band of the gallery wall on the right, over
+ * the couch. Smaller screens: the headline and button on top, the band below
+ * them across the whole width, the couch in the left corner and the sideboard
+ * in the right one. The breakpoint matches Tailwind's `lg`.
  */
 const WIDE_SCREEN = 1024;
 
@@ -19,12 +20,15 @@ const COUCH_TOP = 433;
 const LAMP_TOP = 405;
 /** Half the couch's width, in room-scene units. */
 const COUCH_HALF = 460;
-/** Space between the header and the top of the wall content, in pixels. */
+/** Space kept clear for the header at the top of the screen, in pixels. */
 const HEADER_SPACE = 84;
+/** The band is at most this share of the screen height, so the wall stays short. */
+const MAX_BAND_SHARE = 0.48;
 
 /**
- * Sizes the living room for the screen, places the couch, and fits the
- * gallery wall into the bare wall above it, clear of the headline.
+ * Sizes the living room for the screen, places the furniture, and fits the
+ * scrolling band of the gallery wall into the bare wall above the couch,
+ * clear of the headline.
  */
 function useLayout(mainRef, textRef) {
   const [layout, setLayout] = useState(null);
@@ -35,37 +39,42 @@ function useLayout(mainRef, textRef) {
       const { clientWidth: w, clientHeight: h } = main;
       const wide = w >= WIDE_SCREEN;
       // Furniture grows with the screen, from phone size up to full desktop size.
-      const roomScale = Math.min(0.6, h / 1500, Math.max(0.3, w / (wide ? 2400 : 1700)));
-      // The gallery wall hangs above the couch, with a little bare wall in between.
-      const wallBottom = h - COUCH_TOP * roomScale - Math.max(18, h * 0.04);
-      const wall = wide ? WALLS.wide : WALLS.narrow;
+      const roomScale = Math.min(0.6, h / 1500, Math.max(0.3, w / 2400));
+      // The wall hangs above the couch, with a little bare wall in between.
+      const bandBottom = h - COUCH_TOP * roomScale - Math.max(18, h * 0.04);
       const text = textRef.current?.getBoundingClientRect();
 
       let couchX;
-      let box; // where the gallery wall may go: { left, right, top }
+      let sideboardX;
+      let band; // { left, right, top }
       if (wide) {
         const textRight = text ? text.right : w * 0.45;
         const margin = Math.max(24, w * 0.03);
-        // Center the couch, and the wall over it, in the space right of the headline.
-        couchX = Math.min((textRight + w) / 2, w - COUCH_HALF * roomScale - margin);
-        const half = Math.min(couchX - textRight - margin * 1.5, w - couchX - margin);
-        box = { left: couchX - half, right: couchX + half, top: HEADER_SPACE * 0.6 };
+        band = { left: textRight + margin, right: w - margin, top: HEADER_SPACE * 0.6 };
+        // The couch is centered under the band, with the sideboard to its left.
+        couchX = Math.min((band.left + band.right) / 2, w - COUCH_HALF * roomScale - margin);
+        sideboardX = couchX - (COUCH_HALF + 40 + 420) * roomScale;
       } else {
-        couchX = w / 2;
-        const side = Math.max(14, w * 0.04);
-        box = { left: side, right: w - side, top: (text ? text.bottom : h * 0.3) + Math.max(20, h * 0.03) };
+        // Couch in the bottom-left corner, sideboard in the bottom-right one.
+        couchX = 300 * roomScale;
+        sideboardX = w - 16 - 420 * roomScale;
+        band = { left: 0, right: w, top: (text ? text.bottom : h * 0.4) + Math.max(20, h * 0.03) };
       }
-      const scale = Math.min((box.right - box.left) / wall.width, (wallBottom - box.top) / wall.height, 1.25);
+      const height = Math.max(0, Math.min(bandBottom - band.top, h * MAX_BAND_SHARE));
+      const scale = height / WALL.height;
+      const width = band.right - band.left;
       const next = {
-        wall,
         wide,
         roomScale,
         couchX,
-        sideboardX: wide ? couchX - (COUCH_HALF + 40 + 420) * roomScale : null,
+        sideboardX,
         textBottom: h - LAMP_TOP * roomScale - 24,
         scale,
-        wallLeft: couchX - (wall.width * scale) / 2,
-        wallTop: wallBottom - wall.height * scale,
+        bandLeft: band.left,
+        bandTop: bandBottom - height,
+        bandWidth: width,
+        bandHeight: height,
+        copies: scale > 0 ? Math.ceil(width / scale / WALL.width) + 1 : 1,
       };
       setLayout((prev) => (prev && Object.keys(next).every((k) => prev[k] === next[k]) ? prev : next));
     };
@@ -77,7 +86,7 @@ function useLayout(mainRef, textRef) {
   return layout;
 }
 
-/** First-run landing: a cozy room with a small sample gallery wall and one empty frame waiting for your first moment. */
+/** First-run landing: a cozy room with a short, scrolling sample gallery wall. */
 export function Landing() {
   const mainRef = useRef(null);
   const textRef = useRef(null);
@@ -98,7 +107,7 @@ export function Landing() {
         <Logo className="text-[34px] sm:text-[40px]" />
       </header>
 
-      {/* Headline: on the left of the wall on wide screens, on top on smaller ones. */}
+      {/* Headline and button: on the left of the wall on wide screens, on top on smaller ones. */}
       <div
         className="absolute inset-x-0 top-[76px] z-10 flex justify-center px-5 sm:top-[92px] lg:top-[84px] lg:right-auto lg:items-center lg:justify-start lg:pr-0 lg:pl-[max(20px,4vw)]"
         style={layout?.wide ? { bottom: `calc(100% - ${layout.textBottom}px)` } : undefined}
@@ -112,25 +121,31 @@ export function Landing() {
             <span className="whitespace-nowrap">All your favorite moments,</span>{' '}
             <span className="whitespace-nowrap">together on one digital wall.</span>
           </p>
+          <div className="mt-6 flex justify-center lg:mt-8 lg:justify-start">
+            {/* Not wired up yet — the creation flow comes next. */}
+            <button type="button" disabled aria-disabled="true" className="intro-cta flex h-[50px] cursor-default items-center gap-3 rounded-full pr-7 pl-2 text-[15px] font-semibold text-white sm:h-[54px]">
+              <span className="grid size-[38px] place-items-center rounded-full bg-white/20 text-white ring-1 ring-white/25">
+                <WandSparkles size={17} strokeWidth={2.2} />
+              </span>
+              Design Your Own Wall
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Sample gallery wall with the empty frame for the visitor's first moment. */}
+      {/* Sample gallery wall: photos of life moments, notes and stickers, scrolling sideways. Decorative only. */}
       {layout && (
         <div
-          className="fade-in absolute origin-top-left select-none"
-          style={{ left: layout.wallLeft, top: layout.wallTop, width: layout.wall.width, height: layout.wall.height, transform: `scale(${layout.scale})` }}
+          aria-hidden
+          className="wall-band fade-in pointer-events-none absolute overflow-hidden select-none"
+          style={{ left: layout.bandLeft, top: layout.bandTop, width: layout.bandWidth, height: layout.bandHeight }}
         >
-          <div className="wall-pan relative size-full">
-            {layout.wall.items.map((item) =>
-              item.type === 'cta' ? (
-                <EmptyFrame key={item.id} item={item} />
-              ) : (
-                <div key={item.id} aria-hidden className="pointer-events-none">
-                  <WallItem item={item} />
-                </div>
-              ),
-            )}
+          <div className="origin-top-left" style={{ height: WALL.height, transform: `scale(${layout.scale})` }}>
+            <div className="wall-scroll relative" style={{ '--strip': `${WALL.width}px`, width: WALL.width * layout.copies, height: WALL.height }}>
+              {Array.from({ length: layout.copies }, (_, copy) =>
+                WALL.items.map((item) => <WallItem key={`${copy}:${item.id}`} item={{ ...item, x: item.x + copy * WALL.width }} />),
+              )}
+            </div>
           </div>
         </div>
       )}
