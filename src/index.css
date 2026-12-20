@@ -118,7 +118,7 @@
   to { transform: translateX(calc(-1 * var(--strip))); }
 }
 .wall-scroll {
-  animation: wall-scroll 140s linear infinite;
+  animation: wall-scroll 90s linear infinite;
   will-change: transform;
 }
 
