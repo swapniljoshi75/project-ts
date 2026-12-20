@@ -2,14 +2,14 @@
  * Sample items hung on the landing-page wall. Purely decorative: they show new
  * visitors what a wall can hold (photos, polaroids, paintings, quotes, tickets).
  *
- * Positions are in a fixed 1440 × 832 "wall space"; the wall is scaled to cover
+ * Positions are in a fixed 1440 × 900 "wall space"; the wall is scaled to cover
  * the screen. Every item appears once. Image credits: public/wall/CREDITS.md.
  */
 
 const photo = (name) => `/wall/${name}.jpg`;
 
 const COLS = [34, 206, 378, 550, 722, 894, 1066, 1238];
-const ROW_HEIGHT = 202;
+const ROW_HEIGHT = 218;
 
 const GRID = [
   [
@@ -60,10 +60,13 @@ export const WALL_ITEMS = GRID.flatMap((row, r) =>
     ...item,
     id: `${r}-${c}`,
     x: COLS[c] + (r % 2) * 14 + (item.dx ?? 0),
-    y: 26 + r * ROW_HEIGHT + (item.dy ?? 0),
+    y: 34 + r * ROW_HEIGHT + (item.dy ?? 0),
     rotate: ((((r * 8 + c) * 7) % 5) - 2) * 0.6,
   })),
 );
 
 export const WALL_WIDTH = 1440;
-export const WALL_HEIGHT = 832;
+export const WALL_HEIGHT = 900;
+
+/** Items are drawn a little smaller than their slot so the wall breathes. */
+export const ITEM_SCALE = 0.84;

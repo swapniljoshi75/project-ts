@@ -36,17 +36,17 @@ export function Landing() {
         ))}
       </div>
 
-      {/* Soft gallery lighting, and a gentle fade behind the welcome card. */}
+      {/* Dim the wall a little so the welcome card sits clearly on top. */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(30% 34% at 50% 47%, rgba(246,243,238,.7) 60%, rgba(246,243,238,0) 100%), radial-gradient(120% 70% at 30% -10%, rgba(255,250,240,.45), transparent 60%), radial-gradient(140% 120% at 50% 45%, transparent 60%, rgba(30,18,8,.10) 100%)',
+            'radial-gradient(60% 60% at 50% 50%, rgba(28,20,14,.32), rgba(28,20,14,.18) 100%), radial-gradient(140% 120% at 50% 45%, transparent 60%, rgba(30,18,8,.16) 100%)',
         }}
       />
 
-      <section className="rise-in relative mx-4 w-full max-w-[500px] -rotate-1 bg-[#fffdf9] px-7 pt-10 pb-9 text-center text-ink shadow-float sm:px-11 sm:pt-11 sm:pb-10">
+      <section className="rise-in relative mx-4 w-full max-w-[500px] -rotate-1 bg-[#fffdf9] px-7 pt-10 pb-9 text-center text-ink shadow-[0_2px_6px_rgba(20,12,6,.12),0_40px_80px_-24px_rgba(20,12,6,.65)] sm:px-11 sm:pt-11 sm:pb-10">
         <span className="wall-tape" style={{ '--tape': '#e9cf9a', width: 110, marginLeft: -55 }} />
         <p className="font-hand text-[24px] text-[#a0694a] sm:text-[26px]">a wall that’s all yours</p>
         <h1 className="mt-1.5 font-serif text-[29px] leading-[1.15] sm:text-[36px]">

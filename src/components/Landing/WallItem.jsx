@@ -1,3 +1,5 @@
+import { ITEM_SCALE } from './wallItems';
+
 const TAPE_COLORS = ['#e9cf9a', '#e7b1a4', '#bcd3c6', '#cfc4e6', '#f1d77e', '#d8c7b0'];
 
 function Tape({ index }) {
@@ -139,7 +141,7 @@ const VIEWS = { polaroid: Polaroid, print: Print, frame: Frame, quote: Quote, no
 export function WallItem({ item }) {
   const View = VIEWS[item.type];
   return (
-    <div className="absolute" style={{ left: item.x, top: item.y, rotate: `${item.rotate}deg` }}>
+    <div className="absolute" style={{ left: item.x, top: item.y, rotate: `${item.rotate}deg`, scale: ITEM_SCALE }}>
       <div className="relative">
         <View item={item} />
       </div>
