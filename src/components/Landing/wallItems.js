@@ -70,7 +70,7 @@ const BASE_COLUMNS = [
   [
     { type: 'print', src: photo('hiker-lake'), w: 150, h: 150, pin: '#e0a43c' },
     { type: 'quote', w: 140, h: 175, finish: 'white', lines: ['Home is', 'wherever I’m', 'with you.'], size: 20, wash: true },
-    { type: 'frame', src: photo('group-hug'), w: 210, h: 170, finish: 'white' },
+    { type: 'frame', src: photo('group-hug'), w: 150, h: 130, finish: 'white' },
     { type: 'polaroid', src: photo('art-day'), w: 140, caption: 'art day', tape: 6 },
     { type: 'print', src: photo('sunny-smile'), w: 150, h: 130, tape: 1 },
   ],
@@ -101,7 +101,7 @@ const EXTRA_COLUMNS = [
   ],
   [
     { type: 'frame', src: photo('graduation'), w: 150, h: 130, finish: 'white', sticker: { kind: 'pill', text: 'we did it!', color: '#3e8a7a', tilt: -6 } },
-    { type: 'print', src: photo('study-buddies'), w: 140, h: 165, tape: 3 },
+    { type: 'print', src: photo('study-buddies'), w: 190, h: 220, tape: 3 },
     { type: 'note', w: 140, h: 150, bg: '#fbe0d7', size: 25, tape: 1, text: ['say yes to', 'new adventures'] },
     { type: 'print', src: photo('city-wander'), w: 130, h: 165, pin: '#c9584f' },
     { type: 'frame', src: photo('golden-hour'), w: 150, h: 110, finish: 'white' },
