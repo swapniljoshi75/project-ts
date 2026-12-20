@@ -1,4 +1,5 @@
 import { Plus } from 'lucide-react';
+import { Logo } from '../Brand/Logo';
 
 /** The welcome card that sits on top of the sample wall. */
 export function IntroCard() {
@@ -8,10 +9,9 @@ export function IntroCard() {
       <div aria-hidden className="intro-glow pointer-events-none absolute -top-40 left-1/2 h-80 w-[130%] -translate-x-1/2" />
 
       <div className="relative">
-        <p className="font-hand text-[22px] leading-none text-[#e4502a] sm:text-[28px]">a wall of moments</p>
-        <p className="font-hand mt-2 inline-block -rotate-6 text-[52px] leading-none text-[#e4502a] sm:text-[72px]">touchstack</p>
+        <Logo className="justify-center" />
 
-        <h1 className="mt-5 font-serif text-[27px] leading-[1.16] tracking-[-0.01em] text-ink sm:text-[34px]">
+        <h1 className="mt-7 font-serif text-[27px] leading-[1.16] tracking-[-0.01em] text-ink sm:text-[34px]">
           Every moment deserves <em className="whitespace-nowrap text-[#e4502a]">a place</em> on your wall.
         </h1>
         <p className="mx-auto mt-4 max-w-[400px] text-[15.5px] leading-relaxed text-ink-soft">
