@@ -85,11 +85,11 @@ const SMALL_PHOTOS = [
 
   { type: 'frame', src: photo('hat-smile'), w: 126, h: 140, finish: 'white' },
   { type: 'print', src: photo('baby-toys'), w: 140, h: 110, pin: '#3e8a7a', sticker: { kind: 'heart', color: '#e46a8a', corner: 'tr', tilt: 12, size: 36 } },
-  { type: 'polaroid', src: photo('bike-ride'), w: 140, h: 88, caption: 'sundays', tape: 1 },
+  { type: 'polaroid', src: photo('bike-ride'), w: 170, h: 125, caption: 'sundays', tape: 1 },
   { type: 'print', src: photo('dad-kids'), w: 140, h: 100, tape: 6 },
 
   { type: 'frame', src: photo('together'), w: 120, h: 125, finish: 'white' },
-  { type: 'polaroid', src: photo('study-buddies'), w: 140, h: 88, caption: 'study gang', tape: 2 },
+  { type: 'polaroid', src: photo('study-buddies'), w: 140, h: 88, caption: 'study gang' },
   { type: 'print', src: photo('lazy-sunday'), w: 140, h: 100, pin: '#c9584f' },
   { type: 'frame', src: photo('city-wander'), w: 155, h: 155, finish: 'white' },
 ];
