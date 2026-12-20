@@ -80,7 +80,7 @@ const BASE_COLUMNS = [
 const EXTRA_COLUMNS = [
   [
     { type: 'print', src: photo('pure-joy'), w: 150, h: 120, tape: 2 },
-    { type: 'frame', src: photo('family-sea'), w: 150, h: 125, finish: 'white', sticker: { kind: 'heart', color: '#e46a8a', tilt: -8 } },
+    { type: 'frame', src: photo('family-sea'), w: 210, h: 170, finish: 'white', sticker: { kind: 'heart', color: '#e46a8a', tilt: -8 } },
     { type: 'polaroid', src: photo('baby-toys'), w: 140, caption: 'first toys', tape: 5 },
     { type: 'note', w: 140, h: 140, bg: '#f7eedb', size: 26, tape: 3, text: ['the best is', 'yet to come'] },
     { type: 'print', src: photo('coffee-laugh'), w: 150, h: 130, pin: '#c9584f' },
