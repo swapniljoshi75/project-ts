@@ -80,7 +80,7 @@ const BIG_PHOTOS = [
 const SMALL_PHOTOS = [
   { type: 'print', src: photo('friends-jump'), w: 140, h: 100, tape: 2 },
   { type: 'frame', src: photo('portrait-pink'), w: 126, h: 140, finish: 'white' },
-  { type: 'print', src: photo('coffee-laugh'), w: 140, h: 100, pin: '#c9584f' },
+  { type: 'print', src: photo('coffee-laugh'), w: 125, h: 125, pin: '#c9584f' },
   { type: 'print', src: photo('mother-son-beach'), w: 140, h: 100, tape: 4 },
 
   { type: 'frame', src: photo('hat-smile'), w: 126, h: 140, finish: 'white' },
