@@ -9,7 +9,7 @@ export function IntroCard() {
 
       <div className="relative">
         <p className="font-hand text-[22px] leading-none text-[#e4502a] sm:text-[28px]">a wall of moments</p>
-        <p className="font-hand mt-1 text-[52px] leading-none text-[#e4502a] sm:text-[72px]">touchstack</p>
+        <p className="font-hand mt-2 inline-block -rotate-6 text-[52px] leading-none text-[#e4502a] sm:text-[72px]">touchstack</p>
 
         <h1 className="mt-5 font-serif text-[27px] leading-[1.16] tracking-[-0.01em] text-ink sm:text-[34px]">
           Every moment deserves <em className="whitespace-nowrap text-[#e4502a]">a place</em> on your wall.
