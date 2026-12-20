@@ -21,13 +21,13 @@ export function IntroCard() {
         </p>
 
         <div className="mt-6 flex justify-center sm:mt-8">
-          {/* Not wired up yet — the creation flow comes next. */}
-          <button type="button" disabled aria-disabled="true" className="intro-cta flex h-[50px] sm:h-[54px] cursor-default items-center gap-3 rounded-full pr-7 pl-2 text-[15px] font-semibold text-white">
+          {/* Opens the 3D room designer demo. */}
+          <a href="#/design" className="intro-cta flex h-[50px] sm:h-[54px] items-center transition hover:brightness-105 gap-3 rounded-full pr-7 pl-2 text-[15px] font-semibold text-white">
             <span className="grid size-[38px] place-items-center rounded-full bg-white/20 text-white ring-1 ring-white/25">
               <WandSparkles size={17} strokeWidth={2.2} />
             </span>
             Design Your Own Wall
-          </button>
+          </a>
         </div>
       </div>
     </section>
