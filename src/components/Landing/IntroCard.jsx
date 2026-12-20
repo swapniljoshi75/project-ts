@@ -8,12 +8,12 @@ export function IntroCard() {
       <div aria-hidden className="intro-glow pointer-events-none absolute -top-40 left-1/2 h-80 w-[130%] -translate-x-1/2" />
 
       <div className="relative">
-        <p className="font-hand text-[20px] leading-none whitespace-nowrap text-[#b07a55] sm:text-[26px]">
-          <span className="text-[34px] text-[#a0603a] sm:text-[46px]">touchstack</span> - a wall of moments
+        <p className="font-hand text-[20px] leading-none whitespace-nowrap text-[#ee7b52] sm:text-[26px]">
+          <span className="text-[34px] text-[#e4502a] sm:text-[46px]">touchstack</span> - a wall of moments
         </p>
 
         <h1 className="mt-6 font-serif text-[31px] leading-[1.14] tracking-[-0.01em] text-ink sm:text-[42px]">
-          Every moment deserves <em className="text-[#a0603a]">a place</em> on your wall.
+          Every moment deserves <em className="text-[#e4502a]">a place</em> on your wall.
         </h1>
         <p className="mx-auto mt-4 max-w-[400px] text-[15.5px] leading-relaxed text-ink-soft">
           All your favorite moments, together on one digital wall.
@@ -21,8 +21,8 @@ export function IntroCard() {
 
         <div className="mt-9 flex justify-center">
           {/* Not wired up yet — the creation flow comes next. */}
-          <button type="button" disabled aria-disabled="true" className="intro-cta flex h-[54px] cursor-default items-center gap-3 rounded-full pr-7 pl-2 text-[15px] font-semibold text-[#fbf4ea]">
-            <span className="grid size-[38px] place-items-center rounded-full bg-white/12 text-[#fbf4ea] ring-1 ring-white/15">
+          <button type="button" disabled aria-disabled="true" className="intro-cta flex h-[54px] cursor-default items-center gap-3 rounded-full pr-7 pl-2 text-[15px] font-semibold text-white">
+            <span className="grid size-[38px] place-items-center rounded-full bg-white/20 text-white ring-1 ring-white/25">
               <Plus size={17} strokeWidth={2.4} />
             </span>
             Add Your First Moment
