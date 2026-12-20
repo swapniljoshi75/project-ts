@@ -3,9 +3,7 @@
 These images decorate the landing-page wall. They are bundled with the app so it
 makes no network requests.
 
-## Photos
-
-Free photos from [Unsplash](https://unsplash.com), used under the
+All images are free photos from [Unsplash](https://unsplash.com), used under the
 [Unsplash License](https://unsplash.com/license). Each file's Unsplash photo id:
 
 | File | Unsplash photo |
@@ -13,7 +11,6 @@ Free photos from [Unsplash](https://unsplash.com), used under the
 | friends-sunset.jpg | photo-1511632765486-a01980e01a18 |
 | wedding-rings.jpg | photo-1465495976277-4387d4b0b4c6 |
 | mother-son-beach.jpg | photo-1531983412531-1f49a365ffed |
-| dog.jpg | photo-1587300003388-59208cc962cb |
 | toddler-joy.jpg | photo-1484665754804-74b091211472 |
 | friends-together.jpg | photo-1529156069898-49953e39b3ac |
 | dinner-toast.jpg | photo-1527529482837-4698179dc6ce |
@@ -32,42 +29,36 @@ Free photos from [Unsplash](https://unsplash.com), used under the
 | art-day.jpg | photo-1503454537195-1dcabb73ffb9 |
 | concert.jpg | photo-1470229722913-7c0e2dbbafd3 |
 | family-beach.jpg | photo-1475503572774-15a45e5d60b9 |
-| pug.jpg | photo-1517849845537-4d257902454a |
 | holding-hands.jpg | photo-1520854221256-17451cc331bf |
 | party.jpg | photo-1517457373958-b7bdd4587205 |
-| best-buddies.jpg | photo-1548199973-03cce0bbc87b |
-| lake-boat.jpg | photo-1476514525535-07fb3b4ae5f1 |
-| beach-sunset.jpg | photo-1507525428034-b723cf961d3e |
-| mountain-trip.jpg | photo-1464822759023-fed622ff2c3b |
-| valley-view.jpg | photo-1469474968028-56623f02e42e |
-| travel-plans.jpg | photo-1488646953014-85cb44e25828 |
 | portrait-pink.jpg | photo-1500917293891-ef795e70e1f6 |
-| turquoise-lake.jpg | photo-1501785888041-af3ef285b470 |
-| balloons.jpg | photo-1504196606672-aef5c9cefc92 |
-| confetti.jpg | photo-1513151233558-d860c5398176 |
 | baby-toys.jpg | photo-1515488042361-ee00e0ddd4e4 |
-| bouquet.jpg | photo-1519741497674-611481863552 |
-| wedding-chairs.jpg | photo-1522673607200-164d1b6ce486 |
-| flower.jpg | photo-1525310072745-f49212b5ac6d |
-
-## Paintings
-
-Public-domain reproductions from [Wikimedia Commons](https://commons.wikimedia.org).
-
-| File | Painting |
-| --- | --- |
-| art-starry-night.jpg | Vincent van Gogh, *The Starry Night* (1889) |
-| art-great-wave.jpg | Katsushika Hokusai, *The Great Wave off Kanagawa* (c. 1831) |
-| art-almond-blossom.jpg | Vincent van Gogh, *Almond Blossom* (1890) |
-| art-the-kiss.jpg | Gustav Klimt, *The Kiss* (1907–08) |
-| art-woman-with-parasol.jpg | Claude Monet, *Woman with a Parasol* (1875) |
-| art-cafe-terrace.jpg | Vincent van Gogh, *Café Terrace at Night* (1888) |
-| art-irises.jpg | Vincent van Gogh, *Irises* (1889) |
-| art-boating-party.jpg | Pierre-Auguste Renoir, *Luncheon of the Boating Party* (1881) |
-| art-poppy-field.jpg | Claude Monet, *Poppy Field* (1873) |
-| art-impression-sunrise.jpg | Claude Monet, *Impression, Sunrise* (1872) |
-| art-bedroom.jpg | Vincent van Gogh, *The Bedroom* (1888) |
-| art-water-lilies.jpg | Claude Monet, *Water Lilies* (1906) |
-| art-grande-jatte.jpg | Georges Seurat, *A Sunday on La Grande Jatte* (1884) |
-| art-moulin-galette.jpg | Pierre-Auguste Renoir, *Bal du moulin de la Galette* (1876) |
-| art-wheatfield.jpg | Vincent van Gogh, *Wheatfield with Crows* (1890) |
+| friends-jump.jpg | photo-1506869640319-fe1a24fd76dc |
+| smile-denim.jpg | photo-1517841905240-472988babdf9 |
+| little-photographer.jpg | photo-1516627145497-ae6968895b74 |
+| friends-laughing.jpg | photo-1522202176988-66273c2fd55f |
+| couple-sunset.jpg | photo-1494774157365-9e04c6720e47 |
+| sleeping-baby.jpg | photo-1544126592-807ade215a0b |
+| big-win.jpg | photo-1533227268428-f9ed0900fb3b |
+| kids-meadow.jpg | photo-1502781252888-9143ba7f074e |
+| group-hug.jpg | photo-1522543558187-768b6df7c25c |
+| family-sea.jpg | photo-1559734840-f9509ee5677f |
+| baby-first-bite.jpg | photo-1491013516836-7db643ee125a |
+| good-times.jpg | photo-1511988617509-a57c8a288659 |
+| street-friends.jpg | photo-1532635241-17e820acc59f |
+| graduation.jpg | photo-1627556704290-2b1f5853ff78 |
+| pool-baby.jpg | photo-1519689680058-324335c77eba |
+| little-champ.jpg | photo-1471286174890-9c112ffca5b4 |
+| lazy-sunday.jpg | photo-1581952976147-5a2d15560349 |
+| old-friends.jpg | photo-1517486808906-6ca8b3f04846 |
+| bike-ride.jpg | photo-1474552226712-ac0f0961a954 |
+| sunny-smile.jpg | photo-1492562080023-ab3db95bfbce |
+| pure-joy.jpg | photo-1494790108377-be9c29b29330 |
+| kids-laughing.jpg | photo-1509099836639-18ba1795216d |
+| study-buddies.jpg | photo-1523240795612-9a054b0db644 |
+| patio-dinner.jpg | photo-1528605105345-5344ea20e269 |
+| coffee-laugh.jpg | photo-1543269664-56d93c1b41a6 |
+| street-laughs.jpg | photo-1543807535-eceef0bc6599 |
+| together.jpg | photo-1555817128-342e1c8b3101 |
+| hat-smile.jpg | photo-1539571696357-5a69c17a67c6 |
+| city-wander.jpg | photo-1488161628813-04466f872be2 |

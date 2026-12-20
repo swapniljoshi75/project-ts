@@ -36,7 +36,7 @@ export function Landing() {
 
   return (
     <main ref={mainRef} className="wall-warm relative flex min-h-0 flex-1 items-center justify-center overflow-hidden">
-      {/* Sample wall: photos, paintings, quotes and keepsakes, scrolling sideways. Decorative only. */}
+      {/* Sample wall: photos of life moments, quotes, notes and stickers, scrolling sideways. Decorative only. */}
       <div
         aria-hidden
         className="fade-in pointer-events-none absolute top-0 left-0 origin-top-left select-none"
