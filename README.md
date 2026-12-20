@@ -1,4 +1,4 @@
-# touchstack
+# Life Moments Wall
 
 > *Every moment deserves a place.*
 
@@ -8,7 +8,7 @@ A personal memory wall: hang your photographs on a wide, horizontal wall, like a
 
 We're building the app one step at a time. Right now it contains only the **first landing page**:
 
-- A header with the touchstack logo (an orange "ts" polaroid), name and tagline
+- A header with the Life Moments logo, name and tagline
 - An off-white gallery wall of sample photos, polaroids, paintings, quotes and tickets
   (bundled in `public/wall/`, credits in `public/wall/CREDITS.md`)
 - A taped-up welcome card: *"Every moment deserves a place on your wall."*
