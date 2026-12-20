@@ -11,7 +11,7 @@ We're building the app one step at a time. Right now it contains only the **firs
 - An off-white gallery wall of sample photos, polaroids, paintings, quotes and tickets
   (bundled in `public/wall/`, credits in `public/wall/CREDITS.md`)
 - A taped-up welcome card over a slightly dimmed wall: *"Every moment deserves a place on your wall."*
-- A **Design Your Moments Wall** button, which is visible but **not clickable yet**
+- A **Start Adding Moments** button, which is visible but **not clickable yet**
 
 ## Run it
 
