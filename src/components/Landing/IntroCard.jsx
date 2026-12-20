@@ -8,12 +8,12 @@ export function IntroCard() {
       <div aria-hidden className="intro-glow pointer-events-none absolute -top-40 left-1/2 h-80 w-[130%] -translate-x-1/2" />
 
       <div className="relative">
-        <p className="font-hand text-[20px] leading-none whitespace-nowrap text-[#ee7b52] sm:text-[26px]">
-          <span className="text-[34px] text-[#e4502a] sm:text-[46px]">touchstack</span> - a wall of moments
+        <p className="font-hand text-[21px] leading-none whitespace-nowrap text-[#e4502a] sm:text-[28px]">
+          <span className="text-[44px] sm:text-[64px]">touchstack</span> - a wall of moments
         </p>
 
-        <h1 className="mt-6 font-serif text-[31px] leading-[1.14] tracking-[-0.01em] text-ink sm:text-[42px]">
-          Every moment deserves <em className="text-[#e4502a]">a place</em> on your wall.
+        <h1 className="mt-5 font-serif text-[27px] leading-[1.16] tracking-[-0.01em] text-ink sm:text-[34px]">
+          Every moment deserves <em className="whitespace-nowrap text-[#e4502a]">a place</em> on your wall.
         </h1>
         <p className="mx-auto mt-4 max-w-[400px] text-[15.5px] leading-relaxed text-ink-soft">
           All your favorite moments, together on one digital wall.
