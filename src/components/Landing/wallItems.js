@@ -158,12 +158,55 @@ function layoutColumn(column, c, key, wallHeight) {
   });
 }
 
+const isQuote = (item) => item.type === 'quote' || item.type === 'note';
+
+/** Which row the quote card sits in, cycled so quotes don't line up across columns. */
+const QUOTE_ROWS = [1, 3, 0, 2];
+
+/**
+ * Lays the items out so that about every `every`-th column holds exactly one
+ * quote card and the columns between hold only photos. Uses as many columns as
+ * the photos can fill completely; quotes and photos that don't fit are left out.
+ */
+function arrangeWithQuotes(columns, rows, every) {
+  const all = columns.flatMap(({ col }) => col);
+  // Proper quotes first, then the handwritten notes.
+  const quotes = [...all.filter((i) => i.type === 'quote'), ...all.filter((i) => i.type === 'note')];
+  const photos = all.filter((i) => !isQuote(i));
+
+  let n = Math.floor(all.length / rows);
+  let q = Math.round(n / every);
+  while (n > 0 && (q > quotes.length || n * rows - q > photos.length)) {
+    n -= 1;
+    q = Math.round(n / every);
+  }
+
+  // Spread the quote columns evenly through the strip.
+  const quoteAt = new Map();
+  for (let i = 0; i < q; i++) quoteAt.set(Math.round((i * n) / q) + 1, i);
+
+  let next = 0;
+  return Array.from({ length: n }, (_, c) => {
+    if (!quoteAt.has(c)) {
+      const col = photos.slice(next, next + rows);
+      next += rows;
+      return { col, key: c };
+    }
+    const i = quoteAt.get(c);
+    const col = photos.slice(next, next + rows - 1);
+    next += rows - 1;
+    col.splice(QUOTE_ROWS[i % QUOTE_ROWS.length], 0, quotes[i]);
+    return { col, key: c };
+  });
+}
+
 /**
  * Builds one strip of the wall with `rows` items in every column, side by side.
+ * With `quoteEvery`, about every that-many-th column holds one quote card.
  * The landing page repeats this strip and slides it sideways for an endless
  * horizontal scroll.
  */
-export function buildWall(rows) {
+export function buildWall(rows, { quoteEvery } = {}) {
   const columns = [
     ...EXTRA_COLUMNS.filter((_, i) => i % 2 === 0).reverse().map((col) => ({ col, key: BASE_COLUMNS.length + EXTRA_COLUMNS.indexOf(col) })),
     ...BASE_COLUMNS.map((col, i) => ({ col, key: i })),
@@ -175,6 +218,8 @@ export function buildWall(rows) {
     height,
     items: fitted.flatMap(({ col, key }, c) => layoutColumn(col, c, key, height)),
   });
+
+  if (quoteEvery) return build(arrangeWithQuotes(columns, rows, quoteEvery));
 
   // Taller columns than the hand-made ones: refill columns from every item in
   // order. A few leftover items that can't fill a whole column are left out,
