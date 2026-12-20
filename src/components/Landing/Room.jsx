@@ -70,6 +70,10 @@ export function Room({ scale, lampOn, onToggleLamp }) {
           {/* Pull cord with a bead: the hint that the lamp can be switched. */}
           <span className="lamp-cord">
             <span className="lamp-bead" />
+            {/* Shown while hovering the cord or bead. */}
+            <span aria-hidden className="lamp-tooltip">
+              {lampOn ? 'Pull for light mode' : 'Pull for dark mode'}
+            </span>
           </span>
         </button>
         <div aria-hidden className="sideboard-books" />
