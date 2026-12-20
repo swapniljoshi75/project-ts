@@ -1,5 +1,3 @@
-import { Moon, Pointer, Sun } from 'lucide-react';
-
 /**
  * The cozy living room in front of the photo wall: a wooden floor, a red-orange couch (the logo color)
  * in the left corner and a sideboard with a lamp.
@@ -7,14 +5,11 @@ import { Moon, Pointer, Sun } from 'lucide-react';
  * The furniture is drawn in a fixed 1000-unit scene and scaled with `scale`,
  * so it keeps its proportions on every screen size.
  *
- * The lamp is the switch between light and dark mode: it has a pull cord
- * with a softly pulsing bead and a small moon (or sun) badge that shows what
- * it will switch to. Until the lamp has been used once, a hand shows how:
- * it reaches for the bead and tugs it, and the shade flickers on. Clicking
- * the lamp switches it on (dark mode) or off (light mode). Everything else
- * is decorative.
+ * Light and dark mode are switched with a wall switchboard beside the lamp:
+ * the lamp is plugged into its socket, and flipping the rocker turns the
+ * lamp on (dark mode) or off (light mode). Everything else is decorative.
  */
-export function Room({ scale, lampOn, onToggleLamp, showLampHint }) {
+export function Room({ scale, lampOn, onToggleLamp }) {
   return (
     <div className="room pointer-events-none absolute inset-0 select-none" style={{ '--room-scale': scale }}>
       <div aria-hidden className="room-baseboard" />
@@ -48,30 +43,31 @@ export function Room({ scale, lampOn, onToggleLamp, showLampHint }) {
         <div aria-hidden className="sideboard-body" />
         <div aria-hidden className="sideboard-leg" style={{ left: 24 }} />
         <div aria-hidden className="sideboard-leg" style={{ right: 24 }} />
+        {/* The lamp's cable runs along the sideboard to the wall socket. */}
+        <svg aria-hidden className="lamp-cable" viewBox="0 0 300 120">
+          <path d="M98 114 C150 122 196 116 203 72" />
+        </svg>
+        <div aria-hidden className="lamp-switch">
+          <span className="lamp-light" />
+          <span className="sideboard-lamp-base" />
+          <span className="sideboard-lamp-shade" />
+        </div>
+        {/* Wall switchboard: a socket with the lamp's plug, and the switch. */}
         <button
           type="button"
-          className={`lamp-switch ${showLampHint ? 'lamp-hinting' : ''}`}
+          className="wall-switch"
           onClick={onToggleLamp}
           aria-pressed={lampOn}
           aria-label={lampOn ? 'Turn the lamp off (light mode)' : 'Turn the lamp on (dark mode)'}
         >
-          <span className="lamp-light" />
-          <span className="sideboard-lamp-base" />
-          <span className="sideboard-lamp-shade" />
-          {/* Pull cord with a bead: the hint that the lamp can be switched. */}
-          <span className="lamp-cord">
-            <span className="lamp-bead" />
-          </span>
-          {/* What the lamp does: a moon to go dark, a sun to go back to light. */}
-          <span aria-hidden className="lamp-mode-badge">
-            {lampOn ? <Sun /> : <Moon />}
-          </span>
-          {/* First-visit demo: a hand pulls the cord. */}
-          {showLampHint && (
-            <span aria-hidden className="lamp-hint-hand">
-              <Pointer />
+          <span className="wall-switch-plate">
+            <span className="wall-switch-socket">
+              <span className="wall-switch-plug" />
             </span>
-          )}
+            <span className="wall-switch-rocker">
+              <span className="wall-switch-dot" />
+            </span>
+          </span>
         </button>
         <div aria-hidden className="sideboard-books" />
         {/* Potted plant on the right end of the sideboard. */}

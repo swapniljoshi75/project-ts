@@ -215,18 +215,10 @@ svg.wall-sticker {
   background: linear-gradient(90deg, transparent 33%, rgba(0, 0, 0, 0.25) 33% calc(33% + 2px), transparent 0 66%, rgba(0, 0, 0, 0.25) 66% calc(66% + 2px), transparent 0);
 }
 .sideboard-leg { bottom: 0; width: 12px; height: 42px; background: #5a3418; }
-/* ---- The lamp: a switch between light mode (off) and dark mode (on) ---- */
+/* ---- The lamp: on in dark mode, off in light mode ---- */
 .lamp-switch {
   position: absolute;
   bottom: 180px; left: 0; width: 160px; height: 150px;
-  pointer-events: auto;
-  cursor: pointer;
-  border-radius: 24px;
-  -webkit-tap-highlight-color: transparent;
-}
-.lamp-switch:focus-visible {
-  outline: 6px solid rgba(228, 80, 42, 0.7);
-  outline-offset: 6px;
 }
 .lamp-switch > span { position: absolute; display: block; }
 .sideboard-lamp-base {
@@ -254,91 +246,75 @@ svg.wall-sticker {
   transition: opacity 0.5s ease;
 }
 .lamp-on .lamp-light { opacity: 1; }
-/* The pull cord hangs from the shade; its bead pulses gently to invite a pull. */
-.lamp-cord {
-  bottom: 8px; left: 122px; width: 4px; height: 58px;
-  background: #8a6f55;
-  transform-origin: 50% 0;
-  animation: cord-sway 3.2s ease-in-out infinite;
-}
-.lamp-bead {
+/* The lamp's cable, from its base to the plug in the wall socket. */
+.lamp-cable {
   position: absolute;
-  left: 50%; bottom: -22px;
-  width: 24px; height: 24px; margin-left: -12px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #f4e2c4, #b98d5c);
-  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
+  bottom: 180px; left: 0; width: 300px; height: 120px;
+  overflow: visible;
 }
-.lamp-bead::after {
-  content: '';
+.lamp-cable path { fill: none; stroke: #4a3a2e; stroke-width: 4; stroke-linecap: round; }
+
+/* ---- Wall switchboard: the light/dark switch ---- */
+.wall-switch {
   position: absolute;
-  inset: -12px;
+  /* The button is larger than the plate, so it is easy to tap on phones. */
+  bottom: 205px; left: 160px; width: 140px; height: 112px;
+  padding: 0;
+  pointer-events: auto;
+  cursor: pointer;
+  border-radius: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+.wall-switch:focus-visible { outline: 6px solid rgba(228, 80, 42, 0.7); outline-offset: -4px; }
+.wall-switch span { position: absolute; display: block; }
+.wall-switch-plate {
+  left: 16px; top: 18px; width: 108px; height: 76px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #fdfbf7, #ece6dc);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 4px 10px rgba(60, 35, 15, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.wall-switch:hover .wall-switch-plate {
+  transform: translateY(-2px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 8px 16px rgba(60, 35, 15, 0.32);
+}
+/* Socket with the lamp's plug in it. */
+.wall-switch-socket {
+  left: 12px; top: 14px; width: 42px; height: 48px;
+  border-radius: 6px;
+  background: #e4ddd1;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+.wall-switch-plug {
+  left: 8px; top: 10px; width: 26px; height: 30px;
+  border-radius: 6px 6px 9px 9px;
+  background: linear-gradient(90deg, #5a4738, #3f3128);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+}
+/* Rocker switch: the top half is pressed in when the lamp is on. */
+.wall-switch-rocker {
+  right: 14px; top: 12px; width: 32px; height: 52px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #ffffff 0 50%, #e3dbcf 50% 100%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  transition: background 0.15s ease;
+}
+.lamp-on .wall-switch-rocker {
+  background: linear-gradient(180deg, #e3dbcf 0 50%, #ffffff 50% 100%);
+}
+/* The little indicator light: glows red-orange when the switch is on. */
+.wall-switch-dot {
+  left: 50%; top: 7px; width: 8px; height: 8px; margin-left: -4px;
   border-radius: 50%;
-  border: 5px solid rgba(228, 80, 42, 0.8);
-  animation: bead-pulse 2.4s ease-out infinite;
+  background: #b9ada0;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
 }
-.lamp-on .lamp-bead::after { border-color: rgba(255, 210, 140, 0.8); }
-.lamp-switch:hover .lamp-cord,
-.lamp-switch:focus-visible .lamp-cord { animation-duration: 1.2s; }
-.lamp-switch:active .lamp-cord { animation: none; transform: scaleY(1.25); }
-/* A small moon (sun in dark mode) floating above the shade: the switch's
-   meaning without words. */
-.lamp-mode-badge {
-  bottom: 146px; left: 56px; width: 44px; height: 44px;
-  display: grid !important; place-items: center;
-  border-radius: 50%;
-  background: #fffaf2;
-  color: #e4502a;
-  box-shadow: 0 3px 10px rgba(60, 30, 10, 0.25);
-  animation: badge-bob 2.8s ease-in-out infinite;
+.lamp-on .wall-switch-dot {
+  background: #ff5a2a;
+  box-shadow: 0 0 6px 2px rgba(255, 90, 42, 0.7);
 }
-.lamp-mode-badge svg { width: 24px; height: 24px; stroke-width: 2.4; }
-.lamp-on .lamp-mode-badge { background: #2c221c; color: #ffd98f; }
-.lamp-switch:hover .lamp-mode-badge { transform: scale(1.12); animation-play-state: paused; }
-@keyframes badge-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-/* First-visit demo: a hand reaches for the bead and tugs it, the bead
-   follows, and the shade flickers on for a moment, every few seconds. */
-.lamp-hint-hand {
-  bottom: -62px; left: 100px; width: 60px; height: 60px;
-  color: #3b2a1e;
-  filter: drop-shadow(0 2px 2px rgba(255, 255, 255, 0.9));
-  pointer-events: none;
-  opacity: 0;
-  animation: hint-hand 4.5s ease-in-out infinite 1s;
-}
-.lamp-hint-hand svg { width: 100%; height: 100%; fill: #fffaf2; stroke-width: 1.6; }
-.lamp-dark .lamp-hint-hand { color: #f4ece3; }
-.lamp-dark .lamp-hint-hand svg { fill: #2c221c; }
-.lamp-hinting .lamp-bead { animation: hint-tug 4.5s ease-in-out infinite 1s; }
-.lamp-switch.lamp-hinting:not(:hover) .sideboard-lamp-shade { animation: hint-flicker 4.5s ease-in-out infinite 1s; }
-.lamp-on .lamp-hinting .sideboard-lamp-shade { animation: none; }
-@keyframes hint-hand {
-  0%, 10% { opacity: 0; transform: translate(40px, 50px); }
-  25% { opacity: 1; transform: translate(0, 0); }
-  35%, 45% { opacity: 1; transform: translate(0, 22px); }
-  55% { opacity: 1; transform: translate(0, 0); }
-  70%, 100% { opacity: 0; transform: translate(30px, 40px); }
-}
-@keyframes hint-tug {
-  0%, 25% { transform: translateY(0); }
-  35%, 45% { transform: translateY(22px); }
-  55%, 100% { transform: translateY(0); }
-}
-@keyframes hint-flicker {
-  0%, 36%, 52%, 100% { filter: brightness(1.06); }
-  40%, 48% { filter: brightness(1.18) drop-shadow(0 0 14px rgba(255, 200, 110, 0.9)); }
-}
-@keyframes cord-sway {
-  0%, 100% { transform: rotate(-5deg); }
-  50% { transform: rotate(5deg); }
-}
-@keyframes bead-pulse {
-  0% { transform: scale(0.6); opacity: 0.9; }
-  80%, 100% { transform: scale(1.8); opacity: 0; }
-}
+.lamp-dark .wall-switch-plate { filter: brightness(0.8); }
+.lamp-dark .lamp-cable path { stroke: #2a211b; }
 
 /* Dark mode: the whole page switches to a dark theme (see .lamp-dark
    below), and the lamp throws a soft pool of warm light around itself. A
@@ -440,14 +416,8 @@ html.lamp-dark body { background: #121823; }
 @media (prefers-reduced-motion: reduce) {
   .fade-in,
   .rise-in,
-  .wall-scroll,
-  .lamp-cord,
-  .lamp-bead::after,
-  .lamp-mode-badge,
-  .lamp-hinting .lamp-bead,
-  .lamp-hinting .sideboard-lamp-shade {
+  .wall-scroll {
     animation: none;
   }
-  /* Without motion, the hand simply rests on the bead. */
-  .lamp-hint-hand { animation: none; opacity: 1; }
+  .wall-switch-plate { transition: none; }
 }

@@ -57,18 +57,8 @@ function useWallFit(ref) {
 /** Where the lamp's state (on = dark mode) is remembered, on this device only. */
 const LAMP_KEY = 'touchstack:lamp-on';
 
-/** Set once the lamp has been used, so the "pull the cord" demo stops showing. */
-const LAMP_HINT_KEY = 'touchstack:lamp-hint-seen';
-
 /** Whether the lamp is on (dark mode), remembered in localStorage. */
 function useLamp() {
-  const [hintSeen, setHintSeen] = useState(() => {
-    try {
-      return localStorage.getItem(LAMP_HINT_KEY) === '1';
-    } catch {
-      return false;
-    }
-  });
   const [on, setOn] = useState(() => {
     try {
       return localStorage.getItem(LAMP_KEY) === '1';
@@ -87,21 +77,12 @@ function useLamp() {
       // Storage can be unavailable (private mode); the switch still works for this visit.
     }
   }, [on]);
-  const toggle = () => {
-    setOn((value) => !value);
-    setHintSeen(true);
-    try {
-      localStorage.setItem(LAMP_HINT_KEY, '1');
-    } catch {
-      // Without storage the demo simply shows again on the next visit.
-    }
-  };
-  return [on, toggle, !hintSeen];
+  return [on, () => setOn((value) => !value)];
 }
 
 export function Landing() {
   const mainRef = useRef(null);
-  const [lampOn, toggleLamp, showLampHint] = useLamp();
+  const [lampOn, toggleLamp] = useLamp();
   const { wall, scale, copies, pad, roomScale } = useWallFit(mainRef);
 
   // Smaller screens center the card a little above the middle, clear of the
@@ -134,7 +115,7 @@ export function Landing() {
         style={{ background: 'radial-gradient(120% 90% at 50% 30%, transparent 40%, rgba(30,18,8,.22) 100%)' }}
       />
 
-      <Room scale={roomScale} lampOn={lampOn} onToggleLamp={toggleLamp} showLampHint={showLampHint} />
+      <Room scale={roomScale} lampOn={lampOn} onToggleLamp={toggleLamp} />
 
       <IntroCard />
     </main>
