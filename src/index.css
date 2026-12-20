@@ -281,9 +281,11 @@ svg.wall-sticker {
   left: 50%; bottom: -22px;
   width: 24px; height: 24px; margin-left: -12px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #f4e2c4, #b98d5c);
+  /* Theme red-orange in light mode; warm brass once the lamp is on. */
+  background: radial-gradient(circle at 35% 30%, #ff9a72, #e4502a 60%, #c13a18);
   box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
 }
+.lamp-on .lamp-bead { background: radial-gradient(circle at 35% 30%, #f4e2c4, #b98d5c); }
 .lamp-bead::before,
 .lamp-bead::after {
   content: '';
