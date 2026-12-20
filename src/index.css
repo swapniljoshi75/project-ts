@@ -281,25 +281,6 @@ svg.wall-sticker {
 .lamp-switch:hover .lamp-cord,
 .lamp-switch:focus-visible .lamp-cord { animation-duration: 1.2s; }
 .lamp-switch:active .lamp-cord { animation: none; transform: scaleY(1.25); }
-/* "turn on" / "turn off" text just under the pull cord's bead, popping
-   continuously. */
-.lamp-sticker {
-  bottom: -64px; left: 124px;
-  color: #fff6e8;
-  font-size: 40px; font-weight: 700; line-height: 1;
-  white-space: nowrap;
-  text-shadow: 0 2px 4px rgba(40, 20, 5, 0.55);
-  translate: -50% 0;
-  transform-origin: 50% 0;
-  animation: sticker-pop 1.6s ease-in-out infinite;
-}
-.lamp-on .lamp-sticker { color: #ffd98f; }
-@keyframes sticker-pop {
-  0%, 100% { transform: rotate(-4deg) scale(1); }
-  15% { transform: rotate(-1deg) scale(1.18); }
-  30% { transform: rotate(-5deg) scale(0.96); }
-  45% { transform: rotate(-4deg) scale(1); }
-}
 @keyframes cord-sway {
   0%, 100% { transform: rotate(-5deg); }
   50% { transform: rotate(5deg); }
@@ -411,8 +392,7 @@ html.lamp-dark body { background: #121823; }
   .rise-in,
   .wall-scroll,
   .lamp-cord,
-  .lamp-bead::after,
-  .lamp-sticker {
+  .lamp-bead::after {
     animation: none;
   }
 }
