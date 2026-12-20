@@ -14,7 +14,7 @@ function useWallFit(ref, stripWidth) {
     if (!el) return undefined;
     const update = () => {
       // A small, even margin above and below the wall.
-      const pad = Math.round(Math.min(24, Math.max(10, el.clientHeight * 0.025)));
+      const pad = Math.round(Math.min(44, Math.max(18, el.clientHeight * 0.045)));
       const scale = (el.clientHeight - pad * 2) / WALL_HEIGHT;
       const copies = Math.ceil(el.clientWidth / scale / stripWidth) + 1;
       setFit((prev) => (prev.scale === scale && prev.copies === copies && prev.pad === pad ? prev : { scale, copies, pad }));
