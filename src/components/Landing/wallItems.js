@@ -130,10 +130,10 @@ function naturalSize(item) {
 }
 
 // Fixed "random" offsets so the layout looks hand-hung but never changes.
-const TOP_OFFSETS = [26, 64, 16, 48, 34, 16, 56, 28, 42, 20, 60, 30];
-const BOTTOM_OFFSETS = [40, 18, 52, 22, 16, 44, 20, 34, 24, 50, 16, 38];
-const MIN_GAP = 30;
-const MAX_GAP = 46;
+const TOP_OFFSETS = [16, 38, 10, 30, 22, 12, 34, 18, 26, 14, 36, 20];
+const BOTTOM_OFFSETS = [24, 12, 32, 14, 10, 28, 12, 22, 16, 30, 10, 24];
+const MIN_GAP = 26;
+const MAX_GAP = 48;
 const SIDE_JITTER = [-8, 10, -4, 12, -12, 6, -6, 8, 2, -10];
 
 /**
@@ -144,12 +144,14 @@ function layoutColumn(column, x0, width, key, wallHeight) {
   const sizes = column.map((item) => naturalSize(item));
   const used = sizes.reduce((sum, s) => sum + s.h * ITEM_SCALE, 0);
   const bottom = BOTTOM_OFFSETS[key % BOTTOM_OFFSETS.length];
-  // Keep the space between items within MIN_GAP–MAX_GAP: a crowded column starts
-  // higher up, and a sparse one keeps the extra space below its last item.
+  // Keep the space between items within MIN_GAP–MAX_GAP. A crowded column
+  // starts higher up; a sparse one splits its extra space above and below,
+  // so no column leaves a bare patch of wall at one end.
   const spare = (top) => (wallHeight - top - bottom - used) / (column.length - 1);
   let top = TOP_OFFSETS[key % TOP_OFFSETS.length];
   if (spare(top) < MIN_GAP) top = Math.max(8, wallHeight - bottom - used - MIN_GAP * (column.length - 1));
   const gap = Math.min(MAX_GAP, Math.max(MIN_GAP, spare(top)));
+  if (spare(top) > MAX_GAP) top += ((spare(top) - MAX_GAP) * (column.length - 1)) / 2;
 
   let y = top;
   return column.map((item, i) => {
@@ -235,31 +237,11 @@ export function buildWall(rows, { quoteEvery } = {}) {
 
   if (quoteEvery) return build(arrangeWithQuotes(columns, rows, quoteEvery));
 
-  // Taller columns than the hand-made ones: refill columns from every item in
-  // order. A few leftover items that can't fill a whole column are left out,
-  // so no column is short.
-  if (rows > Math.max(...columns.map(({ col }) => col.length))) {
-    const all = columns.flatMap(({ col }) => col);
-    const fitted = [];
-    for (let i = 0; i + rows <= all.length; i += rows) fitted.push({ col: all.slice(i, i + rows), key: fitted.length });
-    return build(fitted);
-  }
-
-  // Keep `rows` items per column. Items that don't fit first top up any short
-  // column, then the rest are gathered into extra columns spread evenly through
-  // the strip, so there are no gaps and every item still appears once.
-  const spill = columns.flatMap(({ col }) => col.slice(rows));
-  const fitted = columns.map(({ col, key }) => {
-    const kept = col.slice(0, rows);
-    while (kept.length < rows && spill.length) kept.push(spill.shift());
-    return { col: kept, key };
-  });
-  const spillColumns = [];
-  for (let i = 0; i < spill.length; i += rows) spillColumns.push(spill.slice(i, i + rows));
-  const totalKeys = BASE_COLUMNS.length + EXTRA_COLUMNS.length;
-  spillColumns.forEach((col, i) => {
-    const at = Math.round(((i + 1) * (fitted.length + 1)) / (spillColumns.length + 1));
-    fitted.splice(at, 0, { col, key: totalKeys + i });
-  });
+  // Refill columns from every item in order, so every column holds exactly
+  // `rows` items and none is left short with a bare patch of wall. A few
+  // leftover items that can't fill a whole column are left out.
+  const all = columns.flatMap(({ col }) => col);
+  const fitted = [];
+  for (let i = 0; i + rows <= all.length; i += rows) fitted.push({ col: all.slice(i, i + rows), key: fitted.length });
   return build(fitted);
 }
