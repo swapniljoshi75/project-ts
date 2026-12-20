@@ -14,6 +14,15 @@ const photo = (name) => `/wall/${name}.jpg`;
 export const ROW_HEIGHT = 180;
 export const COLUMN_WIDTH = 180;
 
+/** Space kept on each side of a column's widest item, so wide photos don't crowd their neighbours. */
+const COLUMN_PADDING = 22;
+
+/** A column is COLUMN_WIDTH wide, or wider when one of its items needs the room. */
+function columnWidth(column) {
+  const widest = Math.max(...column.map((item) => naturalSize(item).w * ITEM_SCALE));
+  return Math.max(COLUMN_WIDTH, Math.ceil(widest + COLUMN_PADDING * 2));
+}
+
 /** Items are drawn a little smaller than their natural size so the wall breathes. */
 export const ITEM_SCALE = 0.8;
 
@@ -131,7 +140,7 @@ const SIDE_JITTER = [-8, 10, -4, 12, -12, 6, -6, 8, 2, -10];
  * Stacks one column's items from its own top offset down to its own bottom
  * offset, spreading the spare height as gaps, so no row lines up across columns.
  */
-function layoutColumn(column, c, key, wallHeight) {
+function layoutColumn(column, x0, width, key, wallHeight) {
   const sizes = column.map((item) => naturalSize(item));
   const used = sizes.reduce((sum, s) => sum + s.h * ITEM_SCALE, 0);
   const bottom = BOTTOM_OFFSETS[key % BOTTOM_OFFSETS.length];
@@ -149,7 +158,9 @@ function layoutColumn(column, c, key, wallHeight) {
     const placed = {
       ...item,
       id: `${key}-${i}`,
-      x: c * COLUMN_WIDTH + (COLUMN_WIDTH - w) / 2 + SIDE_JITTER[(key * 5 + i) % SIDE_JITTER.length],
+      // Centred in its column, nudged sideways a little, but never closer than
+      // COLUMN_PADDING to the column's edges.
+      x: x0 + Math.min(width - COLUMN_PADDING - w, Math.max(COLUMN_PADDING, (width - w) / 2 + SIDE_JITTER[(key * 5 + i) % SIDE_JITTER.length])),
       y,
       rotate: 0, // hung straight
     };
@@ -214,9 +225,12 @@ export function buildWall(rows, { quoteEvery } = {}) {
   ];
   const height = rows * ROW_HEIGHT;
   const build = (fitted) => ({
-    width: fitted.length * COLUMN_WIDTH,
+    width: fitted.reduce((sum, { col }) => sum + columnWidth(col), 0),
     height,
-    items: fitted.flatMap(({ col, key }, c) => layoutColumn(col, c, key, height)),
+    items: fitted.flatMap(({ col, key }, c) => {
+      const x0 = fitted.slice(0, c).reduce((sum, f) => sum + columnWidth(f.col), 0);
+      return layoutColumn(col, x0, columnWidth(col), key, height);
+    }),
   });
 
   if (quoteEvery) return build(arrangeWithQuotes(columns, rows, quoteEvery));
