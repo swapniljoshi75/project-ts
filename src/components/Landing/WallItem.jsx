@@ -136,12 +136,12 @@ function Strip({ item }) {
 }
 
 /**
- * A die-cut sticker stuck on an item's corner: a round badge or pill with a
- * short phrase, or a plain heart or star.
+ * A die-cut sticker stuck on an item's corner: a pill with a short phrase,
+ * or a plain heart.
  */
 function Sticker({ sticker }) {
   if (!sticker) return null;
-  const { kind = 'badge', text, color = '#e4502a', corner = 'br', tilt = -10 } = sticker;
+  const { kind = 'pill', text, color = '#e4502a', corner = 'br', tilt = -10 } = sticker;
   const place = {
     br: { right: -14, bottom: -12 },
     bl: { left: -14, bottom: -12 },
@@ -149,26 +149,16 @@ function Sticker({ sticker }) {
     tl: { left: -14, top: -12 },
   }[corner];
   const base = 'wall-sticker absolute z-[3] grid place-items-center text-center font-hand font-bold leading-[0.95] text-white';
-  if (kind === 'heart' || kind === 'star') {
-    const d =
-      kind === 'heart'
-        ? 'M24 42 C10 32 3 24 3 15 C3 8.5 8 4 14 4 C18.5 4 22 6.5 24 10 C26 6.5 29.5 4 34 4 C40 4 45 8.5 45 15 C45 24 38 32 24 42 Z'
-        : 'M24 3 L29.6 17.3 L45 18.2 L33.1 28 L37 43 L24 34.6 L11 43 L14.9 28 L3 18.2 L18.4 17.3 Z';
+  if (kind === 'heart') {
+    const d = 'M24 42 C10 32 3 24 3 15 C3 8.5 8 4 14 4 C18.5 4 22 6.5 24 10 C26 6.5 29.5 4 34 4 C40 4 45 8.5 45 15 C45 24 38 32 24 42 Z';
     return (
       <svg viewBox="0 0 48 46" className="wall-sticker absolute z-[3] h-[44px] w-[46px]" style={{ ...place, rotate: `${tilt}deg` }}>
         <path d={d} fill={color} stroke="#fff" strokeWidth="4" strokeLinejoin="round" paintOrder="stroke" />
       </svg>
     );
   }
-  if (kind === 'pill') {
-    return (
-      <span className={`${base} rounded-full px-3 py-1.5 text-[17px] whitespace-nowrap`} style={{ ...place, background: color, rotate: `${tilt}deg` }}>
-        {text}
-      </span>
-    );
-  }
   return (
-    <span className={`${base} size-[76px] rounded-full p-2 text-[16px]`} style={{ ...place, background: color, rotate: `${tilt}deg` }}>
+    <span className={`${base} rounded-full px-3 py-1.5 text-[17px] whitespace-nowrap`} style={{ ...place, background: color, rotate: `${tilt}deg` }}>
       {text}
     </span>
   );
