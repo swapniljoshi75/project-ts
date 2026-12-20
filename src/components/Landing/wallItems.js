@@ -2,15 +2,18 @@
  * Sample items hung on the landing-page wall. Purely decorative: they show new
  * visitors what a wall can hold (photos, polaroids, quotes, notes, stickers, tickets).
  *
- * Items are laid out as a staggered masonry, one column per 180px of a wall
- * that is 900px tall and scaled to the screen height. Wider screens get extra
- * columns at the sides. Every item appears once.
+ * Items are laid out as a staggered masonry, four items per column, one column
+ * per 180px of a wall that is 720px tall and scaled to fit the space above the
+ * room's furniture. Every item appears once.
  * Image credits: public/wall/CREDITS.md.
  */
 
 const photo = (name) => `/wall/${name}.jpg`;
 
-export const WALL_HEIGHT = 900;
+export const WALL_HEIGHT = 720;
+
+/** Items stacked in each column of the wall. */
+export const ROWS = 4;
 export const COLUMN_WIDTH = 180;
 
 /** Items are drawn a little smaller than their natural size so the wall breathes. */
@@ -171,8 +174,21 @@ export function buildWall() {
     ...BASE_COLUMNS.map((col, i) => ({ col, key: i })),
     ...EXTRA_COLUMNS.filter((_, i) => i % 2 === 1).map((col) => ({ col, key: BASE_COLUMNS.length + EXTRA_COLUMNS.indexOf(col) })),
   ];
+
+  // Keep ROWS items per column. The items that don't fit are gathered into extra
+  // columns, spread evenly through the strip, so every item still appears once.
+  const spill = columns.flatMap(({ col }) => col.slice(ROWS));
+  const fitted = columns.map(({ col, key }) => ({ col: col.slice(0, ROWS), key }));
+  const spillColumns = [];
+  for (let i = 0; i < spill.length; i += ROWS) spillColumns.push(spill.slice(i, i + ROWS));
+  const totalKeys = BASE_COLUMNS.length + EXTRA_COLUMNS.length;
+  spillColumns.forEach((col, i) => {
+    const at = Math.round(((i + 1) * (fitted.length + 1)) / (spillColumns.length + 1));
+    fitted.splice(at, 0, { col, key: totalKeys + i });
+  });
+
   return {
-    width: columns.length * COLUMN_WIDTH,
-    items: columns.flatMap(({ col, key }, c) => layoutColumn(col, c, key)),
+    width: fitted.length * COLUMN_WIDTH,
+    items: fitted.flatMap(({ col, key }, c) => layoutColumn(col, c, key)),
   };
 }
