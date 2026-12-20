@@ -14,7 +14,8 @@ export function IntroCard() {
         <h1 className="mt-5 font-serif text-[24px] sm:mt-7 leading-[1.16] tracking-[-0.01em] text-ink sm:text-[34px]">
           Every moment deserves<br /> <em className="whitespace-nowrap text-[#e4502a]">a place</em> on your wall.
         </h1>
-        <p className="mx-auto mt-3 max-w-[400px] text-[14.5px] sm:mt-4 sm:text-[15.5px] leading-relaxed text-ink-soft">
+        {/* Hidden on phones, so the card covers less of the wall. */}
+        <p className="mx-auto mt-3 hidden max-w-[400px] sm:block text-[14.5px] sm:mt-4 sm:text-[15.5px] leading-relaxed text-ink-soft">
           {/* If it doesn't fit on one line, it breaks only after the comma. */}
           <span className="whitespace-nowrap">All your favorite moments,</span>{' '}
           <span className="whitespace-nowrap">together on one digital wall.</span>
