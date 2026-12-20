@@ -27,7 +27,7 @@ const BASE_COLUMNS = [
   ],
   [
     { type: 'quote', w: 140, h: 170, finish: 'white', lines: ['Collect', 'moments,'], emphasis: 'not things.', byline: 'Life note', size: 18 },
-    { type: 'print', src: photo('wedding-rings'), w: 205, h: 270, pin: '#c9584f' },
+    { type: 'print', src: photo('wedding-rings'), w: 150, h: 120, pin: '#c9584f' },
     { type: 'note', w: 140, h: 160, bg: '#e9dcc4', size: 24, tape: 4, text: ['“Not all those', 'who wander', 'are lost.”'] },
     { type: 'polaroid', src: photo('family-sunset'), w: 150, h: 120, caption: 'family ♡', tape: 6 },
     { type: 'note', w: 140, h: 140, bg: '#fbe0d7', size: 27, tape: 5, text: ['enjoy the', 'little things ♡'] },
