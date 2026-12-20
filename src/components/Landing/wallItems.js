@@ -18,9 +18,13 @@ export const COLUMN_WIDTH = 160;
 /** Space kept on each side of a column's widest item, so wide photos don't crowd their neighbours. */
 const COLUMN_PADDING = 12;
 
-/** A column is COLUMN_WIDTH wide, or wider when one of its items needs the room. */
+/**
+ * A column is COLUMN_WIDTH wide, or wider when one of its items needs the room.
+ * A column of small photos is narrower, so the gaps beside it stay the same.
+ */
 function columnWidth(column) {
   const widest = Math.max(...column.map((item) => naturalSize(item).w * ITEM_SCALE));
+  if (column.every((item) => item.small)) return Math.ceil(widest + COLUMN_PADDING * 2 + 16);
   return Math.max(COLUMN_WIDTH, Math.ceil(widest + COLUMN_PADDING * 2));
 }
 
@@ -69,6 +73,33 @@ const BIG_PHOTOS = [
   { type: 'frame', src: photo('friends-laughing'), w: 260, h: 195, finish: 'white' },
   { type: 'print', src: photo('dinner-toast'), w: 260, h: 185, tape: 5, sticker: { kind: 'heart', color: '#e4502a', corner: 'tr', tilt: -8 } },
   { type: 'frame', src: photo('good-times'), w: 260, h: 190, finish: 'white' },
+];
+
+/**
+ * Smaller photos for the columns that hold one extra item on wide screens
+ * (see buildWall's `extraRow`). They are small enough that four fit where
+ * other columns hold three.
+ */
+const SMALL_PHOTOS = [
+  { type: 'print', src: photo('friends-jump'), w: 120, h: 90, tape: 2 },
+  { type: 'frame', src: photo('portrait-pink'), w: 100, h: 115, finish: 'white' },
+  { type: 'polaroid', src: photo('kids-laughing'), w: 115, h: 82, caption: 'giggles', tape: 5 },
+  { type: 'print', src: photo('coffee-laugh'), w: 120, h: 90, pin: '#c9584f' },
+
+  { type: 'frame', src: photo('hat-smile'), w: 100, h: 115, finish: 'white' },
+  { type: 'print', src: photo('mother-son-beach'), w: 120, h: 90, tape: 4 },
+  { type: 'print', src: photo('baby-toys'), w: 115, h: 95, pin: '#3e8a7a', sticker: { kind: 'heart', color: '#e46a8a', corner: 'tr', tilt: 12, size: 34 } },
+  { type: 'polaroid', src: photo('bike-ride'), w: 115, h: 82, caption: 'sundays', tape: 1 },
+
+  { type: 'print', src: photo('dad-kids'), w: 120, h: 90, tape: 6 },
+  { type: 'polaroid', src: photo('kids-meadow'), w: 115, h: 82, caption: 'play time', tape: 3 },
+  { type: 'frame', src: photo('together'), w: 100, h: 115, finish: 'white' },
+  { type: 'print', src: photo('party'), w: 120, h: 90, pin: '#e0a43c' },
+
+  { type: 'polaroid', src: photo('study-buddies'), w: 115, h: 82, caption: 'study gang', tape: 2 },
+  { type: 'print', src: photo('street-laughs'), w: 120, h: 90, tape: 5 },
+  { type: 'frame', src: photo('city-wander'), w: 100, h: 115, finish: 'white' },
+  { type: 'print', src: photo('lazy-sunday'), w: 115, h: 95, pin: '#c9584f' },
 ];
 
 /** Quote cards and handwritten notes: one in every third column. */
@@ -144,14 +175,20 @@ const BIG_ROWS = [0, 2, 1, 4, 3];
  * Builds one strip of the wall with `rows` items in every column, side by
  * side. Every third column holds one quote card, the column before it holds
  * one bigger photo, and the rest are regular photos. It uses as many columns as
- * the photos can fill completely. The landing page repeats this strip and
- * slides it sideways for an endless horizontal scroll.
+ * the photos can fill completely. With `extraRow`, the regular columns
+ * between them hold one more item, all smaller photos. The landing page
+ * repeats this strip and slides it sideways for an endless horizontal scroll.
  */
-export function buildWall(rows) {
-  const pools = { photo: [...PHOTOS], big: [...BIG_PHOTOS], quote: [...QUOTES] };
+export function buildWall(rows, { extraRow = false } = {}) {
+  const pools = { photo: [...PHOTOS], big: [...BIG_PHOTOS], quote: [...QUOTES], small: [...SMALL_PHOTOS] };
   const fitted = [];
   for (let c = 0; ; c++) {
     const kind = ['big', 'quote', 'photo'][c % 3];
+    if (kind === 'photo' && extraRow) {
+      if (pools.small.length < rows + 1) break;
+      fitted.push({ col: pools.small.splice(0, rows + 1).map((item) => ({ ...item, small: true })), key: c });
+      continue;
+    }
     const special = kind === 'photo' ? 0 : 1;
     if (pools.photo.length < rows - special || (special && !pools[kind].length)) break;
     const col = pools.photo.splice(0, rows - special);
