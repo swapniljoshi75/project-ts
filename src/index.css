@@ -219,6 +219,7 @@ svg.wall-sticker {
 .lamp-switch {
   position: absolute;
   bottom: 180px; left: 0; width: 160px; height: 150px;
+  z-index: 1; /* keeps the bead's rings above the books beside it */
   pointer-events: auto;
   cursor: pointer;
   border-radius: 24px;
@@ -269,15 +270,20 @@ svg.wall-sticker {
   background: radial-gradient(circle at 35% 30%, #f4e2c4, #b98d5c);
   box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
 }
+.lamp-bead::before,
 .lamp-bead::after {
   content: '';
   position: absolute;
   inset: -12px;
   border-radius: 50%;
-  border: 5px solid rgba(228, 80, 42, 0.8);
-  animation: bead-pulse 2.4s ease-out infinite;
+  border: 7px solid #e4502a;
+  box-shadow: 0 0 10px rgba(228, 80, 42, 0.6);
+  animation: bead-pulse 2s ease-out infinite;
 }
-.lamp-on .lamp-bead::after { border-color: rgba(255, 210, 140, 0.8); }
+/* A second ring, half a beat behind, so the ripple reads clearly. */
+.lamp-bead::before { animation-delay: 1s; }
+.lamp-on .lamp-bead::before,
+.lamp-on .lamp-bead::after { border-color: #ffd28c; box-shadow: 0 0 10px rgba(255, 210, 140, 0.7); }
 .lamp-switch:hover .lamp-cord,
 .lamp-switch:focus-visible .lamp-cord { animation-duration: 1.2s; }
 .lamp-switch:active .lamp-cord { animation: none; transform: scaleY(1.25); }
@@ -286,8 +292,8 @@ svg.wall-sticker {
   50% { transform: rotate(5deg); }
 }
 @keyframes bead-pulse {
-  0% { transform: scale(0.6); opacity: 0.9; }
-  80%, 100% { transform: scale(1.8); opacity: 0; }
+  0% { transform: scale(0.5); opacity: 1; }
+  85%, 100% { transform: scale(2.4); opacity: 0; }
 }
 
 /* Dark mode: the whole page switches to a dark theme (see .lamp-dark
@@ -392,6 +398,7 @@ html.lamp-dark body { background: #121823; }
   .rise-in,
   .wall-scroll,
   .lamp-cord,
+  .lamp-bead::before,
   .lamp-bead::after {
     animation: none;
   }
