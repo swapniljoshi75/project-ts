@@ -1,5 +1,3 @@
-import { ITEM_SCALE } from './wallItems';
-
 const TAPE_COLORS = ['#e9cf9a', '#e7b1a4', '#bcd3c6', '#cfc4e6', '#f1d77e', '#d8c7b0'];
 
 function Tape({ index }) {
@@ -49,35 +47,6 @@ function Print({ item }) {
   );
 }
 
-/** Framed photos are shown as prints: just a tight white border. */
-function Frame({ item }) {
-  return <Print item={item} />;
-}
-function Quote({ item }) {
-  return (
-    <div className="wall-shadow relative" style={{ width: item.w }}>
-      <div
-        className="flex flex-col items-center justify-center bg-[#faf7f1] p-4 text-center"
-        style={{
-          height: item.h,
-          background: item.wash ? 'linear-gradient(160deg,#f4dcc9,#f7efe2 55%,#dfe8dc)' : undefined,
-        }}
-      >
-        <p className="font-serif leading-[1.25] text-ink" style={{ fontSize: item.size }}>
-          {item.lines.map((line) => (
-            <span key={line} className="block">
-              {line}
-            </span>
-          ))}
-          {item.emphasis && <em className="block">{item.emphasis}</em>}
-        </p>
-        {item.byline && <p className="mt-2.5 text-[9.5px] font-medium tracking-[0.18em] text-[#8a7a6c] uppercase">{item.byline}</p>}
-      </div>
-      <Extras item={item} />
-    </div>
-  );
-}
-
 function Note({ item }) {
   return (
     <div
@@ -120,12 +89,22 @@ function Tickets() {
   );
 }
 
-function Strip({ item }) {
+/** A child's crayon drawing on a sheet of paper. */
+function Drawing({ item }) {
   return (
-    <div className="wall-shadow flex flex-col gap-[5px] bg-white px-1.5 pt-1.5 pb-[18px]" style={{ width: item.w }}>
-      {item.srcs.map((src) => (
-        <Img key={src} src={src} height={item.w - 26} className="contrast-105 grayscale" />
-      ))}
+    <div className="wall-shadow bg-[#fffefb] p-1.5" style={{ width: item.w, height: item.h }}>
+      <svg viewBox="0 0 120 100" preserveAspectRatio="none" className="size-full" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="98" cy="20" r="10" fill="#f6c445" />
+        <path d="M98 3v-2M98 39v-2M115 20h2M79 20h2M110 8l2-2M84 34l-2 2M110 32l2 2M86 8l-2-2" stroke="#f0a92b" strokeWidth="2.4" />
+        <path d="M14 58 L38 36 L62 58" stroke="#d9473a" strokeWidth="3.2" />
+        <path d="M19 56 V84 H57 V56" stroke="#3f6fb3" strokeWidth="3" />
+        <path d="M33 84 V70 H43 V84" stroke="#8a5a36" strokeWidth="2.6" />
+        <circle cx="76" cy="60" r="5" stroke="#3a2f28" strokeWidth="2.2" />
+        <path d="M76 65 V77 M76 77 L71 86 M76 77 L81 86 M68 70 H84" stroke="#3a2f28" strokeWidth="2.2" />
+        <circle cx="94" cy="66" r="4" stroke="#e4502a" strokeWidth="2.2" />
+        <path d="M94 70 V79 M94 79 L90 86 M94 79 L98 86 M88 73 H100" stroke="#e4502a" strokeWidth="2.2" />
+        <path d="M4 91 C20 88 34 93 50 90 C68 87 86 93 116 89" stroke="#5a9a4a" strokeWidth="3" />
+      </svg>
       <Extras item={item} />
     </div>
   );
@@ -137,7 +116,7 @@ function Strip({ item }) {
  */
 function Sticker({ sticker }) {
   if (!sticker) return null;
-  const { kind = 'pill', text, color = '#e4502a', corner = 'br', tilt = -10 } = sticker;
+  const { kind = 'pill', text, color = '#e4502a', corner = 'br', tilt = -10, size = 44 } = sticker;
   const place = {
     br: { right: -14, bottom: -12 },
     bl: { left: -14, bottom: -12 },
@@ -148,7 +127,7 @@ function Sticker({ sticker }) {
   if (kind === 'heart') {
     const d = 'M24 42 C10 32 3 24 3 15 C3 8.5 8 4 14 4 C18.5 4 22 6.5 24 10 C26 6.5 29.5 4 34 4 C40 4 45 8.5 45 15 C45 24 38 32 24 42 Z';
     return (
-      <svg viewBox="0 0 48 46" className="wall-sticker absolute z-[3] h-[44px] w-[46px]" style={{ ...place, rotate: `${tilt}deg` }}>
+      <svg viewBox="0 0 48 46" className="wall-sticker absolute z-[3]" style={{ ...place, width: size * 1.05, height: size, rotate: `${tilt}deg` }}>
         <path d={d} fill={color} stroke="#fff" strokeWidth="4" strokeLinejoin="round" paintOrder="stroke" />
       </svg>
     );
@@ -160,13 +139,13 @@ function Sticker({ sticker }) {
   );
 }
 
-const VIEWS = { polaroid: Polaroid, print: Print, frame: Frame, quote: Quote, note: Note, tickets: Tickets, strip: Strip };
+const VIEWS = { polaroid: Polaroid, print: Print, note: Note, tickets: Tickets, drawing: Drawing };
 
 /** One decorative item pinned to the landing-page wall. */
 export function WallItem({ item }) {
   const View = VIEWS[item.type];
   return (
-    <div className="absolute origin-top-left" style={{ left: item.x, top: item.y, rotate: `${item.rotate}deg`, scale: ITEM_SCALE }}>
+    <div className="absolute" style={{ left: item.x, top: item.y }}>
       <div className="relative">
         <View item={item} />
         <Sticker sticker={item.sticker} />

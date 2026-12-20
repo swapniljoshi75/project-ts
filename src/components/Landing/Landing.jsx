@@ -1,94 +1,139 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { IntroCard } from './IntroCard';
+import { Logo } from '../Brand/Logo';
+import { EmptyFrame } from './EmptyFrame';
 import { Room } from './Room';
 import { WallItem } from './WallItem';
-import { buildWall } from './wallItems';
+import { WALLS } from './wallItems';
 
 /**
- * The wall in two layouts: 4 rows on wide screens, where the card sits in the
- * corner, and 6 rows on smaller screens, where the card is centered. The
- * breakpoint matches Tailwind's `lg`, which moves the card. On the wide wall
- * about every third column holds one quote card.
+ * Two layouts. Wide screens: the headline on the left of the wall, over the
+ * sideboard, and the gallery wall on the right, over the couch. Smaller
+ * screens: the headline on top, the gallery wall below it, the couch centered
+ * and no sideboard. The breakpoint matches Tailwind's `lg`.
  */
 const WIDE_SCREEN = 1024;
-const WALLS = { wide: buildWall(4, { quoteEvery: 3 }), narrow: buildWall(6) };
 
 /** How far the couch back rises above the bottom of the screen, in room-scene units (see Room.jsx). */
 const COUCH_TOP = 433;
+/** How far the sideboard's lamp rises above the bottom of the screen, in room-scene units. */
+const LAMP_TOP = 405;
+/** Half the couch's width, in room-scene units. */
+const COUCH_HALF = 460;
+/** Space between the header and the top of the wall content, in pixels. */
+const HEADER_SPACE = 84;
 
 /**
- * Sizes the living room for the screen, fits the sample wall into the space
- * above the furniture, and works out how many copies of the wall strip are
- * needed to keep the screen covered while it scrolls.
+ * Sizes the living room for the screen, places the couch, and fits the
+ * gallery wall into the bare wall above it, clear of the headline.
  */
-function useWallFit(ref) {
-  const [fit, setFit] = useState({ wall: WALLS.wide, scale: 1, copies: 2, pad: 0, roomScale: 0.6 });
+function useLayout(mainRef, textRef) {
+  const [layout, setLayout] = useState(null);
   useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
+    const main = mainRef.current;
+    if (!main) return undefined;
     const update = () => {
-      const { clientWidth: w, clientHeight: h } = el;
+      const { clientWidth: w, clientHeight: h } = main;
+      const wide = w >= WIDE_SCREEN;
       // Furniture grows with the screen, from phone size up to full desktop size.
-      const roomScale = Math.min(0.6, h / 1500, Math.max(0.3, w / 2400));
-      const pad = Math.round(Math.min(16, Math.max(8, h * 0.012)));
-      // The wall hangs above the couch, with a little bare wall in between.
-      const wallBottom = h - COUCH_TOP * roomScale - Math.max(16, h * 0.035);
-      const wall = w >= WIDE_SCREEN ? WALLS.wide : WALLS.narrow;
-      const scale = (wallBottom - pad) / wall.height;
-      const copies = Math.ceil(w / scale / wall.width) + 1;
-      setFit((prev) =>
-        prev.wall === wall && prev.scale === scale && prev.copies === copies && prev.pad === pad && prev.roomScale === roomScale
-          ? prev
-          : { wall, scale, copies, pad, roomScale },
-      );
+      const roomScale = Math.min(0.6, h / 1500, Math.max(0.3, w / (wide ? 2400 : 1700)));
+      // The gallery wall hangs above the couch, with a little bare wall in between.
+      const wallBottom = h - COUCH_TOP * roomScale - Math.max(18, h * 0.04);
+      const wall = wide ? WALLS.wide : WALLS.narrow;
+      const text = textRef.current?.getBoundingClientRect();
+
+      let couchX;
+      let box; // where the gallery wall may go: { left, right, top }
+      if (wide) {
+        const textRight = text ? text.right : w * 0.45;
+        const margin = Math.max(24, w * 0.03);
+        // Center the couch, and the wall over it, in the space right of the headline.
+        couchX = Math.min((textRight + w) / 2, w - COUCH_HALF * roomScale - margin);
+        const half = Math.min(couchX - textRight - margin * 1.5, w - couchX - margin);
+        box = { left: couchX - half, right: couchX + half, top: HEADER_SPACE * 0.6 };
+      } else {
+        couchX = w / 2;
+        const side = Math.max(14, w * 0.04);
+        box = { left: side, right: w - side, top: (text ? text.bottom : h * 0.3) + Math.max(20, h * 0.03) };
+      }
+      const scale = Math.min((box.right - box.left) / wall.width, (wallBottom - box.top) / wall.height, 1.25);
+      const next = {
+        wall,
+        wide,
+        roomScale,
+        couchX,
+        sideboardX: wide ? couchX - (COUCH_HALF + 40 + 420) * roomScale : null,
+        textBottom: h - LAMP_TOP * roomScale - 24,
+        scale,
+        wallLeft: couchX - (wall.width * scale) / 2,
+        wallTop: wallBottom - wall.height * scale,
+      };
+      setLayout((prev) => (prev && Object.keys(next).every((k) => prev[k] === next[k]) ? prev : next));
     };
     update();
     const observer = new ResizeObserver(update);
-    observer.observe(el);
+    observer.observe(main);
     return () => observer.disconnect();
-  }, [ref]);
-  return fit;
+  }, [mainRef, textRef]);
+  return layout;
 }
 
-
-/** First-run landing: a slowly scrolling sample gallery wall that shows what yours could hold. */
+/** First-run landing: a cozy room with a small sample gallery wall and one empty frame waiting for your first moment. */
 export function Landing() {
   const mainRef = useRef(null);
-  const { wall, scale, copies, pad, roomScale } = useWallFit(mainRef);
+  const textRef = useRef(null);
+  const layout = useLayout(mainRef, textRef);
 
-  // Smaller screens center the card a little above the middle, clear of the
-  // furniture; wide screens tuck it into the bottom-right corner.
   return (
-    <main
-      ref={mainRef}
-      className="wall-warm relative flex min-h-0 flex-1 items-center justify-center overflow-hidden pb-[calc(300px*var(--room-scale))] lg:items-end lg:justify-end lg:pr-[4vw] lg:pb-10"
-      style={{ '--room-scale': roomScale }}
-    >
-      {/* Sample wall: photos of life moments, quotes, notes and stickers, scrolling sideways. Decorative only. */}
-      <div
-        aria-hidden
-        className="fade-in pointer-events-none absolute top-0 left-0 origin-top-left select-none"
-        style={{ height: wall.height, top: pad, transform: `scale(${scale})` }}
-      >
-        <div className="wall-scroll relative" style={{ '--strip': `${wall.width}px`, width: wall.width * copies, height: wall.height }}>
-          {Array.from({ length: copies }, (_, copy) =>
-            wall.items.map((item) => (
-              <WallItem key={`${copy}:${item.id}`} item={{ ...item, x: item.x + copy * wall.width }} />
-            )),
-          )}
-        </div>
-      </div>
+    <main ref={mainRef} className="wall-warm relative min-h-0 flex-1 overflow-hidden">
+      <Room scale={layout?.roomScale ?? 0.6} couchX={layout?.couchX ?? 0} sideboardX={layout?.sideboardX} />
 
       {/* Soft vignette so the room feels lit from the middle. */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
-        style={{ background: 'radial-gradient(120% 90% at 50% 30%, transparent 40%, rgba(30,18,8,.22) 100%)' }}
+        style={{ background: 'radial-gradient(120% 90% at 50% 30%, transparent 45%, rgba(30,18,8,.18) 100%)' }}
       />
 
-      <Room scale={roomScale} />
+      <header className="absolute top-0 left-0 z-10 px-[max(20px,4vw)] pt-5 sm:pt-6">
+        <Logo className="text-[34px] sm:text-[40px]" />
+      </header>
 
-      <IntroCard />
+      {/* Headline: on the left of the wall on wide screens, on top on smaller ones. */}
+      <div
+        className="absolute inset-x-0 top-[76px] z-10 flex justify-center px-5 sm:top-[92px] lg:top-[84px] lg:right-auto lg:items-center lg:justify-start lg:pr-0 lg:pl-[max(20px,4vw)]"
+        style={layout?.wide ? { bottom: `calc(100% - ${layout.textBottom}px)` } : undefined}
+      >
+        <div ref={textRef} className="rise-in max-w-[560px] text-center lg:max-w-none lg:text-left">
+          <h1 className="font-serif text-[30px] leading-[1.12] tracking-[-0.015em] text-ink sm:text-[40px] lg:text-[clamp(34px,3.3vw,60px)]">
+            <span className="lg:whitespace-nowrap">Every moment deserves</span> <br className="hidden lg:block" />
+            <em className="whitespace-nowrap text-[#e4502a]">a place</em> on your wall.
+          </h1>
+          <p className="mt-3 text-[15px] leading-relaxed text-ink-soft sm:text-[16.5px] lg:mt-5 lg:text-[clamp(16px,1.25vw,20px)]">
+            <span className="whitespace-nowrap">All your favorite moments,</span>{' '}
+            <span className="whitespace-nowrap">together on one digital wall.</span>
+          </p>
+        </div>
+      </div>
+
+      {/* Sample gallery wall with the empty frame for the visitor's first moment. */}
+      {layout && (
+        <div
+          className="fade-in absolute origin-top-left select-none"
+          style={{ left: layout.wallLeft, top: layout.wallTop, width: layout.wall.width, height: layout.wall.height, transform: `scale(${layout.scale})` }}
+        >
+          <div className="wall-pan relative size-full">
+            {layout.wall.items.map((item) =>
+              item.type === 'cta' ? (
+                <EmptyFrame key={item.id} item={item} />
+              ) : (
+                <div key={item.id} aria-hidden className="pointer-events-none">
+                  <WallItem item={item} />
+                </div>
+              ),
+            )}
+          </div>
+        </div>
+      )}
     </main>
   );
 }

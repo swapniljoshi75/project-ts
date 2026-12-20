@@ -80,16 +80,16 @@ svg.wall-sticker {
     radial-gradient(circle at 100% 50%, transparent 6px, #000 6.5px) right / 51% 100% no-repeat;
 }
 
-/* ---- Welcome card: a clean white panel floating over the wall ---- */
-.intro-card {
-  background: linear-gradient(180deg, #ffffff 0%, #fffdfa 100%);
+/* ---- Empty frame: the call to action hung in the middle of the wall ---- */
+.empty-frame {
+  background: linear-gradient(180deg, #ffffff, #fbf7f1);
   box-shadow:
-    0 1px 2px rgba(20, 12, 6, 0.06),
-    0 24px 48px -16px rgba(20, 12, 6, 0.4),
-    0 60px 120px -40px rgba(20, 12, 6, 0.55);
+    0 1px 2px rgba(40, 25, 10, 0.1),
+    0 18px 36px -14px rgba(40, 25, 10, 0.45);
 }
-.intro-glow {
-  background: radial-gradient(closest-side, rgba(255, 150, 110, 0.28), transparent);
+.empty-frame-mat {
+  border: 2px dashed rgba(228, 80, 42, 0.55);
+  background: radial-gradient(closest-side, rgba(255, 150, 110, 0.16), transparent), #fffdfa;
 }
 .intro-cta {
   background: linear-gradient(180deg, #f6693c, #dc4524);
@@ -119,10 +119,10 @@ svg.wall-sticker {
   background: linear-gradient(180deg, #fbf8f3, #e9e2d7);
   box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.06), 0 6px 14px rgba(40, 22, 10, 0.25);
 }
-/* A 1000-unit-wide scene, scaled down and pinned to the bottom-left corner. */
+/* A 1000-unit-wide scene, scaled down, with the couch (centered at 500 units) at --couch-x. */
 .room-scene {
   position: absolute;
-  left: calc(-200px * var(--room-scale));
+  left: calc(var(--couch-x) - 500px * var(--room-scale));
   bottom: calc(-17px * var(--room-scale));
   width: 1000px;
   height: 470px;
@@ -175,20 +175,12 @@ svg.wall-sticker {
    line as the couch legs (106 units above the scene bottom). */
 .sideboard {
   position: absolute;
-  right: 16px;
+  left: var(--sideboard-x);
   bottom: calc(89px * var(--room-scale));
   width: 420px;
   height: 300px;
   transform: scale(var(--room-scale));
-  transform-origin: 100% 100%;
-}
-/* On wide screens it stands beside the couch, 1080 units into the scene. */
-@media (min-width: 64rem) {
-  .sideboard {
-    right: auto;
-    left: calc(880px * var(--room-scale));
-    transform-origin: 0 100%;
-  }
+  transform-origin: 0 100%;
 }
 .sideboard > div { position: absolute; }
 .sideboard-glow {
@@ -258,20 +250,19 @@ svg.wall-sticker {
   animation: rise-in 0.6s ease-out both;
 }
 
-/* The background wall slides left one strip-width at a time, in an endless loop. */
-@keyframes wall-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(-1 * var(--strip))); }
+/* A slow camera pan across the wall that settles and stops. */
+@keyframes wall-pan {
+  from { transform: translateX(48px) scale(1.05); }
+  to { transform: none; }
 }
-.wall-scroll {
-  animation: wall-scroll 90s linear infinite;
-  will-change: transform;
+.wall-pan {
+  animation: wall-pan 6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .fade-in,
   .rise-in,
-  .wall-scroll {
+  .wall-pan {
     animation: none;
   }
 }
