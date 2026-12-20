@@ -15,7 +15,9 @@ export function IntroCard() {
           Every moment deserves<br /> <em className="whitespace-nowrap text-[#e4502a]">a place</em> on your wall.
         </h1>
         <p className="mx-auto mt-3 max-w-[400px] text-[14.5px] sm:mt-4 sm:text-[15.5px] leading-relaxed text-ink-soft">
-          All your favorite moments, together on one digital wall.
+          {/* If it doesn't fit on one line, it breaks only after the comma. */}
+          <span className="whitespace-nowrap">All your favorite moments,</span>{' '}
+          <span className="whitespace-nowrap">together on one digital wall.</span>
         </p>
 
         <div className="mt-6 flex justify-center sm:mt-8">
