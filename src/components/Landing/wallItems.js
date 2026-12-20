@@ -36,8 +36,8 @@ const BASE_COLUMNS = [
     { type: 'print', src: photo('concert'), w: 150, h: 130, tape: 3 },
     { type: 'frame', src: photo('little-photographer'), w: 140, h: 170, finish: 'white' },
     { type: 'print', src: photo('mom-kids-sofa'), w: 150, h: 120, tape: 2 },
-    { type: 'frame', src: photo('friends-laughing'), w: 150, h: 130, finish: 'white' },
-    { type: 'print', src: photo('family-beach'), w: 150, h: 170, pin: '#3e8a7a' },
+    { type: 'frame', src: photo('friends-laughing'), w: 210, h: 165, finish: 'white' },
+    { type: 'print', src: photo('family-beach'), w: 140, h: 150, pin: '#3e8a7a' },
   ],
   [
     { type: 'frame', src: photo('couple-sunset'), w: 150, h: 125, finish: 'white', sticker: { kind: 'heart', color: '#e4502a', corner: 'tr', tilt: 10 } },
