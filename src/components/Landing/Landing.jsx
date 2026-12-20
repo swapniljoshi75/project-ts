@@ -7,11 +7,11 @@ import { buildWall } from './wallItems';
 /**
  * The wall in two layouts: 3 rows of large photos on wide screens, where the card sits in the
  * corner, and 5 rows on smaller screens, where the card is centered. The
- * breakpoint matches Tailwind's `lg`, which moves the card. On the wide wall
- * about every third column holds one quote card.
+ * breakpoint matches Tailwind's `lg`, which moves the card. On both walls
+ * every third column holds one quote card and the column before it one bigger photo.
  */
 const WIDE_SCREEN = 1024;
-const WALLS = { wide: buildWall(3, { quoteEvery: 3 }), narrow: buildWall(5) };
+const WALLS = { wide: buildWall(3), narrow: buildWall(5) };
 
 /** How far the couch back rises above the bottom of the screen, in room-scene units (see Room.jsx). */
 const COUCH_TOP = 433;
