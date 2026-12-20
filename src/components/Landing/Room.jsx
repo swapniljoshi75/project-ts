@@ -74,11 +74,6 @@ export function Room({ scale, lampOn, onToggleLamp }) {
         </button>
         {/* A small, soft blue plush elephant sitting between the lamp and the sunflower. */}
         <svg aria-hidden className="elephant" viewBox="0 0 100 90">
-          {/* Big round ears with grey insides. */}
-          <circle cx="19" cy="36" r="17" />
-          <circle cx="81" cy="36" r="17" />
-          <ellipse className="elephant-ear-inner" cx="16" cy="37" rx="10" ry="12" />
-          <ellipse className="elephant-ear-inner" cx="84" cy="37" rx="10" ry="12" />
           {/* Back feet poking out at the sides, then the body. */}
           <ellipse className="elephant-shade" cx="23" cy="79" rx="12" ry="9" />
           <ellipse className="elephant-shade" cx="77" cy="79" rx="12" ry="9" />
@@ -87,12 +82,27 @@ export function Room({ scale, lampOn, onToggleLamp }) {
           <rect x="32" y="62" width="16" height="26" rx="8" />
           <rect x="52" y="62" width="16" height="26" rx="8" />
           <path className="elephant-toes" d="M36 85 v-3 M40 86 v-3 M44 85 v-3 M56 85 v-3 M60 86 v-3 M64 85 v-3" />
-          {/* Head, bead eyes and a trunk curled up in front. */}
-          <ellipse cx="50" cy="34" rx="25" ry="23" />
-          <circle className="elephant-eye" cx="40" cy="31" r="2.8" />
-          <circle className="elephant-eye" cx="60" cy="31" r="2.8" />
-          <path className="elephant-trunk-edge" d="M50 38 C49 48 48 56 54 58 C60 60 63 53 59 50" />
-          <path className="elephant-trunk" d="M50 38 C49 48 48 56 54 58 C60 60 63 53 59 50" />
+          {/* The head tilts from side to side; the ears flap, the eyes blink
+              now and then, and the curled trunk wiggles. */}
+          <g className="elephant-head">
+            <g className="elephant-ear elephant-ear-left">
+              <circle cx="19" cy="36" r="17" />
+              <ellipse className="elephant-ear-inner" cx="16" cy="37" rx="10" ry="12" />
+            </g>
+            <g className="elephant-ear elephant-ear-right">
+              <circle cx="81" cy="36" r="17" />
+              <ellipse className="elephant-ear-inner" cx="84" cy="37" rx="10" ry="12" />
+            </g>
+            <ellipse cx="50" cy="34" rx="25" ry="23" />
+            <g className="elephant-eyes">
+              <circle className="elephant-eye" cx="40" cy="31" r="2.8" />
+              <circle className="elephant-eye" cx="60" cy="31" r="2.8" />
+            </g>
+            <g className="elephant-trunk-group">
+              <path className="elephant-trunk-edge" d="M50 38 C49 48 48 56 54 58 C60 60 63 53 59 50" />
+              <path className="elephant-trunk" d="M50 38 C49 48 48 56 54 58 C60 60 63 53 59 50" />
+            </g>
+          </g>
         </svg>
         {/* Potted sunflower on the right end of the sideboard: in full bloom in
             light mode, closed up and drooping in dark mode. */}
