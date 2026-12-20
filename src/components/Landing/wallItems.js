@@ -16,16 +16,15 @@ export const ROW_HEIGHT = 165;
 export const COLUMN_WIDTH = 160;
 
 /** Space kept on each side of a column's widest item, so wide photos don't crowd their neighbours. */
-const COLUMN_PADDING = 12;
+const COLUMN_PADDING = 20;
 
 /**
- * A column is COLUMN_WIDTH wide, or wider when one of its items needs the room.
- * A column of small photos is narrower, so the gaps beside it stay the same.
+ * A column is as wide as its widest item plus COLUMN_PADDING on each side, so
+ * the space between neighbouring columns is the same all along the wall.
  */
 function columnWidth(column) {
   const widest = Math.max(...column.map((item) => naturalSize(item).w * ITEM_SCALE));
-  if (column.every((item) => item.small)) return Math.ceil(widest + COLUMN_PADDING * 2 + 16);
-  return Math.max(COLUMN_WIDTH, Math.ceil(widest + COLUMN_PADDING * 2));
+  return Math.ceil(widest + COLUMN_PADDING * 2);
 }
 
 /** Items are drawn a little smaller than their natural size so the wall breathes. */
@@ -130,7 +129,7 @@ const TOP_OFFSETS = [16, 38, 10, 30, 22, 12, 34, 18, 26, 14, 36, 20];
 const BOTTOM_OFFSETS = [24, 12, 32, 14, 10, 28, 12, 22, 16, 30, 10, 24];
 const MIN_GAP = 26;
 const MAX_GAP = 48;
-const SIDE_JITTER = [-8, 10, -4, 12, -12, 6, -6, 8, 2, -10];
+const SIDE_JITTER = [-4, 5, -2, 6, -6, 3, -3, 4, 1, -5];
 
 /**
  * Stacks one column's items from its own top offset down to its own bottom
@@ -203,12 +202,57 @@ export function buildWall(rows, { extraRow = false } = {}) {
   while (fitted.length > 1 && fitted.length % 3 !== 0) fitted.pop();
 
   const height = rows * ROW_HEIGHT;
+  const items = fitted.flatMap(({ col, key }, c) => {
+    const x0 = fitted.slice(0, c).reduce((sum, f) => sum + columnWidth(f.col), 0);
+    return layoutColumn(col, x0, columnWidth(col), key, height);
+  });
+  return { ...packSideways(items), height };
+}
+
+/** The space kept between an item and its neighbour to the left. */
+const SIDE_GAP = 40;
+/** Items this close vertically still count as neighbours, so nothing squeezes in diagonally. */
+const NEAR = 12;
+
+/**
+ * Slides every item left until it is SIDE_GAP from the nearest item beside it.
+ * Columns hold items of different widths (a big photo above two regular ones,
+ * say), so centring them in their column leaves wide, uneven gaps; packing each
+ * item on its own keeps the space beside every photo the same. The strip ends
+ * SIDE_GAP / 2 after its rightmost item, so copies of it join with the same gap.
+ */
+function packSideways(items) {
+  const placed = [];
+  for (const item of items) {
+    const { w, h } = naturalSize(item);
+    const top = item.y;
+    const bottom = item.y + h * ITEM_SCALE;
+    const left = placed
+      .filter((p) => p.top < bottom + NEAR && p.bottom > top - NEAR)
+      .reduce((max, p) => Math.max(max, p.left + p.width + SIDE_GAP), SIDE_GAP / 2);
+    placed.push({ item, top, bottom, left, width: w * ITEM_SCALE });
+  }
+  const width = Math.max(...placed.map((p) => p.left + p.width)) + SIDE_GAP / 2;
+  // Packing leaves some items with extra space on their right, where the next
+  // item was held back by a taller neighbour. Spread that space evenly on both
+  // sides instead, a few passes so neighbours settle together. The strip
+  // repeats, so the items at each end count as neighbours of the other end.
+  const near = (a, b) => a.top < b.bottom + NEAR && a.bottom > b.top - NEAR;
+  const around = (p) =>
+    placed.flatMap((o) => [-width, 0, width].map((shift) => ({ ...o, left: o.left + shift }))).filter((o) => near(o, p) && !(o.item === p.item && o.left === p.left));
+  for (let pass = 0; pass < 4; pass++) {
+    for (const p of placed) {
+      const neighbours = around(p);
+      const leftOf = neighbours.filter((o) => o.left < p.left);
+      const rightOf = neighbours.filter((o) => o.left > p.left);
+      if (!leftOf.length || !rightOf.length) continue;
+      const min = Math.max(...leftOf.map((o) => o.left + o.width)) + SIDE_GAP;
+      const max = Math.min(...rightOf.map((o) => o.left)) - SIDE_GAP - p.width;
+      if (max > min) p.left = (min + max) / 2;
+    }
+  }
   return {
-    width: fitted.reduce((sum, { col }) => sum + columnWidth(col), 0),
-    height,
-    items: fitted.flatMap(({ col, key }, c) => {
-      const x0 = fitted.slice(0, c).reduce((sum, f) => sum + columnWidth(f.col), 0);
-      return layoutColumn(col, x0, columnWidth(col), key, height);
-    }),
+    width,
+    items: placed.map((p) => ({ ...p.item, x: p.left })),
   };
 }
