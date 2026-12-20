@@ -8,14 +8,16 @@ import { WALL_HEIGHT, buildWall } from './wallItems';
  * the wall strip are needed to keep the screen covered while it scrolls.
  */
 function useWallFit(ref, stripWidth) {
-  const [fit, setFit] = useState({ scale: 1, copies: 2 });
+  const [fit, setFit] = useState({ scale: 1, copies: 2, pad: 0 });
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
     const update = () => {
-      const scale = el.clientHeight / WALL_HEIGHT;
+      // A small, even margin above and below the wall.
+      const pad = Math.round(Math.min(24, Math.max(10, el.clientHeight * 0.025)));
+      const scale = (el.clientHeight - pad * 2) / WALL_HEIGHT;
       const copies = Math.ceil(el.clientWidth / scale / stripWidth) + 1;
-      setFit((prev) => (prev.scale === scale && prev.copies === copies ? prev : { scale, copies }));
+      setFit((prev) => (prev.scale === scale && prev.copies === copies && prev.pad === pad ? prev : { scale, copies, pad }));
     };
     update();
     const observer = new ResizeObserver(update);
@@ -30,7 +32,7 @@ const WALL = buildWall();
 /** First-run landing: a slowly scrolling sample gallery wall that shows what yours could hold. */
 export function Landing() {
   const mainRef = useRef(null);
-  const { scale, copies } = useWallFit(mainRef, WALL.width);
+  const { scale, copies, pad } = useWallFit(mainRef, WALL.width);
 
   return (
     <main ref={mainRef} className="wall-warm relative flex min-h-0 flex-1 items-center justify-center overflow-hidden">
@@ -38,7 +40,7 @@ export function Landing() {
       <div
         aria-hidden
         className="fade-in pointer-events-none absolute top-0 left-0 origin-top-left select-none"
-        style={{ height: WALL_HEIGHT, transform: `scale(${scale})` }}
+        style={{ height: WALL_HEIGHT, top: pad, transform: `scale(${scale})` }}
       >
         <div className="wall-scroll relative" style={{ '--strip': `${WALL.width}px`, width: WALL.width * copies, height: WALL_HEIGHT }}>
           {Array.from({ length: copies }, (_, copy) =>
