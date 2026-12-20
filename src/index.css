@@ -259,7 +259,7 @@ svg.wall-sticker {
 .lamp-cord {
   top: 84px; left: 122px; width: 4px;
   /* --pull stretches the cord while the bead is being pulled down. */
-  height: calc(88px + var(--pull, 0px));
+  height: calc(58px + var(--pull, 0px));
   background: #8a6f55;
   transform-origin: 50% 0;
   animation: cord-sway 3.2s ease-in-out infinite;
@@ -271,21 +271,19 @@ svg.wall-sticker {
 .lamp-tug-0 .lamp-cord { animation: cord-tug-0 0.45s ease-out, cord-sway 3.2s ease-in-out 0.45s infinite; }
 .lamp-tug-1 .lamp-cord { animation: cord-tug-1 0.45s ease-out, cord-sway 3.2s ease-in-out 0.45s infinite; }
 @keyframes cord-tug-0 {
-  0% { height: 88px; } 35% { height: 114px; } 70% { height: 84px; } 100% { height: 88px; }
+  0% { height: 58px; } 35% { height: 84px; } 70% { height: 54px; } 100% { height: 58px; }
 }
 @keyframes cord-tug-1 {
-  0% { height: 88px; } 35% { height: 114px; } 70% { height: 84px; } 100% { height: 88px; }
+  0% { height: 58px; } 35% { height: 84px; } 70% { height: 54px; } 100% { height: 58px; }
 }
 .lamp-bead {
   position: absolute;
   left: 50%; bottom: -22px;
   width: 24px; height: 24px; margin-left: -12px;
   border-radius: 50%;
-  /* Theme red-orange in light mode; warm brass once the lamp is on. */
-  background: radial-gradient(circle at 35% 30%, #ff9a72, #e4502a 60%, #c13a18);
+  background: radial-gradient(circle at 35% 30%, #f4e2c4, #b98d5c);
   box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
 }
-.lamp-on .lamp-bead { background: radial-gradient(circle at 35% 30%, #f4e2c4, #b98d5c); }
 .lamp-bead::before,
 .lamp-bead::after {
   content: '';
@@ -302,71 +300,6 @@ svg.wall-sticker {
 .lamp-on .lamp-bead::after { border-color: #ffd28c; box-shadow: 0 0 6px rgba(255, 210, 140, 0.55); }
 .lamp-switch:hover .lamp-cord,
 .lamp-switch:focus-visible .lamp-cord { animation-duration: 1.2s; }
-/* ---- Kitty: walks to the lamp and paws up at the bead, on a loop ---- */
-.kitty {
-  bottom: -14px; left: 14px; width: 204px; height: 153px;
-  z-index: 2;
-  animation: kitty-walk 11s linear infinite;
-}
-.kitty-svg { width: 100%; height: 100%; overflow: visible; }
-.kitty-svg ellipse, .kitty-svg circle, .kitty-leg, .kitty-head path { fill: #5b4b40; }
-.kitty-tail { fill: none; stroke: #5b4b40; stroke-width: 7; stroke-linecap: round; }
-.kitty-svg .kitty-eye { fill: #f6e7b0; }
-.kitty-svg .kitty-nose { fill: #e48a7a; }
-.kitty-body { transform-origin: 34px 76px; animation: kitty-rear 11s ease-in-out infinite; }
-.kitty-leg { transform-box: fill-box; transform-origin: 50% 0; }
-.kitty-leg-back, .kitty-leg-front2 { animation: kitty-step-a 11s linear infinite; }
-.kitty-leg-front, .kitty-leg-back2 { animation: kitty-step-b 11s linear infinite; }
-.kitty-paw { animation: kitty-step-a 11s linear infinite, kitty-swipe 11s ease-in-out infinite; }
-.kitty-tail { transform-box: fill-box; transform-origin: 100% 100%; animation: kitty-tail 1.4s ease-in-out infinite alternate; }
-.lamp-dark .kitty { filter: brightness(1.25); }
-/* The bead wobbles while the kitty paws at it. */
-.lamp-switch .lamp-bead { animation: kitty-bead 11s ease-in-out infinite; }
-@keyframes kitty-walk {
-  0% { transform: translateX(-420px); opacity: 0; }
-  4% { opacity: 1; }
-  50%, 88% { transform: translateX(0); opacity: 1; }
-  96%, 100% { transform: translateX(0); opacity: 0; }
-}
-@keyframes kitty-step-a {
-  0%, 50% { rotate: 0deg; }
-  /* Legs swing while walking (0-50%), then rest. */
-  1%, 5%, 9%, 13%, 17%, 21%, 25%, 29%, 33%, 37%, 41%, 45% { rotate: 18deg; }
-  3%, 7%, 11%, 15%, 19%, 23%, 27%, 31%, 35%, 39%, 43%, 47% { rotate: -18deg; }
-  50.5%, 100% { rotate: 0deg; }
-}
-@keyframes kitty-step-b {
-  0%, 50% { rotate: 0deg; }
-  1%, 5%, 9%, 13%, 17%, 21%, 25%, 29%, 33%, 37%, 41%, 45% { rotate: -18deg; }
-  3%, 7%, 11%, 15%, 19%, 23%, 27%, 31%, 35%, 39%, 43%, 47% { rotate: 18deg; }
-  50.5%, 100% { rotate: 0deg; }
-}
-/* Rears up on its hind legs towards the bead, then drops back down. */
-@keyframes kitty-rear {
-  0%, 54% { transform: rotate(0deg); }
-  60%, 78% { transform: rotate(-48deg); }
-  84%, 100% { transform: rotate(0deg); }
-}
-/* Front paw bats up at the bead, twice. */
-@keyframes kitty-swipe {
-  0%, 60% { transform: none; }
-  64% { transform: rotate(-112deg) scaleY(1.9); }
-  67% { transform: rotate(-80deg) scaleY(1.5); }
-  70% { transform: rotate(-112deg) scaleY(1.9); }
-  74%, 100% { transform: none; }
-}
-@keyframes kitty-tail {
-  from { transform: rotate(-8deg); }
-  to { transform: rotate(10deg); }
-}
-@keyframes kitty-bead {
-  0%, 63% { transform: none; }
-  65% { transform: translate(3px, 6px); }
-  67% { transform: translate(-3px, 1px); }
-  71% { transform: translate(3px, 6px); }
-  74% { transform: translate(-2px, 0); }
-  77%, 100% { transform: none; }
-}
 @keyframes cord-sway {
   0%, 100% { transform: rotate(-5deg); }
   50% { transform: rotate(5deg); }
@@ -478,7 +411,6 @@ html.lamp-dark body { background: #1f1f21; }
   .rise-in,
   .wall-scroll,
   .lamp-cord,
-  .kitty, .kitty *, .lamp-switch .lamp-bead,
   .lamp-bead::before,
   .lamp-bead::after {
     animation: none;

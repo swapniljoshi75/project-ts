@@ -73,26 +73,6 @@ export function Room({ scale, lampOn, onToggleLamp }) {
           </span>
         </button>
         <div aria-hidden className="sideboard-books" />
-        {/* A kitty walks along the floor to the lamp, stops under the bead and
-            stretches up to paw at it: a playful hint to pull the bead. */}
-        <div aria-hidden className="kitty">
-          <svg viewBox="0 0 120 90" className="kitty-svg">
-            <g className="kitty-body">
-              <path className="kitty-tail" d="M26 52 C10 50 6 34 12 20" />
-              <rect className="kitty-leg kitty-leg-back" x="28" y="56" width="8" height="22" rx="4" />
-              <rect className="kitty-leg kitty-leg-front" x="66" y="56" width="8" height="22" rx="4" />
-              <ellipse cx="50" cy="52" rx="30" ry="15" />
-              <rect className="kitty-leg kitty-leg-back2" x="38" y="56" width="8" height="22" rx="4" />
-              <g className="kitty-head">
-                <path d="M74 30 L76 14 L86 25 Z M92 25 L101 14 L102 30 Z" />
-                <circle cx="88" cy="36" r="15" />
-                <circle className="kitty-eye" cx="95" cy="33" r="2.2" />
-                <path className="kitty-nose" d="M101 39 l3 -1 l-1 3 Z" />
-              </g>
-              <rect className="kitty-leg kitty-leg-front2 kitty-paw" x="74" y="56" width="8" height="22" rx="4" />
-            </g>
-          </svg>
-        </div>
         {/* Potted plant on the right end of the sideboard. */}
         <div aria-hidden className="plant">
           <div className="plant-leaf" style={{ transform: 'rotate(-48deg)' }} />
