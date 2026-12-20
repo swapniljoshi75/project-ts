@@ -43,7 +43,7 @@ export function Room({ scale, lampOn, onToggleLamp }) {
         <div className="couch-arm" style={{ left: 830 }} />
       </div>
 
-      {/* Sideboard with a lamp, books and a sunflower: beside the couch on wide
+      {/* Sideboard with a lamp and a sunflower: beside the couch on wide
           screens, in the bottom-right corner when the card is centered. */}
       <div className={`sideboard ${lampOn ? 'lamp-on' : ''}`}>
         {/* At night the whole room goes dark, except where the lamp lights it. */}
@@ -72,7 +72,6 @@ export function Room({ scale, lampOn, onToggleLamp }) {
             <span className="lamp-bead" />
           </span>
         </button>
-        <div aria-hidden className="sideboard-books" />
         {/* Potted sunflower on the right end of the sideboard: in full bloom in
             light mode, closed up and drooping in dark mode. */}
         <div aria-hidden className="plant">
