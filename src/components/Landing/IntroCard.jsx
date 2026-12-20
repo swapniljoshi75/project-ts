@@ -12,7 +12,7 @@ export function IntroCard() {
         <Logo />
 
         <h1 className="mt-5 font-serif text-[24px] sm:mt-7 leading-[1.16] tracking-[-0.01em] text-ink sm:text-[34px]">
-          Every moment deserves <em className="whitespace-nowrap text-[#e4502a]">a place</em> on your wall.
+          Every moment deserves<br /> <em className="whitespace-nowrap text-[#e4502a]">a place</em> on your wall.
         </h1>
         <p className="mx-auto mt-3 max-w-[400px] text-[14.5px] sm:mt-4 sm:text-[15.5px] leading-relaxed text-ink-soft">
           All your favorite moments, together on one digital wall.
