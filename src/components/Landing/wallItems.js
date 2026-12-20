@@ -58,7 +58,7 @@ const BASE_COLUMNS = [
     { type: 'frame', src: photo('big-win'), w: 130, h: 170, finish: 'white' },
     { type: 'print', src: photo('wedding-day'), w: 150, h: 120, pin: '#c9584f' },
     { type: 'frame', src: photo('kids-meadow'), w: 150, h: 125, finish: 'white' },
-    { type: 'polaroid', src: photo('old-friends'), w: 140, h: 112, caption: 'best buddies', tape: 4, sticker: { kind: 'pill', text: 'forever ♡', color: '#e46a8a', corner: 'tr', tilt: 6 } },
+    { type: 'polaroid', src: photo('old-friends'), w: 140, h: 112, caption: 'best buddies', tape: 4 },
   ],
   [
     { type: 'polaroid', src: photo('little-champ'), w: 140, caption: 'little champ', tape: 5 },
