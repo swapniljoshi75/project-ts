@@ -11,10 +11,10 @@
 const photo = (name) => `/wall/${name}.jpg`;
 
 export const WALL_HEIGHT = 900;
-export const COLUMN_WIDTH = 180;
+export const COLUMN_WIDTH = 168;
 
 /** Items are drawn a little smaller than their natural size so the wall breathes. */
-export const ITEM_SCALE = 0.72;
+export const ITEM_SCALE = 0.8;
 
 /** The core wall, always shown. */
 const BASE_COLUMNS = [
@@ -27,7 +27,7 @@ const BASE_COLUMNS = [
   ],
   [
     { type: 'quote', w: 140, h: 170, finish: 'white', lines: ['Collect', 'moments,'], emphasis: 'not things.', byline: 'Life note', size: 18 },
-    { type: 'print', src: photo('wedding-rings'), w: 230, h: 185, pin: '#c9584f' },
+    { type: 'print', src: photo('wedding-rings'), w: 210, h: 170, pin: '#c9584f' },
     { type: 'note', w: 140, h: 160, bg: '#e9dcc4', size: 24, tape: 4, text: ['“Not all those', 'who wander', 'are lost.”'] },
     { type: 'polaroid', src: photo('family-sunset'), w: 150, h: 120, caption: 'family ♡', tape: 6 },
     { type: 'note', w: 140, h: 140, bg: '#fbe0d7', size: 27, tape: 5, text: ['enjoy the', 'little things ♡'] },
@@ -47,7 +47,7 @@ const BASE_COLUMNS = [
     { type: 'print', src: photo('holding-hands'), w: 150, h: 120, tape: 6 },
   ],
   [
-    { type: 'print', src: photo('mother-son-beach'), w: 200, h: 240, tape: 3 },
+    { type: 'print', src: photo('mother-son-beach'), w: 190, h: 225, tape: 3 },
     { type: 'print', src: photo('dinner-toast'), w: 150, h: 120, tape: 6 },
     { type: 'frame', src: photo('sleeping-baby'), w: 130, h: 170, finish: 'white' },
     { type: 'print', src: photo('campfire'), w: 150, h: 120, pin: '#3e8a7a' },
@@ -70,7 +70,7 @@ const BASE_COLUMNS = [
   [
     { type: 'print', src: photo('hiker-lake'), w: 150, h: 150, pin: '#e0a43c' },
     { type: 'quote', w: 140, h: 175, finish: 'white', lines: ['Home is', 'wherever I’m', 'with you.'], size: 20, wash: true },
-    { type: 'frame', src: photo('group-hug'), w: 230, h: 185, finish: 'white' },
+    { type: 'frame', src: photo('group-hug'), w: 210, h: 170, finish: 'white' },
     { type: 'polaroid', src: photo('art-day'), w: 140, caption: 'art day', tape: 6 },
     { type: 'print', src: photo('sunny-smile'), w: 150, h: 130, tape: 1 },
   ],
@@ -89,7 +89,7 @@ const EXTRA_COLUMNS = [
     { type: 'frame', src: photo('baby-first-bite'), w: 140, h: 150, finish: 'white' },
     { type: 'print', src: photo('portrait-pink'), w: 140, h: 170, tape: 1 },
     { type: 'print', src: photo('hat-smile'), w: 150, h: 120, pin: '#3e8a7a' },
-    { type: 'frame', src: photo('good-times'), w: 230, h: 185, finish: 'white' },
+    { type: 'frame', src: photo('good-times'), w: 210, h: 170, finish: 'white' },
     { type: 'polaroid', src: photo('patio-dinner'), w: 150, h: 120, caption: 'dinner nights', tape: 4 },
   ],
   [
@@ -97,7 +97,7 @@ const EXTRA_COLUMNS = [
     { type: 'quote', w: 140, h: 170, finish: 'white', lines: ['Life is a', 'beautiful'], emphasis: 'journey.', size: 19 },
     { type: 'print', src: photo('street-laughs'), w: 150, h: 120, tape: 2, sticker: { kind: 'pill', text: 'good vibes', color: '#e0a43c', tilt: 6 } },
     { type: 'frame', src: photo('street-friends'), w: 150, h: 125, finish: 'white' },
-    { type: 'print', src: photo('together'), w: 200, h: 235, pin: '#e0a43c' },
+    { type: 'print', src: photo('together'), w: 190, h: 220, pin: '#e0a43c' },
   ],
   [
     { type: 'frame', src: photo('graduation'), w: 150, h: 130, finish: 'white', sticker: { kind: 'pill', text: 'we did it!', color: '#3e8a7a', tilt: -6 } },
