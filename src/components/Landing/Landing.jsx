@@ -70,7 +70,7 @@ function useLamp() {
     // Dark mode covers the whole page, including the browser's own colours
     // around it (overscroll areas, the mobile address bar).
     document.documentElement.classList.toggle('lamp-dark', on);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', on ? '#121823' : '#f5efe6');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', on ? '#121823' : '#ebe3d6');
     try {
       localStorage.setItem(LAMP_KEY, on ? '1' : '0');
     } catch {
