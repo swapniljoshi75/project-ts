@@ -2,18 +2,16 @@
  * Sample items hung on the landing-page wall. Purely decorative: they show new
  * visitors what a wall can hold (photos, polaroids, quotes, notes, stickers, tickets).
  *
- * Items are laid out as a staggered masonry, four items per column, one column
- * per 180px of a wall that is 720px tall and scaled to fit the space above the
- * room's furniture. Every item appears once.
+ * Items are laid out as a staggered masonry, one column per 180px, with a set
+ * number of items per column (4 on wide screens, 6 on smaller ones). The wall
+ * is 180px tall per row and scaled to fit the space above the room's furniture.
  * Image credits: public/wall/CREDITS.md.
  */
 
 const photo = (name) => `/wall/${name}.jpg`;
 
-export const WALL_HEIGHT = 720;
-
-/** Items stacked in each column of the wall. */
-export const ROWS = 4;
+/** Height of the wall for each row of items it holds. */
+export const ROW_HEIGHT = 180;
 export const COLUMN_WIDTH = 180;
 
 /** Items are drawn a little smaller than their natural size so the wall breathes. */
@@ -133,15 +131,15 @@ const SIDE_JITTER = [-8, 10, -4, 12, -12, 6, -6, 8, 2, -10];
  * Stacks one column's items from its own top offset down to its own bottom
  * offset, spreading the spare height as gaps, so no row lines up across columns.
  */
-function layoutColumn(column, c, key) {
+function layoutColumn(column, c, key, wallHeight) {
   const sizes = column.map((item) => naturalSize(item));
   const used = sizes.reduce((sum, s) => sum + s.h * ITEM_SCALE, 0);
   const bottom = BOTTOM_OFFSETS[key % BOTTOM_OFFSETS.length];
   // Keep the space between items within MIN_GAP–MAX_GAP: a crowded column starts
   // higher up, and a sparse one keeps the extra space below its last item.
-  const spare = (top) => (WALL_HEIGHT - top - bottom - used) / (column.length - 1);
+  const spare = (top) => (wallHeight - top - bottom - used) / (column.length - 1);
   let top = TOP_OFFSETS[key % TOP_OFFSETS.length];
-  if (spare(top) < MIN_GAP) top = Math.max(8, WALL_HEIGHT - bottom - used - MIN_GAP * (column.length - 1));
+  if (spare(top) < MIN_GAP) top = Math.max(8, wallHeight - bottom - used - MIN_GAP * (column.length - 1));
   const gap = Math.min(MAX_GAP, Math.max(MIN_GAP, spare(top)));
 
   let y = top;
@@ -161,35 +159,48 @@ function layoutColumn(column, c, key) {
 }
 
 /**
- * Builds one strip of the wall with every column side by side. The landing
- * page repeats this strip and slides it sideways for an endless horizontal scroll.
+ * Builds one strip of the wall with `rows` items in every column, side by side.
+ * The landing page repeats this strip and slides it sideways for an endless
+ * horizontal scroll.
  */
-export function buildWall() {
+export function buildWall(rows) {
   const columns = [
     ...EXTRA_COLUMNS.filter((_, i) => i % 2 === 0).reverse().map((col) => ({ col, key: BASE_COLUMNS.length + EXTRA_COLUMNS.indexOf(col) })),
     ...BASE_COLUMNS.map((col, i) => ({ col, key: i })),
     ...EXTRA_COLUMNS.filter((_, i) => i % 2 === 1).map((col) => ({ col, key: BASE_COLUMNS.length + EXTRA_COLUMNS.indexOf(col) })),
   ];
+  const height = rows * ROW_HEIGHT;
+  const build = (fitted) => ({
+    width: fitted.length * COLUMN_WIDTH,
+    height,
+    items: fitted.flatMap(({ col, key }, c) => layoutColumn(col, c, key, height)),
+  });
 
-  // Keep ROWS items per column. Items that don't fit first top up any short
+  // Taller columns than the hand-made ones: refill columns from every item in
+  // order. A few leftover items that can't fill a whole column are left out,
+  // so no column is short.
+  if (rows > Math.max(...columns.map(({ col }) => col.length))) {
+    const all = columns.flatMap(({ col }) => col);
+    const fitted = [];
+    for (let i = 0; i + rows <= all.length; i += rows) fitted.push({ col: all.slice(i, i + rows), key: fitted.length });
+    return build(fitted);
+  }
+
+  // Keep `rows` items per column. Items that don't fit first top up any short
   // column, then the rest are gathered into extra columns spread evenly through
   // the strip, so there are no gaps and every item still appears once.
-  const spill = columns.flatMap(({ col }) => col.slice(ROWS));
+  const spill = columns.flatMap(({ col }) => col.slice(rows));
   const fitted = columns.map(({ col, key }) => {
-    const kept = col.slice(0, ROWS);
-    while (kept.length < ROWS && spill.length) kept.push(spill.shift());
+    const kept = col.slice(0, rows);
+    while (kept.length < rows && spill.length) kept.push(spill.shift());
     return { col: kept, key };
   });
   const spillColumns = [];
-  for (let i = 0; i < spill.length; i += ROWS) spillColumns.push(spill.slice(i, i + ROWS));
+  for (let i = 0; i < spill.length; i += rows) spillColumns.push(spill.slice(i, i + rows));
   const totalKeys = BASE_COLUMNS.length + EXTRA_COLUMNS.length;
   spillColumns.forEach((col, i) => {
     const at = Math.round(((i + 1) * (fitted.length + 1)) / (spillColumns.length + 1));
     fitted.splice(at, 0, { col, key: totalKeys + i });
   });
-
-  return {
-    width: fitted.length * COLUMN_WIDTH,
-    items: fitted.flatMap(({ col, key }, c) => layoutColumn(col, c, key)),
-  };
+  return build(fitted);
 }
