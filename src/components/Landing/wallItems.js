@@ -171,10 +171,15 @@ export function buildWall() {
     ...EXTRA_COLUMNS.filter((_, i) => i % 2 === 1).map((col) => ({ col, key: BASE_COLUMNS.length + EXTRA_COLUMNS.indexOf(col) })),
   ];
 
-  // Keep ROWS items per column. The items that don't fit are gathered into extra
-  // columns, spread evenly through the strip, so every item still appears once.
+  // Keep ROWS items per column. Items that don't fit first top up any short
+  // column, then the rest are gathered into extra columns spread evenly through
+  // the strip, so there are no gaps and every item still appears once.
   const spill = columns.flatMap(({ col }) => col.slice(ROWS));
-  const fitted = columns.map(({ col, key }) => ({ col: col.slice(0, ROWS), key }));
+  const fitted = columns.map(({ col, key }) => {
+    const kept = col.slice(0, ROWS);
+    while (kept.length < ROWS && spill.length) kept.push(spill.shift());
+    return { col: kept, key };
+  });
   const spillColumns = [];
   for (let i = 0; i < spill.length; i += ROWS) spillColumns.push(spill.slice(i, i + ROWS));
   const totalKeys = BASE_COLUMNS.length + EXTRA_COLUMNS.length;
