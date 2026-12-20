@@ -377,8 +377,8 @@ html.lamp-dark body { background: #1f1f21; }
 .sunflower { position: absolute; left: 0; bottom: 0; width: 90px; height: 230px; overflow: visible; }
 .sunflower-sway { transform-origin: 45px 184px; animation: sunflower-sway 4.5s ease-in-out infinite; }
 @keyframes sunflower-sway {
-  0%, 100% { rotate: -3.5deg; }
-  50% { rotate: 3.5deg; }
+  0%, 100% { rotate: -8deg; }
+  50% { rotate: 8deg; }
 }
 .sunflower-stem { fill: none; stroke: #4f7f45; stroke-width: 6; stroke-linecap: round; }
 .sunflower-leaf { fill: #5a8a52; transform-box: fill-box; transition: transform 0.9s ease; }
