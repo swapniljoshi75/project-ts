@@ -60,10 +60,10 @@ function Quote({ item }) {
         className="flex flex-col items-center justify-center bg-[#faf7f1] p-4 text-center"
         style={{
           height: item.h,
-          background: item.wash ? 'linear-gradient(160deg,#f4dcc9,#f7efe2 55%,#dfe8dc)' : item.bg,
+          background: item.wash ? 'linear-gradient(160deg,#f4dcc9,#f7efe2 55%,#dfe8dc)' : undefined,
         }}
       >
-        <p className="font-serif leading-[1.25] text-ink" style={{ fontSize: item.size, color: item.ink }}>
+        <p className="font-serif leading-[1.25] text-ink" style={{ fontSize: item.size }}>
           {item.lines.map((line) => (
             <span key={line} className="block">
               {line}
@@ -71,7 +71,7 @@ function Quote({ item }) {
           ))}
           {item.emphasis && <em className="block">{item.emphasis}</em>}
         </p>
-        {item.byline && <p className="mt-2.5 text-[9.5px] font-medium tracking-[0.18em] text-[#8a7a6c] uppercase" style={{ color: item.ink }}>{item.byline}</p>}
+        {item.byline && <p className="mt-2.5 text-[9.5px] font-medium tracking-[0.18em] text-[#8a7a6c] uppercase">{item.byline}</p>}
       </div>
       <Extras item={item} />
     </div>

@@ -11,6 +11,7 @@ All images are free photos from [Unsplash](https://unsplash.com), used under the
 | friends-sunset.jpg | photo-1511632765486-a01980e01a18 |
 | wedding-rings.jpg | photo-1465495976277-4387d4b0b4c6 |
 | mother-son-beach.jpg | photo-1531983412531-1f49a365ffed |
+| toddler-joy.jpg | photo-1484665754804-74b091211472 |
 | friends-together.jpg | photo-1529156069898-49953e39b3ac |
 | dinner-toast.jpg | photo-1527529482837-4698179dc6ce |
 | booth-1.jpg | photo-1491438590914-bc09fcaaf77a |
