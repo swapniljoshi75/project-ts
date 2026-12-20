@@ -130,6 +130,7 @@ svg.wall-sticker {
   transform-origin: 0 100%;
 }
 .room-scene > div { position: absolute; }
+/* Couch legs end 106 units above the scene bottom; the sideboard sits on the same line. */
 
 .couch-shadow {
   left: 40px; right: 40px; bottom: 58px; height: 60px;
@@ -171,7 +172,7 @@ svg.wall-sticker {
   background: linear-gradient(90deg, #1c1714, #3a302a);
   clip-path: polygon(0 0, 100% 0, 75% 100%, 25% 100%);
 }
-.sideboard { left: 1080px; bottom: 60px; width: 420px; height: 300px; }
+.sideboard { left: 1080px; bottom: 106px; width: 420px; height: 300px; }
 .sideboard > div { position: absolute; }
 .sideboard-glow {
   bottom: 150px; left: -80px; width: 320px; height: 320px;
@@ -193,7 +194,7 @@ svg.wall-sticker {
   border-radius: 3px;
   background: linear-gradient(90deg, transparent 33%, rgba(0, 0, 0, 0.25) 33% calc(33% + 2px), transparent 0 66%, rgba(0, 0, 0, 0.25) 66% calc(66% + 2px), transparent 0);
 }
-.sideboard-leg { bottom: 0; width: 10px; height: 42px; background: #5a3418; }
+.sideboard-leg { bottom: 0; width: 12px; height: 42px; background: linear-gradient(90deg, #1c1714, #3a302a); }
 .sideboard-lamp-base {
   bottom: 180px; left: 50px; width: 56px; height: 66px;
   border-radius: 40% 40% 20% 20%;
