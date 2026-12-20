@@ -104,7 +104,7 @@ const EXTRA_COLUMNS = [
     { type: 'print', src: photo('study-buddies'), w: 140, h: 165, tape: 3 },
     { type: 'note', w: 140, h: 150, bg: '#fbe0d7', size: 25, tape: 1, text: ['say yes to', 'new adventures'] },
     { type: 'print', src: photo('city-wander'), w: 130, h: 165, pin: '#c9584f' },
-    { type: 'frame', src: photo('pool-baby'), w: 150, h: 110, finish: 'white' },
+    { type: 'frame', src: photo('golden-hour'), w: 150, h: 110, finish: 'white' },
   ],
 ];
 

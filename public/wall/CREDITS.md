@@ -47,7 +47,7 @@ All images are free photos from [Unsplash](https://unsplash.com), used under the
 | good-times.jpg | photo-1511988617509-a57c8a288659 |
 | street-friends.jpg | photo-1532635241-17e820acc59f |
 | graduation.jpg | photo-1627556704290-2b1f5853ff78 |
-| pool-baby.jpg | photo-1519689680058-324335c77eba |
+| golden-hour.jpg | photo-1544005313-94ddf0286df2 |
 | little-champ.jpg | photo-1471286174890-9c112ffca5b4 |
 | lazy-sunday.jpg | photo-1581952976147-5a2d15560349 |
 | old-friends.jpg | photo-1517486808906-6ca8b3f04846 |
