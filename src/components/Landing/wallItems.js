@@ -21,7 +21,7 @@ const BASE_COLUMNS = [
   [
     { type: 'polaroid', src: photo('friends-sunset'), w: 150, h: 132, caption: 'best summer', tape: 1 },
     { type: 'frame', src: photo('friends-jump'), w: 150, h: 130, finish: 'white' },
-    { type: 'print', src: photo('toddler-joy'), w: 140, h: 180, tape: 2 },
+    { type: 'quote', w: 140, h: 180, bg: '#dde8d8', ink: '#2f5a48', tape: 2, lines: ['Little', 'moments,'], emphasis: 'big memories.', byline: 'Life note', size: 19 },
     { type: 'frame', src: photo('smile-denim'), w: 140, h: 180, finish: 'white' },
     { type: 'print', src: photo('hiking-friends'), w: 250, h: 200, tape: 4, sticker: { kind: 'pill', text: 'good vibes', color: '#e0a43c', tilt: 6 } },
   ],
