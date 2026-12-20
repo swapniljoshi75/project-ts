@@ -22,16 +22,19 @@ export function LogoMark({ size = 64 }) {
   );
 }
 
-/** Full touchstack lockup: polaroid mark, two-tone wordmark and tagline. */
+/** Full touchstack lockup: polaroid mark and handwritten name on a taped paper label. */
 export function Logo({ className = '' }) {
   return (
-    <div className={`flex items-center gap-3.5 sm:gap-5 ${className}`}>
-      <LogoMark size={64} />
-      <div className="text-left">
-        <div className="font-serif text-[40px] leading-none font-semibold tracking-[-0.02em] text-ink sm:text-[50px]">
-          touch<span className="text-[#e4502a]">stack</span>
+    <div className={`flex ${className}`}>
+      <div className="relative -rotate-3 bg-white px-7 pt-5 pb-4 text-center shadow-[0_2px_4px_rgba(40,20,10,.08),0_18px_36px_-16px_rgba(40,20,10,.4)] sm:px-11">
+        <span className="wall-tape" style={{ '--tape': '#f7a07b', width: 96, marginLeft: -48, top: -12, rotate: '3deg' }} />
+        <div className="flex items-center gap-3 sm:gap-4">
+          <LogoMark size={56} />
+          <div>
+            <div className="font-hand text-[50px] leading-none font-bold text-[#e4502a] sm:text-[64px]">touchstack</div>
+            <div className="mt-1 pl-[0.4em] text-[9.5px] font-semibold tracking-[0.4em] text-ink uppercase sm:text-[11px]">a wall of moments</div>
+          </div>
         </div>
-        <div className="font-hand mt-1 pl-0.5 text-[20px] leading-none text-[#e4502a] sm:text-[22px]">a wall of moments</div>
       </div>
     </div>
   );
