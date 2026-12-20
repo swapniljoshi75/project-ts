@@ -62,7 +62,7 @@ export function Landing() {
           Every moment deserves a place on your wall.
         </h1>
         <p className="mt-3.5 text-[15px] text-ink-soft">
-          Photos, quotes, art, tickets and polaroids, taped up just the way you like.
+          All your favorite moments, together on one digital wall.
         </p>
         <div className="mt-7 flex justify-center">
           {/* Not wired up yet — the creation flow comes next. */}
