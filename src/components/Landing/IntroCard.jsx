@@ -24,7 +24,7 @@ export function IntroCard() {
             <span className="grid size-[38px] place-items-center rounded-full bg-white/20 text-white ring-1 ring-white/25">
               <WandSparkles size={17} strokeWidth={2.2} />
             </span>
-            Start Designing Your Wall
+            Design Your Moments Wall
           </button>
         </div>
       </div>
