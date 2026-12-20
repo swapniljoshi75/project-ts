@@ -80,7 +80,7 @@ const BIG_PHOTOS = [
 const SMALL_PHOTOS = [
   { type: 'print', src: photo('friends-jump'), w: 140, h: 100, tape: 2 },
   { type: 'frame', src: photo('portrait-pink'), w: 126, h: 140, finish: 'white' },
-  { type: 'print', src: photo('coffee-laugh'), w: 125, h: 125, pin: '#c9584f' },
+  { type: 'print', src: photo('coffee-laugh'), w: 125, h: 125, pin: '#c9584f', dy: 30 },
   { type: 'print', src: photo('mother-son-beach'), w: 140, h: 100, tape: 4 },
 
   { type: 'frame', src: photo('hat-smile'), w: 126, h: 140, finish: 'white' },
@@ -151,7 +151,7 @@ function layoutColumn(column, x0, width, key, wallHeight) {
       // Centred in its column, nudged sideways a little, but never closer than
       // COLUMN_PADDING to the column's edges.
       x: x0 + Math.min(width - COLUMN_PADDING - w, Math.max(COLUMN_PADDING, (width - w) / 2 + SIDE_JITTER[(key * 5 + i) % SIDE_JITTER.length])),
-      y,
+      y: y + (item.dy ?? 0), // dy: a hand-picked nudge down for this one item
       rotate: 0, // hung straight
     };
     y += h + gap;
