@@ -148,7 +148,7 @@ function layoutColumn(column, c, key) {
       id: `${key}-${i}`,
       x: c * COLUMN_WIDTH + (COLUMN_WIDTH - w) / 2 + SIDE_JITTER[(key * 5 + i) % SIDE_JITTER.length],
       y,
-      rotate: ((((key * 5 + i) * 7) % 7) - 3) * 0.7,
+      rotate: 0, // hung straight
     };
     y += h + gap;
     return placed;
