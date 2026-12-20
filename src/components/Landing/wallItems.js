@@ -11,11 +11,11 @@
 const photo = (name) => `/wall/${name}.jpg`;
 
 /** Height of the wall for each row of items it holds. */
-export const ROW_HEIGHT = 180;
-export const COLUMN_WIDTH = 180;
+export const ROW_HEIGHT = 168;
+export const COLUMN_WIDTH = 152;
 
 /** Space kept on each side of a column's widest item, so wide photos don't crowd their neighbours. */
-const COLUMN_PADDING = 22;
+const COLUMN_PADDING = 14;
 
 /** A column is COLUMN_WIDTH wide, or wider when one of its items needs the room. */
 function columnWidth(column) {
@@ -24,7 +24,7 @@ function columnWidth(column) {
 }
 
 /** Items are drawn a little smaller than their natural size so the wall breathes. */
-export const ITEM_SCALE = 0.8;
+export const ITEM_SCALE = 0.8 * (ROW_HEIGHT / 180);
 
 /** The core wall, always shown. */
 const BASE_COLUMNS = [
@@ -132,8 +132,8 @@ function naturalSize(item) {
 // Fixed "random" offsets so the layout looks hand-hung but never changes.
 const TOP_OFFSETS = [26, 64, 16, 48, 34, 16, 56, 28, 42, 20, 60, 30];
 const BOTTOM_OFFSETS = [40, 18, 52, 22, 16, 44, 20, 34, 24, 50, 16, 38];
-const MIN_GAP = 50;
-const MAX_GAP = 80;
+const MIN_GAP = 34;
+const MAX_GAP = 54;
 const SIDE_JITTER = [-8, 10, -4, 12, -12, 6, -6, 8, 2, -10];
 
 /**
