@@ -23,7 +23,7 @@ const BASE_COLUMNS = [
     { type: 'frame', src: photo('friends-jump'), w: 150, h: 130, finish: 'white' },
     { type: 'print', src: photo('toddler-joy'), w: 140, h: 180, tape: 2 },
     { type: 'frame', src: photo('smile-denim'), w: 140, h: 180, finish: 'white' },
-    { type: 'print', src: photo('hiking-friends'), w: 210, h: 170, tape: 4 },
+    { type: 'print', src: photo('hiking-friends'), w: 250, h: 200, tape: 4 },
   ],
   [
     { type: 'quote', w: 140, h: 170, finish: 'white', lines: ['Collect', 'moments,'], emphasis: 'not things.', byline: 'Life note', size: 18 },
