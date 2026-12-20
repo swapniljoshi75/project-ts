@@ -26,7 +26,7 @@ function useWallFit(ref) {
   return fit;
 }
 
-/** First-run landing: a sample gallery wall that shows what yours could hold. */
+/** First-run landing: a slowly drifting sample gallery wall that shows what yours could hold. */
 export function Landing() {
   const mainRef = useRef(null);
   const { scale, columns } = useWallFit(mainRef);
@@ -40,8 +40,22 @@ export function Landing() {
         className="fade-in pointer-events-none absolute top-1/2 left-1/2 select-none"
         style={{ width: wall.width, height: WALL_HEIGHT, transform: `translate(-50%, -50%) scale(${scale})` }}
       >
-        {wall.items.map((item) => (
-          <WallItem key={item.id} item={item} />
+        {wall.columns.map((column) => (
+          <div
+            key={column.key}
+            className="wall-drift absolute inset-0"
+            style={{
+              animationDuration: `${column.seconds}s`,
+              animationDirection: column.reverse ? 'reverse' : 'normal',
+            }}
+          >
+            {/* Three stacked copies so the loop never shows an empty edge. */}
+            {[-1, 0, 1].map((copy) =>
+              column.items.map((item) => (
+                <WallItem key={`${copy}:${item.id}`} item={{ ...item, y: item.y + copy * WALL_HEIGHT }} />
+              )),
+            )}
+          </div>
         ))}
       </div>
 

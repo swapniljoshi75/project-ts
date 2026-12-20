@@ -18,7 +18,7 @@ function Pin({ color }) {
 }
 
 function Img({ src, height, className = '' }) {
-  return <img src={src} alt="" loading="lazy" draggable="false" className={`block w-full object-cover ${className}`} style={{ height }} />;
+  return <img src={src} alt="" loading="eager" draggable="false" className={`block w-full object-cover ${className}`} style={{ height }} />;
 }
 
 function Extras({ item }) {

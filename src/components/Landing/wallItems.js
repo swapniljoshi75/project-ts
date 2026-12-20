@@ -127,21 +127,20 @@ function naturalSize(item) {
 
 // Fixed "random" offsets so the layout looks hand-hung but never changes.
 const TOP_OFFSETS = [26, 64, 16, 48, 34, 16, 56, 28, 42, 20, 60, 30];
-const BOTTOM_OFFSETS = [40, 18, 52, 22, 16, 44, 20, 34, 24, 50, 16, 38];
 const SIDE_JITTER = [-8, 10, -4, 12, -12, 6, -6, 8, 2, -10];
 
 /**
- * Stacks one column's items from its own top offset down to its own bottom
- * offset, spreading the spare height as gaps, so no row lines up across columns.
+ * Stacks one column's items for an endlessly scrolling loop: the column repeats
+ * every WALL_HEIGHT, and the spare height is spread as equal gaps (including the
+ * gap where the loop joins), starting at the column's own top offset so no row
+ * lines up across columns.
  */
 function layoutColumn(column, c, key) {
   const sizes = column.map((item) => naturalSize(item));
   const used = sizes.reduce((sum, s) => sum + s.h * ITEM_SCALE, 0);
-  const top = TOP_OFFSETS[key % TOP_OFFSETS.length];
-  const bottom = BOTTOM_OFFSETS[key % BOTTOM_OFFSETS.length];
-  const gap = (WALL_HEIGHT - top - bottom - used) / (column.length - 1);
+  const gap = (WALL_HEIGHT - used) / column.length;
 
-  let y = top;
+  let y = TOP_OFFSETS[key % TOP_OFFSETS.length];
   return column.map((item, i) => {
     const w = sizes[i].w * ITEM_SCALE;
     const h = sizes[i].h * ITEM_SCALE;
@@ -157,9 +156,13 @@ function layoutColumn(column, c, key) {
   });
 }
 
+// Seconds for one full loop of a column; varied so the wall never moves in lockstep.
+const LOOP_SECONDS = [70, 84, 64, 78, 90, 68, 82, 74, 88, 66, 80, 72];
+
 /**
  * Builds a wall with `count` columns (MIN_COLUMNS to MAX_COLUMNS): the core
  * columns in the middle, with extra columns added left, right, left, right.
+ * Neighbouring columns scroll in opposite directions.
  */
 export function buildWall(count) {
   const extras = EXTRA_COLUMNS.slice(0, Math.max(0, count - BASE_COLUMNS.length));
@@ -172,6 +175,11 @@ export function buildWall(count) {
   ];
   return {
     width: columns.length * COLUMN_WIDTH,
-    items: columns.flatMap(({ col, key }, c) => layoutColumn(col, c, key)),
+    columns: columns.map(({ col, key }, c) => ({
+      key,
+      items: layoutColumn(col, c, key),
+      seconds: LOOP_SECONDS[key % LOOP_SECONDS.length],
+      reverse: c % 2 === 1,
+    })),
   };
 }
