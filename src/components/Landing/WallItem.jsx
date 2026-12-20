@@ -50,9 +50,11 @@ function Print({ item }) {
 }
 
 function Frame({ item, children }) {
+  // Photos get a tight white border, like a print; only quote cards keep the framed mat.
+  if (!children) return <Print item={item} />;
   return (
     <div className={`wall-shadow wall-frame wall-frame--${item.finish} p-2.5`} style={{ width: item.w }}>
-      <div className="bg-[#faf7f1] p-3">{children ?? <Img src={item.src} height={item.h - 44} />}</div>
+      <div className="bg-[#faf7f1] p-3">{children}</div>
       <Extras item={item} />
     </div>
   );
