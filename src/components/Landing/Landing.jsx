@@ -13,6 +13,62 @@ import { buildWall } from './wallItems';
 const WIDE_SCREEN = 1024;
 const WALLS = { wide: buildWall(4, { quoteEvery: 3 }), narrow: buildWall(6) };
 
+/** Clear space kept around the welcome text, and how soft its edge is, in px. */
+const TEXT_CLEARANCE = 10;
+const TEXT_FADE = 14;
+
+/**
+ * Builds a mask for the wall that hides the photos only where the welcome text,
+ * logo and button are, hugging each line of text, so photos scrolling past fade
+ * out around the words and back in again.
+ */
+function useTextMask(mainRef, textRef) {
+  const [mask, setMask] = useState('none');
+  useLayoutEffect(() => {
+    const main = mainRef.current;
+    const text = textRef.current;
+    if (!main || !text) return undefined;
+    const update = () => {
+      const box = main.getBoundingClientRect();
+      const rects = [];
+      // Each rendered line of text...
+      const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (!node.textContent.trim()) continue;
+        range.selectNodeContents(node);
+        rects.push(...range.getClientRects());
+      }
+      // ...plus the logo swash and the button.
+      text.querySelectorAll('svg, button').forEach((el) => rects.push(el.getBoundingClientRect()));
+
+      const pad = TEXT_CLEARANCE + TEXT_FADE;
+      const holes = rects
+        .filter((r) => r.width && r.height)
+        .map(
+          (r) =>
+            `<rect x="${r.left - box.left - pad}" y="${r.top - box.top - pad}" width="${r.width + pad * 2}" height="${r.height + pad * 2}" rx="${pad}"/>`,
+        )
+        .join('');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${box.width}" height="${box.height}"><filter id="f"><feGaussianBlur stdDeviation="${TEXT_FADE / 2}"/></filter><rect width="100%" height="100%" fill="#fff"/><g fill="#000" filter="url(#f)">${holes}</g></svg>`;
+      setMask(`url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+    };
+    update();
+    // Text moves when the screen resizes, once the web fonts arrive...
+    const observer = new ResizeObserver(update);
+    observer.observe(main);
+    observer.observe(text);
+    document.fonts?.ready.then(update);
+    // ...and after its rise-in animation settles.
+    text.addEventListener('animationend', update);
+    return () => {
+      observer.disconnect();
+      text.removeEventListener('animationend', update);
+    };
+  }, [mainRef, textRef]);
+  return mask;
+}
+
 /** How far the couch back rises above the bottom of the screen, in room-scene units (see Room.jsx). */
 const COUCH_TOP = 433;
 
@@ -54,11 +110,12 @@ function useWallFit(ref) {
 /** First-run landing: a slowly scrolling sample gallery wall that shows what yours could hold. */
 export function Landing() {
   const mainRef = useRef(null);
+  const textRef = useRef(null);
   const { wall, scale, copies, pad, roomScale } = useWallFit(mainRef);
+  const textMask = useTextMask(mainRef, textRef);
 
-  // Smaller screens center the card a little above the middle, clear of the
-  // furniture. Wide screens set the card's content straight onto the middle of
-  // the wall, and the photos fade out as they scroll past it.
+  // The welcome text sits straight on the wall, centered a little above the
+  // middle so it stays clear of the furniture. Photos fade out around it.
   return (
     <main
       ref={mainRef}
@@ -66,8 +123,20 @@ export function Landing() {
       style={{ '--room-scale': roomScale }}
     >
       {/* Sample wall: photos of life moments, quotes, notes and stickers, scrolling sideways. Decorative only.
-          On wide screens the photos fade out in a band down the middle, where the welcome text sits. */}
-      <div aria-hidden className="wall-area pointer-events-none absolute inset-0 overflow-hidden">
+          The photos fade out around the welcome text, hugging each line. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+        style={{
+          maskImage: textMask,
+          WebkitMaskImage: textMask,
+          maskSize: '100% 100%',
+          WebkitMaskSize: '100% 100%',
+          // The mask is white with black holes, so it is read by brightness.
+          maskMode: 'luminance',
+          WebkitMaskSourceType: 'luminance',
+        }}
+      >
         <div
           className="fade-in absolute top-0 left-0 origin-top-left select-none"
           style={{ height: wall.height, top: pad, transform: `scale(${scale})` }}
@@ -91,7 +160,7 @@ export function Landing() {
 
       <Room scale={roomScale} />
 
-      <IntroCard />
+      <IntroCard ref={textRef} />
     </main>
   );
 }

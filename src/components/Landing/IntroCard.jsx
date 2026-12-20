@@ -1,13 +1,10 @@
 import { WandSparkles } from 'lucide-react';
 import { Logo } from '../Brand/Logo';
 
-/** The welcome card that sits on top of the sample wall. */
-export function IntroCard() {
+/** The welcome text, set straight onto the sample wall. */
+export function IntroCard({ ref }) {
   return (
-    <section className="intro-card rise-in relative mx-4 w-full max-w-[560px] overflow-hidden rounded-[28px] px-6 pt-7 pb-7 text-center sm:px-14 sm:pt-11 sm:pb-10">
-      {/* Soft warm light washing down from the top. */}
-      <div aria-hidden className="intro-glow pointer-events-none absolute -top-40 left-1/2 h-80 w-[130%] -translate-x-1/2" />
-
+    <section ref={ref} className="intro-card rise-in relative mx-4 w-full max-w-[560px] px-6 pt-7 pb-7 text-center sm:px-14 sm:pt-11 sm:pb-10">
       <div className="relative">
         <Logo />
 

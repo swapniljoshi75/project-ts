@@ -80,44 +80,12 @@ svg.wall-sticker {
     radial-gradient(circle at 100% 50%, transparent 6px, #000 6.5px) right / 51% 100% no-repeat;
 }
 
-/* ---- Welcome card: a clean white panel floating over the wall ---- */
-.intro-card {
-  background: linear-gradient(180deg, #ffffff 0%, #fffdfa 100%);
-  box-shadow:
-    0 1px 2px rgba(20, 12, 6, 0.06),
-    0 24px 48px -16px rgba(20, 12, 6, 0.4),
-    0 60px 120px -40px rgba(20, 12, 6, 0.55);
-}
-.intro-glow {
-  background: radial-gradient(closest-side, rgba(255, 150, 110, 0.28), transparent);
-}
+/* ---- Welcome text: set straight onto the wall, no panel ---- */
 .intro-cta {
   background: linear-gradient(180deg, #f6693c, #dc4524);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.25),
     0 12px 24px -10px rgba(200, 60, 20, 0.65);
-}
-
-/* Wide screens: no card panel. The welcome text sits right on the middle of
-   the wall, and photos fade out and back in as they scroll through a clear
-   band behind it. */
-@media (min-width: 64rem) {
-  .wall-area {
-    mask-image: linear-gradient(
-      90deg,
-      #000 calc(50% - 440px),
-      transparent calc(50% - 320px),
-      transparent calc(50% + 320px),
-      #000 calc(50% + 440px)
-    );
-  }
-  .intro-card {
-    background: none;
-    box-shadow: none;
-  }
-  .intro-glow {
-    display: none;
-  }
 }
 
 /* ---- Living room in front of the wall (see Room.jsx) ---- */
