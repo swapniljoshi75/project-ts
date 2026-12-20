@@ -63,9 +63,9 @@ const BASE_COLUMNS = [
   [
     { type: 'polaroid', src: photo('little-champ'), w: 140, caption: 'little champ', tape: 5 },
     { type: 'strip', srcs: [photo('booth-1'), photo('booth-2'), photo('booth-3')], w: 105, tape: 1 },
-    { type: 'polaroid', src: photo('dad-kids'), w: 140, caption: 'Sunday', tape: 3 },
-    { type: 'print', src: photo('heart-hands'), w: 150, h: 120, tape: 2 },
-    { type: 'print', src: photo('bike-ride'), w: 150, h: 120, pin: '#e0a43c' },
+    { type: 'polaroid', src: photo('dad-kids'), w: 185, caption: 'Sunday', tape: 3 },
+    { type: 'print', src: photo('heart-hands'), w: 140, h: 108, tape: 2 },
+    { type: 'print', src: photo('bike-ride'), w: 140, h: 108, pin: '#e0a43c' },
   ],
   [
     { type: 'print', src: photo('hiker-lake'), w: 150, h: 150, pin: '#e0a43c' },
