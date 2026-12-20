@@ -77,29 +77,29 @@ const BIG_PHOTOS = [
 
 /**
  * Smaller photos for the columns that hold one extra item on wide screens
- * (see buildWall's `extraRow`). They are small enough that four fit where
- * other columns hold three.
+ * (see buildWall's `extraRow`). They are sized so that four fill the height
+ * where other columns hold three.
  */
 const SMALL_PHOTOS = [
-  { type: 'print', src: photo('friends-jump'), w: 120, h: 90, tape: 2 },
-  { type: 'frame', src: photo('portrait-pink'), w: 100, h: 115, finish: 'white' },
-  { type: 'polaroid', src: photo('kids-laughing'), w: 115, h: 82, caption: 'giggles', tape: 5 },
-  { type: 'print', src: photo('coffee-laugh'), w: 120, h: 90, pin: '#c9584f' },
+  { type: 'print', src: photo('friends-jump'), w: 140, h: 100, tape: 2 },
+  { type: 'frame', src: photo('portrait-pink'), w: 126, h: 140, finish: 'white' },
+  { type: 'polaroid', src: photo('kids-laughing'), w: 140, h: 88, caption: 'giggles', tape: 5 },
+  { type: 'print', src: photo('coffee-laugh'), w: 140, h: 100, pin: '#c9584f' },
 
-  { type: 'frame', src: photo('hat-smile'), w: 100, h: 115, finish: 'white' },
-  { type: 'print', src: photo('mother-son-beach'), w: 120, h: 90, tape: 4 },
-  { type: 'print', src: photo('baby-toys'), w: 115, h: 95, pin: '#3e8a7a', sticker: { kind: 'heart', color: '#e46a8a', corner: 'tr', tilt: 12, size: 34 } },
-  { type: 'polaroid', src: photo('bike-ride'), w: 115, h: 82, caption: 'sundays', tape: 1 },
+  { type: 'frame', src: photo('hat-smile'), w: 126, h: 140, finish: 'white' },
+  { type: 'print', src: photo('mother-son-beach'), w: 140, h: 100, tape: 4 },
+  { type: 'print', src: photo('baby-toys'), w: 140, h: 110, pin: '#3e8a7a', sticker: { kind: 'heart', color: '#e46a8a', corner: 'tr', tilt: 12, size: 36 } },
+  { type: 'polaroid', src: photo('bike-ride'), w: 140, h: 88, caption: 'sundays', tape: 1 },
 
-  { type: 'print', src: photo('dad-kids'), w: 120, h: 90, tape: 6 },
-  { type: 'polaroid', src: photo('kids-meadow'), w: 115, h: 82, caption: 'play time', tape: 3 },
-  { type: 'frame', src: photo('together'), w: 100, h: 115, finish: 'white' },
-  { type: 'print', src: photo('party'), w: 120, h: 90, pin: '#e0a43c' },
+  { type: 'print', src: photo('dad-kids'), w: 140, h: 100, tape: 6 },
+  { type: 'polaroid', src: photo('kids-meadow'), w: 140, h: 88, caption: 'play time', tape: 3 },
+  { type: 'frame', src: photo('together'), w: 126, h: 140, finish: 'white' },
+  { type: 'print', src: photo('party'), w: 140, h: 100, pin: '#e0a43c' },
 
-  { type: 'polaroid', src: photo('study-buddies'), w: 115, h: 82, caption: 'study gang', tape: 2 },
-  { type: 'print', src: photo('street-laughs'), w: 120, h: 90, tape: 5 },
-  { type: 'frame', src: photo('city-wander'), w: 100, h: 115, finish: 'white' },
-  { type: 'print', src: photo('lazy-sunday'), w: 115, h: 95, pin: '#c9584f' },
+  { type: 'polaroid', src: photo('study-buddies'), w: 140, h: 88, caption: 'study gang', tape: 2 },
+  { type: 'print', src: photo('street-laughs'), w: 140, h: 100, tape: 5 },
+  { type: 'frame', src: photo('city-wander'), w: 126, h: 140, finish: 'white' },
+  { type: 'print', src: photo('lazy-sunday'), w: 140, h: 110, pin: '#c9584f' },
 ];
 
 /** Quote cards and handwritten notes: one in every third column. */
