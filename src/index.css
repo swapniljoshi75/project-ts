@@ -194,8 +194,11 @@ svg.wall-sticker {
 .sideboard-glow {
   bottom: 150px; left: -80px; width: 320px; height: 320px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 205, 140, 0.35), transparent);
+  background: radial-gradient(closest-side, rgba(255, 205, 140, 0.55), transparent);
+  opacity: 0;
+  transition: opacity 0.6s ease;
 }
+.lamp-on .sideboard-glow { opacity: 1; }
 .sideboard-body {
   bottom: 40px; left: 0; right: 0; height: 140px;
   border-radius: 6px;
@@ -212,16 +215,109 @@ svg.wall-sticker {
   background: linear-gradient(90deg, transparent 33%, rgba(0, 0, 0, 0.25) 33% calc(33% + 2px), transparent 0 66%, rgba(0, 0, 0, 0.25) 66% calc(66% + 2px), transparent 0);
 }
 .sideboard-leg { bottom: 0; width: 12px; height: 42px; background: #5a3418; }
+/* ---- The lamp: a switch between light mode (off) and dark mode (on) ---- */
+.lamp-switch {
+  position: absolute;
+  bottom: 180px; left: 0; width: 160px; height: 150px;
+  pointer-events: auto;
+  cursor: pointer;
+  border-radius: 24px;
+  -webkit-tap-highlight-color: transparent;
+}
+.lamp-switch:focus-visible {
+  outline: 6px solid rgba(228, 80, 42, 0.7);
+  outline-offset: 6px;
+}
+.lamp-switch > span { position: absolute; display: block; }
 .sideboard-lamp-base {
-  bottom: 180px; left: 50px; width: 56px; height: 66px;
+  bottom: 0; left: 50px; width: 56px; height: 66px;
   border-radius: 40% 40% 20% 20%;
   background: linear-gradient(90deg, #a68a6e, #7d644c);
 }
 .sideboard-lamp-shade {
-  bottom: 244px; left: 28px; width: 100px; height: 72px;
+  bottom: 64px; left: 28px; width: 100px; height: 72px;
   background: linear-gradient(180deg, #f5ead9, #e2cfb2);
   clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);
+  transition: background 0.4s ease, filter 0.4s ease;
 }
+.lamp-switch:hover .sideboard-lamp-shade { filter: brightness(1.06); }
+.lamp-on .sideboard-lamp-shade {
+  background: linear-gradient(180deg, #fff6df, #ffd98f);
+  filter: drop-shadow(0 0 18px rgba(255, 200, 110, 0.9));
+}
+/* Warm light spilling out of the shade when the lamp is on. */
+.lamp-light {
+  bottom: 20px; left: -60px; width: 276px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 214, 140, 0.75), rgba(255, 190, 110, 0.25) 55%, transparent);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.lamp-on .lamp-light { opacity: 1; }
+/* The pull cord hangs from the shade; its bead pulses gently to invite a pull. */
+.lamp-cord {
+  bottom: 8px; left: 122px; width: 4px; height: 58px;
+  background: #8a6f55;
+  transform-origin: 50% 0;
+  animation: cord-sway 3.2s ease-in-out infinite;
+}
+.lamp-bead {
+  position: absolute;
+  left: 50%; bottom: -22px;
+  width: 24px; height: 24px; margin-left: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f4e2c4, #b98d5c);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
+}
+.lamp-bead::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 5px solid rgba(228, 80, 42, 0.8);
+  animation: bead-pulse 2.4s ease-out infinite;
+}
+.lamp-on .lamp-bead::after { border-color: rgba(255, 210, 140, 0.8); }
+.lamp-switch:hover .lamp-cord,
+.lamp-switch:focus-visible .lamp-cord { animation-duration: 1.2s; }
+.lamp-switch:active .lamp-cord { animation: none; transform: scaleY(1.25); }
+@keyframes cord-sway {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+@keyframes bead-pulse {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  80%, 100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* Dark mode: the room goes dark, except for a pool of warm light around the
+   lamp. A very large layer centred on the lamp shade covers the whole screen. */
+.night-shade {
+  left: -4922px; bottom: -4720px; width: 10000px; height: 10000px;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 200, 120, 0.18) 0,
+    rgba(40, 24, 12, 0.35) 5%,
+    rgba(14, 10, 8, 0.74) 14%,
+    rgba(10, 7, 5, 0.82) 30%
+  );
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.lamp-on .night-shade { opacity: 1; }
+
+/* The welcome card follows the room into dark mode. */
+.intro-card { transition: background 0.6s ease; }
+.lamp-dark .intro-card {
+  background: linear-gradient(180deg, #2c221c 0%, #211914 100%);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 24px 48px -16px rgba(0, 0, 0, 0.7),
+    0 60px 120px -40px rgba(0, 0, 0, 0.8);
+}
+.lamp-dark .intro-card .text-ink { color: #f4ece3; }
+.lamp-dark .intro-card .text-ink-soft { color: #c8b8a8; }
 .sideboard-books {
   bottom: 180px; left: 145px; width: 110px; height: 30px;
   border-radius: 2px;
@@ -271,7 +367,9 @@ svg.wall-sticker {
 @media (prefers-reduced-motion: reduce) {
   .fade-in,
   .rise-in,
-  .wall-scroll {
+  .wall-scroll,
+  .lamp-cord,
+  .lamp-bead::after {
     animation: none;
   }
 }

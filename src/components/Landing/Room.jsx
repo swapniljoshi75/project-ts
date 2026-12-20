@@ -1,17 +1,21 @@
 /**
  * The cozy living room in front of the photo wall: a wooden floor, a red-orange couch (the logo color)
- * in the left corner and a sideboard with a lamp. Decorative only.
+ * in the left corner and a sideboard with a lamp.
  *
  * The furniture is drawn in a fixed 1000-unit scene and scaled with `scale`,
  * so it keeps its proportions on every screen size.
+ *
+ * The lamp is the switch between light and dark mode: it has a pull cord
+ * with a softly pulsing bead, and clicking the lamp switches it on (dark room,
+ * lamp lighting the wall) or off (daylight). Everything else is decorative.
  */
-export function Room({ scale }) {
+export function Room({ scale, lampOn, onToggleLamp }) {
   return (
-    <div aria-hidden className="room pointer-events-none absolute inset-0 select-none" style={{ '--room-scale': scale }}>
-      <div className="room-baseboard" />
-      <div className="room-floor" />
+    <div className="room pointer-events-none absolute inset-0 select-none" style={{ '--room-scale': scale }}>
+      <div aria-hidden className="room-baseboard" />
+      <div aria-hidden className="room-floor" />
 
-      <div className="room-scene">
+      <div aria-hidden className="room-scene">
         {/* Couch, tucked into the left corner. */}
         <div className="couch-shadow" />
         <div className="couch-leg" style={{ left: 90 }} />
@@ -32,16 +36,31 @@ export function Room({ scale }) {
 
       {/* Sideboard with a lamp, books and a plant: beside the couch on wide
           screens, in the bottom-right corner when the card is centered. */}
-      <div className="sideboard">
-        <div className="sideboard-glow" />
-        <div className="sideboard-body" />
-        <div className="sideboard-leg" style={{ left: 24 }} />
-        <div className="sideboard-leg" style={{ right: 24 }} />
-        <div className="sideboard-lamp-base" />
-        <div className="sideboard-lamp-shade" />
-        <div className="sideboard-books" />
+      <div className={`sideboard ${lampOn ? 'lamp-on' : ''}`}>
+        {/* At night the whole room goes dark, except where the lamp lights it. */}
+        <div aria-hidden className="night-shade" />
+        <div aria-hidden className="sideboard-glow" />
+        <div aria-hidden className="sideboard-body" />
+        <div aria-hidden className="sideboard-leg" style={{ left: 24 }} />
+        <div aria-hidden className="sideboard-leg" style={{ right: 24 }} />
+        <button
+          type="button"
+          className="lamp-switch"
+          onClick={onToggleLamp}
+          aria-pressed={lampOn}
+          aria-label={lampOn ? 'Turn the lamp off (light mode)' : 'Turn the lamp on (dark mode)'}
+        >
+          <span className="lamp-light" />
+          <span className="sideboard-lamp-base" />
+          <span className="sideboard-lamp-shade" />
+          {/* Pull cord with a bead: the hint that the lamp can be switched. */}
+          <span className="lamp-cord">
+            <span className="lamp-bead" />
+          </span>
+        </button>
+        <div aria-hidden className="sideboard-books" />
         {/* Potted plant on the right end of the sideboard. */}
-        <div className="plant">
+        <div aria-hidden className="plant">
           <div className="plant-leaf" style={{ transform: 'rotate(-48deg)' }} />
           <div className="plant-leaf" style={{ transform: 'rotate(-22deg)', height: 150 }} />
           <div className="plant-leaf" style={{ transform: 'rotate(4deg)', height: 170 }} />

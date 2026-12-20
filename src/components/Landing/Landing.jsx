@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { IntroCard } from './IntroCard';
 import { Room } from './Room';
 import { WallItem } from './WallItem';
@@ -54,8 +54,31 @@ function useWallFit(ref) {
 
 
 /** First-run landing: a slowly scrolling sample gallery wall that shows what yours could hold. */
+/** Where the lamp's state (on = dark mode) is remembered, on this device only. */
+const LAMP_KEY = 'touchstack:lamp-on';
+
+/** Whether the lamp is on (dark mode), remembered in localStorage. */
+function useLamp() {
+  const [on, setOn] = useState(() => {
+    try {
+      return localStorage.getItem(LAMP_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem(LAMP_KEY, on ? '1' : '0');
+    } catch {
+      // Storage can be unavailable (private mode); the switch still works for this visit.
+    }
+  }, [on]);
+  return [on, () => setOn((value) => !value)];
+}
+
 export function Landing() {
   const mainRef = useRef(null);
+  const [lampOn, toggleLamp] = useLamp();
   const { wall, scale, copies, pad, roomScale } = useWallFit(mainRef);
 
   // Smaller screens center the card a little above the middle, clear of the
@@ -63,7 +86,7 @@ export function Landing() {
   return (
     <main
       ref={mainRef}
-      className="wall-warm relative flex min-h-0 flex-1 items-center justify-center overflow-hidden pb-[calc(300px*var(--room-scale))] lg:items-end lg:justify-end lg:pr-[4vw] lg:pb-10"
+      className={`${lampOn ? 'lamp-dark' : ''} wall-warm relative flex min-h-0 flex-1 items-center justify-center overflow-hidden pb-[calc(300px*var(--room-scale))] lg:items-end lg:justify-end lg:pr-[4vw] lg:pb-10`}
       style={{ '--room-scale': roomScale }}
     >
       {/* Sample wall: photos of life moments, quotes, notes and stickers, scrolling sideways. Decorative only. */}
@@ -88,7 +111,7 @@ export function Landing() {
         style={{ background: 'radial-gradient(120% 90% at 50% 30%, transparent 40%, rgba(30,18,8,.22) 100%)' }}
       />
 
-      <Room scale={roomScale} />
+      <Room scale={roomScale} lampOn={lampOn} onToggleLamp={toggleLamp} />
 
       <IntroCard />
     </main>
