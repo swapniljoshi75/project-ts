@@ -112,20 +112,20 @@
   animation: rise-in 0.6s ease-out both;
 }
 
-/* Background wall columns drift upward (or downward when reversed) in an endless loop. */
-@keyframes wall-drift {
-  from { transform: translateY(0); }
-  to { transform: translateY(-900px); }
+/* The background wall slides left one strip-width at a time, in an endless loop. */
+@keyframes wall-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-1 * var(--strip))); }
 }
-.wall-drift {
-  animation: wall-drift 80s linear infinite;
+.wall-scroll {
+  animation: wall-scroll 140s linear infinite;
   will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .fade-in,
   .rise-in,
-  .wall-drift {
+  .wall-scroll {
     animation: none;
   }
 }

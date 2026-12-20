@@ -108,8 +108,6 @@ const EXTRA_COLUMNS = [
   ],
 ];
 
-export const MIN_COLUMNS = BASE_COLUMNS.length;
-export const MAX_COLUMNS = BASE_COLUMNS.length + EXTRA_COLUMNS.length;
 
 /** Natural (unscaled) size of an item, matching how WallItem draws it. */
 function naturalSize(item) {
@@ -127,20 +125,21 @@ function naturalSize(item) {
 
 // Fixed "random" offsets so the layout looks hand-hung but never changes.
 const TOP_OFFSETS = [26, 64, 16, 48, 34, 16, 56, 28, 42, 20, 60, 30];
+const BOTTOM_OFFSETS = [40, 18, 52, 22, 16, 44, 20, 34, 24, 50, 16, 38];
 const SIDE_JITTER = [-8, 10, -4, 12, -12, 6, -6, 8, 2, -10];
 
 /**
- * Stacks one column's items for an endlessly scrolling loop: the column repeats
- * every WALL_HEIGHT, and the spare height is spread as equal gaps (including the
- * gap where the loop joins), starting at the column's own top offset so no row
- * lines up across columns.
+ * Stacks one column's items from its own top offset down to its own bottom
+ * offset, spreading the spare height as gaps, so no row lines up across columns.
  */
 function layoutColumn(column, c, key) {
   const sizes = column.map((item) => naturalSize(item));
   const used = sizes.reduce((sum, s) => sum + s.h * ITEM_SCALE, 0);
-  const gap = (WALL_HEIGHT - used) / column.length;
+  const top = TOP_OFFSETS[key % TOP_OFFSETS.length];
+  const bottom = BOTTOM_OFFSETS[key % BOTTOM_OFFSETS.length];
+  const gap = (WALL_HEIGHT - top - bottom - used) / (column.length - 1);
 
-  let y = TOP_OFFSETS[key % TOP_OFFSETS.length];
+  let y = top;
   return column.map((item, i) => {
     const w = sizes[i].w * ITEM_SCALE;
     const h = sizes[i].h * ITEM_SCALE;
@@ -156,30 +155,18 @@ function layoutColumn(column, c, key) {
   });
 }
 
-// Seconds for one full loop of a column; varied so the wall never moves in lockstep.
-const LOOP_SECONDS = [70, 84, 64, 78, 90, 68, 82, 74, 88, 66, 80, 72];
-
 /**
- * Builds a wall with `count` columns (MIN_COLUMNS to MAX_COLUMNS): the core
- * columns in the middle, with extra columns added left, right, left, right.
- * Neighbouring columns scroll in opposite directions.
+ * Builds one strip of the wall with every column side by side. The landing
+ * page repeats this strip and slides it sideways for an endless horizontal scroll.
  */
-export function buildWall(count) {
-  const extras = EXTRA_COLUMNS.slice(0, Math.max(0, count - BASE_COLUMNS.length));
-  const left = extras.filter((_, i) => i % 2 === 0).reverse();
-  const right = extras.filter((_, i) => i % 2 === 1);
+export function buildWall() {
   const columns = [
-    ...left.map((col) => ({ col, key: BASE_COLUMNS.length + EXTRA_COLUMNS.indexOf(col) })),
+    ...EXTRA_COLUMNS.filter((_, i) => i % 2 === 0).reverse().map((col) => ({ col, key: BASE_COLUMNS.length + EXTRA_COLUMNS.indexOf(col) })),
     ...BASE_COLUMNS.map((col, i) => ({ col, key: i })),
-    ...right.map((col) => ({ col, key: BASE_COLUMNS.length + EXTRA_COLUMNS.indexOf(col) })),
+    ...EXTRA_COLUMNS.filter((_, i) => i % 2 === 1).map((col) => ({ col, key: BASE_COLUMNS.length + EXTRA_COLUMNS.indexOf(col) })),
   ];
   return {
     width: columns.length * COLUMN_WIDTH,
-    columns: columns.map(({ col, key }, c) => ({
-      key,
-      items: layoutColumn(col, c, key),
-      seconds: LOOP_SECONDS[key % LOOP_SECONDS.length],
-      reverse: c % 2 === 1,
-    })),
+    items: columns.flatMap(({ col, key }, c) => layoutColumn(col, c, key)),
   };
 }

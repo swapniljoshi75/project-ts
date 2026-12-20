@@ -1,62 +1,52 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { IntroCard } from './IntroCard';
 import { WallItem } from './WallItem';
-import { COLUMN_WIDTH, MAX_COLUMNS, MIN_COLUMNS, WALL_HEIGHT, buildWall } from './wallItems';
+import { WALL_HEIGHT, buildWall } from './wallItems';
 
 /**
- * Fits the sample wall to the screen height, and picks how many columns it
- * needs to fill the screen width.
+ * Fits the sample wall to the screen height, and works out how many copies of
+ * the wall strip are needed to keep the screen covered while it scrolls.
  */
-function useWallFit(ref) {
-  const [fit, setFit] = useState({ scale: 1, columns: MIN_COLUMNS });
+function useWallFit(ref, stripWidth) {
+  const [fit, setFit] = useState({ scale: 1, copies: 2 });
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
     const update = () => {
       const scale = el.clientHeight / WALL_HEIGHT;
-      const needed = Math.ceil(el.clientWidth / scale / COLUMN_WIDTH);
-      const columns = Math.min(MAX_COLUMNS, Math.max(MIN_COLUMNS, needed));
-      setFit((prev) => (prev.scale === scale && prev.columns === columns ? prev : { scale, columns }));
+      const copies = Math.ceil(el.clientWidth / scale / stripWidth) + 1;
+      setFit((prev) => (prev.scale === scale && prev.copies === copies ? prev : { scale, copies }));
     };
     update();
     const observer = new ResizeObserver(update);
     observer.observe(el);
     return () => observer.disconnect();
-  }, [ref]);
+  }, [ref, stripWidth]);
   return fit;
 }
 
-/** First-run landing: a slowly drifting sample gallery wall that shows what yours could hold. */
+const WALL = buildWall();
+
+/** First-run landing: a slowly scrolling sample gallery wall that shows what yours could hold. */
 export function Landing() {
   const mainRef = useRef(null);
-  const { scale, columns } = useWallFit(mainRef);
-  const wall = useMemo(() => buildWall(columns), [columns]);
+  const { scale, copies } = useWallFit(mainRef, WALL.width);
 
   return (
     <main ref={mainRef} className="wall-warm relative flex min-h-0 flex-1 items-center justify-center overflow-hidden">
-      {/* Sample wall: photos, paintings, quotes and keepsakes. Decorative only. */}
+      {/* Sample wall: photos, paintings, quotes and keepsakes, scrolling sideways. Decorative only. */}
       <div
         aria-hidden
-        className="fade-in pointer-events-none absolute top-1/2 left-1/2 select-none"
-        style={{ width: wall.width, height: WALL_HEIGHT, transform: `translate(-50%, -50%) scale(${scale})` }}
+        className="fade-in pointer-events-none absolute top-0 left-0 origin-top-left select-none"
+        style={{ height: WALL_HEIGHT, transform: `scale(${scale})` }}
       >
-        {wall.columns.map((column) => (
-          <div
-            key={column.key}
-            className="wall-drift absolute inset-0"
-            style={{
-              animationDuration: `${column.seconds}s`,
-              animationDirection: column.reverse ? 'reverse' : 'normal',
-            }}
-          >
-            {/* Three stacked copies so the loop never shows an empty edge. */}
-            {[-1, 0, 1].map((copy) =>
-              column.items.map((item) => (
-                <WallItem key={`${copy}:${item.id}`} item={{ ...item, y: item.y + copy * WALL_HEIGHT }} />
-              )),
-            )}
-          </div>
-        ))}
+        <div className="wall-scroll relative" style={{ '--strip': `${WALL.width}px`, width: WALL.width * copies, height: WALL_HEIGHT }}>
+          {Array.from({ length: copies }, (_, copy) =>
+            WALL.items.map((item) => (
+              <WallItem key={`${copy}:${item.id}`} item={{ ...item, x: item.x + copy * WALL.width }} />
+            )),
+          )}
+        </div>
       </div>
 
       {/* Dim the wall a little so the welcome card sits clearly on top. */}
