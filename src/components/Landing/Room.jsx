@@ -77,6 +77,8 @@ export function Room({ scale, lampOn, onToggleLamp }) {
             light mode, closed up and drooping in dark mode. */}
         <div aria-hidden className="plant">
           <svg className="sunflower" viewBox="0 0 90 230">
+            {/* The whole flower sways gently, as if in a light breeze. */}
+            <g className="sunflower-sway">
             <path className="sunflower-stem" d="M45 184 C42 150 48 125 45 110" />
             <path className="sunflower-leaf sunflower-leaf-left" d="M44 150 C30 136 14 138 6 146 C18 156 32 158 44 150 Z" />
             <path className="sunflower-leaf sunflower-leaf-right" d="M46 122 C60 108 76 110 84 118 C72 128 58 130 46 122 Z" />
@@ -91,6 +93,7 @@ export function Room({ scale, lampOn, onToggleLamp }) {
               </g>
               <circle className="sunflower-center" cx="45" cy="66" r="14" />
               <circle className="sunflower-seeds" cx="45" cy="66" r="9" />
+            </g>
             </g>
             </g>
           </svg>

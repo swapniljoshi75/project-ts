@@ -375,6 +375,11 @@ html.lamp-dark body { background: #1f1f21; }
   box-shadow: 0 6px 8px -4px rgba(0, 0, 0, 0.35);
 }
 .sunflower { position: absolute; left: 0; bottom: 0; width: 90px; height: 230px; overflow: visible; }
+.sunflower-sway { transform-origin: 45px 184px; animation: sunflower-sway 4.5s ease-in-out infinite; }
+@keyframes sunflower-sway {
+  0%, 100% { rotate: -3.5deg; }
+  50% { rotate: 3.5deg; }
+}
 .sunflower-stem { fill: none; stroke: #4f7f45; stroke-width: 6; stroke-linecap: round; }
 .sunflower-leaf { fill: #5a8a52; transform-box: fill-box; transition: transform 0.9s ease; }
 .sunflower-leaf-left { transform-origin: 100% 60%; }
@@ -424,6 +429,7 @@ html.lamp-dark body { background: #1f1f21; }
 @media (prefers-reduced-motion: reduce) {
   .fade-in,
   .rise-in,
+  .sunflower-sway,
   .wall-scroll,
   .lamp-cord,
   .lamp-bead::before,
