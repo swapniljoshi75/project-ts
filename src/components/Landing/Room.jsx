@@ -15,6 +15,7 @@ export function Room({ scale }) {
         {/* Couch, tucked into the left corner. */}
         <div className="couch-shadow" />
         <div className="couch-leg" style={{ left: 90 }} />
+        <div className="couch-leg" style={{ left: 492 }} />
         <div className="couch-leg" style={{ left: 894 }} />
         <div className="couch-back" />
         {/* Three back cushions and three seat cushions: a three-seater. */}
