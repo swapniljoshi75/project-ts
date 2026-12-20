@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react';
+import { WandSparkles } from 'lucide-react';
 import { Logo } from '../Brand/Logo';
 
 /** The welcome card that sits on top of the sample wall. */
@@ -22,9 +22,9 @@ export function IntroCard() {
           {/* Not wired up yet — the creation flow comes next. */}
           <button type="button" disabled aria-disabled="true" className="intro-cta flex h-[54px] cursor-default items-center gap-3 rounded-full pr-7 pl-2 text-[15px] font-semibold text-white">
             <span className="grid size-[38px] place-items-center rounded-full bg-white/20 text-white ring-1 ring-white/25">
-              <Plus size={17} strokeWidth={2.4} />
+              <WandSparkles size={17} strokeWidth={2.2} />
             </span>
-            Add Your First Moment
+            Create Your Wall
           </button>
         </div>
       </div>
