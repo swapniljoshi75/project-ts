@@ -17,8 +17,13 @@ export function Room({ scale }) {
         <div className="couch-leg" style={{ left: 90 }} />
         <div className="couch-leg" style={{ left: 894 }} />
         <div className="couch-back" />
+        {/* Three back cushions and three seat cushions: a three-seater. */}
+        <div className="couch-back-cushion" style={{ left: 150 }} />
+        <div className="couch-back-cushion" style={{ left: 387 }} />
+        <div className="couch-back-cushion" style={{ left: 624 }} />
         <div className="couch-seat" style={{ left: 130 }} />
-        <div className="couch-seat" style={{ left: 495 }} />
+        <div className="couch-seat" style={{ left: 377 }} />
+        <div className="couch-seat" style={{ left: 624 }} />
         <div className="couch-skirt" />
         <div className="couch-arm" style={{ left: 40 }} />
         <div className="couch-arm" style={{ left: 830 }} />

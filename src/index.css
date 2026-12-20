@@ -149,8 +149,14 @@ svg.wall-sticker {
   background: linear-gradient(180deg, #dd4b26, #bf401d);
   box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.12), inset 0 -14px 24px rgba(0, 0, 0, 0.2), 0 10px 20px -8px rgba(0, 0, 0, 0.35);
 }
+.couch-back-cushion {
+  top: 38px; width: 226px; height: 200px;
+  border-radius: 34px 34px 20px 20px;
+  background: linear-gradient(180deg, #ea5b33, #d24a24 75%, #c4421f);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.16), inset 0 -14px 22px rgba(0, 0, 0, 0.16), 0 6px 12px -6px rgba(60, 15, 0, 0.55);
+}
 .couch-seat {
-  top: 228px; width: 375px; height: 78px;
+  top: 228px; width: 246px; height: 78px;
   border-radius: 22px;
   background: linear-gradient(180deg, #ee6a43, #d6532c);
   box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.14), 0 6px 10px -4px rgba(0, 0, 0, 0.35);
