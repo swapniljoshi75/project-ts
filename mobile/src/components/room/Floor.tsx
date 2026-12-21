@@ -6,14 +6,14 @@ import { dim } from '@/utils/color';
 
 type Props = {
   height: number;
-  /** Space between floorboard seams, in points. */
-  plank?: number;
+  /** The floor is divided into this many equal sections (one per future tab). */
+  sections?: number;
   style?: ViewStyle;
   children?: ReactNode;
 };
 
 /** The wooden floor and white baseboard from the landing page. */
-export function Floor({ height, plank = 84, style, children }: Props) {
+export function Floor({ height, sections = 4, style, children }: Props) {
   const palette = usePalette();
   const k = palette.roomBrightness;
   return (
@@ -25,10 +25,10 @@ export function Floor({ height, plank = 84, style, children }: Props) {
         style={[styles.baseboard, { bottom: height }]}
       />
       <LinearGradient pointerEvents="none" colors={[dim(wood.floorTop, k), dim(wood.floorBottom, k)]} style={StyleSheet.absoluteFill} />
-      {/* Floorboard seams. */}
+      {/* Seams between the sections. */}
       <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.seams]}>
-        {Array.from({ length: 16 }, (_, i) => (
-          <View key={i} style={[styles.seam, { left: i * plank + (i % 2 ? 12 : 0) }]} />
+        {Array.from({ length: sections - 1 }, (_, i) => (
+          <View key={i} style={[styles.seam, { left: `${((i + 1) * 100) / sections}%` }]} />
         ))}
       </View>
       {/* Shadow of the wall and furniture falling onto the floor. */}
@@ -54,6 +54,6 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 5 },
   },
   seams: { overflow: 'hidden' },
-  seam: { position: 'absolute', top: 0, bottom: 0, width: 1, backgroundColor: 'rgba(60, 30, 10, 0.16)' },
+  seam: { position: 'absolute', top: 0, bottom: 0, width: 1, marginLeft: -1, backgroundColor: 'rgba(60, 30, 10, 0.22)' },
   topShade: { position: 'absolute', left: 0, right: 0, top: 0 },
 });

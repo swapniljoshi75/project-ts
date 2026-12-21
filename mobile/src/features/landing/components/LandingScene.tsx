@@ -24,10 +24,11 @@ export function LandingScene() {
   // The wall starts below the status bar / notch, with a little bare wall above it.
   const pad = insets.top + Math.round(Math.min(38, Math.max(26, h * 0.024 + 10)));
   // The floor is taller than on the web (at least FLOOR_MIN above the home indicator), so the
-  // tabs can sit on it later. The furniture and the wall move up with it.
+  // tabs can sit on it later. The furniture moves up with it; the wall keeps its size
+  // (its lowest photos just sit a little further behind the couch).
   const floorHeight = Math.max(120 * roomScale, FLOOR_MIN) + insets.bottom;
   const lift = floorHeight - 120 * roomScale;
-  const wallBottom = h - lift - COUCH_TOP * roomScale - Math.max(16, h * 0.035);
+  const wallBottom = h - COUCH_TOP * roomScale - Math.max(16, h * 0.035);
   const wide = w >= 640;
 
   return (

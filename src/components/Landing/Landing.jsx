@@ -17,6 +17,8 @@ const WALLS = { wide: buildWall(3, { columns: 12, small: true, photoLimit: 16 })
 
 /** How far the couch back rises above the bottom of the screen, in room-scene units (see Room.jsx). */
 const COUCH_TOP = 433;
+/** Minimum floor height on smaller screens, in px, so tabs can sit on it later. */
+const FLOOR_MIN = 76;
 
 /**
  * Sizes the living room for the screen, fits the sample wall into the space
@@ -24,7 +26,7 @@ const COUCH_TOP = 433;
  * needed to keep the screen covered while it scrolls.
  */
 function useWallFit(ref) {
-  const [fit, setFit] = useState({ wall: WALLS.wide, scale: 1, copies: 2, pad: 0, roomScale: 0.6 });
+  const [fit, setFit] = useState({ wall: WALLS.wide, scale: 1, copies: 2, pad: 0, roomScale: 0.6, floorLift: 0 });
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
@@ -34,14 +36,18 @@ function useWallFit(ref) {
       const roomScale = Math.min(0.6, h / 1500, Math.max(0.3, w / 2400));
       const pad = Math.round(Math.min(16, Math.max(8, h * 0.012)));
       // The wall hangs above the couch, with a little bare wall in between.
-      const wallBottom = h - COUCH_TOP * roomScale - Math.max(16, h * 0.035);
       const wall = w >= WIDE_SCREEN ? WALLS.wide : WALLS.narrow;
+      // On smaller screens the floor is at least FLOOR_MIN tall (room for tabs later);
+      // the furniture moves up by the same amount. The wall keeps its size: its lowest
+      // photos just sit a little further behind the couch.
+      const floorLift = wall === WALLS.narrow ? Math.max(0, FLOOR_MIN - 120 * roomScale) : 0;
+      const wallBottom = h - COUCH_TOP * roomScale - Math.max(16, h * 0.035);
       const scale = (wallBottom - pad) / wall.height;
       const copies = Math.ceil(w / scale / wall.width) + 1;
       setFit((prev) =>
-        prev.wall === wall && prev.scale === scale && prev.copies === copies && prev.pad === pad && prev.roomScale === roomScale
+        prev.wall === wall && prev.scale === scale && prev.copies === copies && prev.pad === pad && prev.roomScale === roomScale && prev.floorLift === floorLift
           ? prev
-          : { wall, scale, copies, pad, roomScale },
+          : { wall, scale, copies, pad, roomScale, floorLift },
       );
     };
     update();
@@ -83,15 +89,15 @@ function useLamp() {
 export function Landing() {
   const mainRef = useRef(null);
   const [lampOn, toggleLamp] = useLamp();
-  const { wall, scale, copies, pad, roomScale } = useWallFit(mainRef);
+  const { wall, scale, copies, pad, roomScale, floorLift } = useWallFit(mainRef);
 
   // Smaller screens center the card a little above the middle, clear of the
   // furniture; wide screens tuck it into the bottom-right corner.
   return (
     <main
       ref={mainRef}
-      className={`${lampOn ? 'lamp-dark' : ''} wall-warm relative flex min-h-0 flex-1 items-center justify-center overflow-hidden pb-[calc(300px*var(--room-scale))] lg:items-end lg:justify-end lg:pr-[4vw] lg:pb-10`}
-      style={{ '--room-scale': roomScale }}
+      className={`${lampOn ? 'lamp-dark' : ''} wall-warm relative flex min-h-0 flex-1 items-center justify-center overflow-hidden pb-[calc(300px*var(--room-scale)+var(--floor-lift))] lg:items-end lg:justify-end lg:pr-[4vw] lg:pb-10`}
+      style={{ '--room-scale': roomScale, '--floor-lift': `${floorLift}px` }}
     >
       {/* Sample wall: photos of life moments, quotes, notes and stickers, scrolling sideways. Decorative only. */}
       <div
