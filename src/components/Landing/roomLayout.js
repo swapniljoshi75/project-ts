@@ -7,8 +7,7 @@ import { buildWall } from './wallItems';
  * phone view and the app lay out the room with exactly the same numbers.
  *
  * Wide screens (>= WIDE_SCREEN): 3 rows of large photos, card in the corner.
- * Smaller screens: 5 rows of photos when they fit at their usual size, else
- * 4; a taller floor (room for tabs later); the card centered.
+ * Smaller screens: always 5 rows of photos, in the same order on web and app; a taller floor (room for tabs later); the card centered.
  */
 export const WIDE_SCREEN = 1024;
 
@@ -16,7 +15,6 @@ export const WALLS = {
   // The wide wall is one strip of 12 columns, using the first 16 regular photos.
   wide: buildWall(3, { columns: 12, small: true, photoLimit: 16 }),
   five: buildWall(5),
-  four: buildWall(4),
 };
 
 /** How far the couch back rises above the bottom of the screen, in room-scene units (see Room.jsx). */
@@ -33,8 +31,6 @@ const TOP_GAP = 20;
 const BOTTOM_GAP = 16;
 /** Bare wall between the lowest photos and the top of the sunflower on smaller screens, in px. */
 const PHONE_BOTTOM_GAP = 10;
-/** 5 rows are used while their photos stay at least this share of their usual size; otherwise 4. */
-const FIVE_ROWS_MIN = 0.85;
 
 /**
  * @param {number} w screen width
@@ -55,13 +51,11 @@ export function layoutRoom(w, h, { floorMin = FLOOR_MIN } = {}) {
 
   const floorLift = Math.max(0, floorMin - 120 * roomScale);
   const pad = TOP_GAP;
-  // The photos' usual size: 5 rows filling the wall down to the couch back.
-  const usual = (h - COUCH_TOP * roomScale - bottomGap - pad) / WALLS.five.height;
   // The space actually free: above the raised floor, ending just above the sunflower.
   const room = h - floorLift - FURNITURE_TOP * roomScale - PHONE_BOTTOM_GAP - pad;
-  // The rows always fill that space; 4 bigger rows when 5 would get too small.
-  const five = room / WALLS.five.height;
-  const [wall, scale] = five >= usual * FIVE_ROWS_MIN ? [WALLS.five, five] : [WALLS.four, room / WALLS.four.height];
+  // Always 5 rows, filling that space.
+  const wall = WALLS.five;
+  const scale = room / wall.height;
   return finish({ w, wall, scale, pad, roomScale, floorLift, floorHeight: 120 * roomScale + floorLift });
 }
 
