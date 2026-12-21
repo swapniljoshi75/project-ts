@@ -38,6 +38,8 @@ const VIEW = { x: -100, y: -140, w: 560, h: 440 };
 const BOX_W = 420;
 
 const ELEPHANT_BLUE = '#8ec0f0';
+/** The elephant's box in sideboard units: 15% larger than first drawn, sitting on the same spot (as on the web). */
+const EL = { x: 179.1, y: 26.55, w: 92 * 1.15, h: 83 * 1.15 };
 
 function useLoop(duration: number, delay = 0) {
   const reduceMotion = useReducedMotion();
@@ -163,7 +165,7 @@ export const Sideboard = memo(function Sideboard({ scale: s, base, right, lampOn
         <Path d={roundedRect(317, 58, 66, 62, 6, 18)} fill="url(#pot)" />
 
         {/* Plush elephant body (the head is animated separately). */}
-        <G transform="translate(186 39) scale(0.92 0.922)">
+        <G transform={`translate(${EL.x} ${EL.y}) scale(${0.92 * 1.15} ${0.922 * 1.15})`}>
           <Ellipse cx={23} cy={79} rx={12} ry={9} fill="#7db2e6" stroke="#74a8dd" strokeWidth={1.2} />
           <Ellipse cx={77} cy={79} rx={12} ry={9} fill="#7db2e6" stroke="#74a8dd" strokeWidth={1.2} />
           <Ellipse cx={50} cy={66} rx={25} ry={21} fill={ELEPHANT_BLUE} stroke="#74a8dd" strokeWidth={1.2} />
@@ -176,7 +178,7 @@ export const Sideboard = memo(function Sideboard({ scale: s, base, right, lampOn
       {/* Elephant head, tilting gently from side to side. */}
       <Animated.View
         pointerEvents="none"
-        style={[{ position: 'absolute', left: px(186), top: py(39), width: 92 * s, height: 83 * s, transformOrigin: '50% 66%' }, headStyle]}
+        style={[{ position: 'absolute', left: px(EL.x), top: py(EL.y), width: EL.w * s, height: EL.h * s, transformOrigin: '50% 66%' }, headStyle]}
       >
         <Svg width="100%" height="100%" viewBox="0 0 100 90">
           <Circle cx={19} cy={36} r={17} fill={ELEPHANT_BLUE} />

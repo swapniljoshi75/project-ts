@@ -364,7 +364,8 @@ html.lamp-dark body { background: #1f1f21; }
 .lamp-dark .intro-card .text-ink { color: #f4ece3; }
 .lamp-dark .intro-card .text-ink-soft { color: #c8b8a8; }
 
-.elephant { position: absolute; bottom: 178px; left: 186px; width: 92px; height: 83px; overflow: visible; }
+/* 15% larger than first drawn, still sitting on the same spot (centred at 232px). */
+.elephant { position: absolute; bottom: 178px; left: 179px; width: 106px; height: 95px; overflow: visible; }
 .elephant rect, .elephant ellipse, .elephant circle { fill: #8ec0f0; }
 .elephant .elephant-shade { fill: #7db2e6; }
 .elephant .elephant-ear-inner { fill: #858a93; }
