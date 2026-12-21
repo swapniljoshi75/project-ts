@@ -18,7 +18,7 @@ const WALLS = { wide: buildWall(3, { columns: 12, small: true, photoLimit: 16 })
 /** How far the couch back rises above the bottom of the screen, in room-scene units (see Room.jsx). */
 const COUCH_TOP = 433;
 /** Minimum floor height on smaller screens, in px, so tabs can sit on it later. */
-const FLOOR_MIN = 76;
+const FLOOR_MIN = 56;
 
 /**
  * Sizes the living room for the screen, fits the sample wall into the space
