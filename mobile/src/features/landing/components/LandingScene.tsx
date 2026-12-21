@@ -13,7 +13,7 @@ const COUCH_TOP = 433;
  * sample wall, the living room in front of it and the welcome card. The
  * sizing rules match the web's useWallFit (Landing.jsx), phone layout.
  */
-export function LandingScene({ onGetStarted, onLogin }: { onGetStarted: () => void; onLogin: () => void }) {
+export function LandingScene() {
   const { width: w, height: h } = useWindowDimensions();
   const lampOn = useRoomStore((state) => state.lampOn);
   const roomScale = Math.min(0.6, h / 1500, Math.max(0.3, w / 2400));
@@ -27,7 +27,7 @@ export function LandingScene({ onGetStarted, onLogin }: { onGetStarted: () => vo
       <VignetteLayer />
       <LivingRoom scale={roomScale} floorHeight={120 * roomScale} base={89 * roomScale} />
       <View pointerEvents="box-none" style={[styles.center, { paddingBottom: 300 * roomScale }]}>
-        <IntroCard onGetStarted={onGetStarted} onLogin={onLogin} wide={wide} />
+        <IntroCard wide={wide} />
       </View>
     </WallSurface>
   );

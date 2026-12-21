@@ -13,6 +13,8 @@ type Props = {
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
   loading?: boolean;
   disabled?: boolean;
+  /** Fade the button while disabled (default). Off keeps its full look, like the landing page's not-yet-wired button. */
+  dimWhenDisabled?: boolean;
   /** Shown in a soft circle on the left, like the landing page's call to action. */
   icon?: IconComponent;
   fullWidth?: boolean;
@@ -25,7 +27,7 @@ type Props = {
  * The app's buttons. `primary` is the landing page's red-orange pill;
  * `secondary` is a quiet outlined pill; `ghost` is a text button.
  */
-export function Button({ label, onPress, variant = 'primary', loading, disabled, icon: Icon, fullWidth = true, style, accessibilityHint, testID }: Props) {
+export function Button({ label, onPress, variant = 'primary', loading, disabled, dimWhenDisabled = true, icon: Icon, fullWidth = true, style, accessibilityHint, testID }: Props) {
   const palette = usePalette();
   const inactive = disabled || loading;
   const press = () => {
@@ -67,7 +69,7 @@ export function Button({ label, onPress, variant = 'primary', loading, disabled,
       accessibilityLabel={label}
       accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled: !!inactive, busy: !!loading }}
-      style={[fullWidth ? styles.full : styles.auto, inactive && !loading ? styles.disabled : null, style]}
+      style={[fullWidth ? styles.full : styles.auto, inactive && !loading && dimWhenDisabled ? styles.disabled : null, style]}
     >
       {variant === 'primary' ? (
         <LinearGradient colors={[brand.accentLight, brand.accentDark]} style={[styles.base, styles.primary]}>

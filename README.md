@@ -32,8 +32,8 @@ Then open http://localhost:5173.
 
 ## Mobile app
 
-The Expo (React Native) app lives in [`mobile/`](mobile/README.md): the same landing page and room,
-passwordless sign-in with a one-time code, onboarding and the signed-in app shell.
+The Expo (React Native) app lives in [`mobile/`](mobile/README.md). For now it holds only the
+landing page, rebuilt natively to match the web one.
 
 ```bash
 cd mobile
