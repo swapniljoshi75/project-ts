@@ -30,6 +30,17 @@ Then open http://localhost:5173.
 | `npm run build` | Build into `dist/` |
 | `npm run preview` | Serve the production build |
 
+## Mobile app
+
+The Expo (React Native) app lives in [`mobile/`](mobile/README.md): the same landing page and room,
+passwordless sign-in with a one-time code, onboarding and the signed-in app shell.
+
+```bash
+cd mobile
+npm install
+npx expo start
+```
+
 ## Structure
 
 ```
