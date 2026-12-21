@@ -21,10 +21,8 @@ export const WALLS = {
 const COUCH_TOP = 433;
 /** The top of the sunflower on the sideboard, the tallest thing in the room, in the same units (measured). */
 const FURNITURE_TOP = 485;
-/** Minimum floor height on smaller screens, in px: the web's phone view. */
+/** Minimum floor height on smaller screens, in px (web phone view and app alike), so tabs can sit on it later. */
 export const FLOOR_MIN = 56;
-/** The mobile app's floor is taller, to hold its tab bar. */
-export const APP_FLOOR_MIN = 76;
 /** Bare wall above the photos on smaller screens, in px. */
 const TOP_GAP = 20;
 /** Bare wall between the lowest photos and the furniture on wide screens: at least this, in px. */
