@@ -26,7 +26,6 @@ export function Room({ scale, lampOn, onToggleLamp }) {
 
       <div aria-hidden className="room-scene">
         {/* Couch, tucked into the left corner. */}
-        <div className="couch-shadow" />
         <div className="couch-leg" style={{ left: 90 }} />
         <div className="couch-leg" style={{ left: 492 }} />
         <div className="couch-leg" style={{ left: 894 }} />

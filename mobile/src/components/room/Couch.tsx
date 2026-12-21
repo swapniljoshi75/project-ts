@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { View } from 'react-native';
-import Svg, { Defs, Ellipse, LinearGradient, Path, Polygon, RadialGradient, Stop } from 'react-native-svg';
+import Svg, { Defs, LinearGradient, Path, Polygon, Stop } from 'react-native-svg';
 import { dim } from '@/utils/color';
 import { roundedRect } from './shapes';
 
@@ -36,10 +36,6 @@ export const Couch = memo(function Couch({ scale, base, brightness = 1 }: Props)
     >
       <Svg width="100%" height="100%" viewBox={`0 0 ${SCENE_W} ${SCENE_H}`}>
         <Defs>
-          <RadialGradient id="couchShadow" cx="50%" cy="50%" rx="50%" ry="50%">
-            <Stop offset="0" stopColor="#140a04" stopOpacity={0.55} />
-            <Stop offset="1" stopColor="#140a04" stopOpacity={0} />
-          </RadialGradient>
           <LinearGradient id="couchBack" x1="0" y1="0" x2="0" y2="1">
             <Stop offset="0" stopColor={c('#e4502a')} />
             <Stop offset="0.7" stopColor={c('#cf4622')} />
@@ -68,7 +64,6 @@ export const Couch = memo(function Couch({ scale, base, brightness = 1 }: Props)
           </LinearGradient>
         </Defs>
 
-        <Ellipse cx={500} cy={382} rx={470} ry={34} fill="url(#couchShadow)" />
         {LEGS.map((x) => (
           <Polygon key={x} points={`${x},334 ${x + 16},334 ${x + 12},364 ${x + 4},364`} fill={c('#5a3418')} />
         ))}

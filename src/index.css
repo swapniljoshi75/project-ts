@@ -140,12 +140,6 @@ svg.wall-sticker {
 }
 .room-scene > div { position: absolute; }
 
-.couch-shadow {
-  left: 40px; right: 40px; bottom: 58px; height: 60px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(20, 10, 4, 0.55), transparent);
-  filter: blur(6px);
-}
 .couch-back {
   left: 95px; width: 810px; top: 20px; height: 280px;
   border-radius: 46px 46px 18px 18px;
