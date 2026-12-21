@@ -50,7 +50,7 @@ export function layoutRoom(w, h, { floorMin = FLOOR_MIN, bottomGap: phoneBottomG
     const pad = Math.round(Math.min(16, Math.max(8, h * 0.012)));
     const wall = WALLS.wide;
     const scale = (h - COUCH_TOP * roomScale - bottomGap - pad) / wall.height;
-    return finish({ w, wall, scale, pad, roomScale, floorLift: 0, floorHeight: 120 * roomScale });
+    return finish({ w, wall, scale, pad, roomScale, floorLift: 0, floorHeight: 120 * roomScale, cardBottom: 300 * roomScale });
   }
 
   const floorLift = Math.max(0, floorMin - 120 * roomScale);
@@ -60,7 +60,10 @@ export function layoutRoom(w, h, { floorMin = FLOOR_MIN, bottomGap: phoneBottomG
   // Always 5 rows, filling that space.
   const wall = WALLS.five;
   const scale = room / wall.height;
-  return finish({ w, wall, scale, pad, roomScale, floorLift, floorHeight: 120 * roomScale + floorLift });
+  // The card is centred in the space above this, the same on web and app
+  // (measured from the app's raised floor, so both put it in the same place).
+  const cardBottom = 300 * roomScale + Math.max(0, APP_LAYOUT.floorMin - 120 * roomScale);
+  return finish({ w, wall, scale, pad, roomScale, floorLift, floorHeight: 120 * roomScale + floorLift, cardBottom });
 }
 
 /** Adds how many copies of the wall strip keep the screen covered while it scrolls. */

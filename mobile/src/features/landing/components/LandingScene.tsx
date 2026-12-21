@@ -36,7 +36,7 @@ export function LandingScene() {
       />
       <VignetteLayer />
       <LivingRoom scale={roomScale} floorHeight={layout.floorHeight + insets.bottom} base={89 * roomScale + lift} />
-      <View pointerEvents="box-none" style={[styles.center, { paddingTop: insets.top, paddingBottom: 300 * roomScale + lift }]}>
+      <View pointerEvents="box-none" style={[styles.center, { paddingTop: insets.top, paddingBottom: layout.cardBottom + insets.bottom }]}>
         <IntroCard wide={wide} />
       </View>
     </WallSurface>
