@@ -20,7 +20,7 @@ export function LandingScene() {
   const roomScale = Math.min(0.6, h / 1500, Math.max(0.3, w / 2400));
   const insets = useSafeAreaInsets();
   // The wall starts below the status bar / notch, with a little bare wall above it.
-  const pad = insets.top + Math.round(Math.min(28, Math.max(16, h * 0.024)));
+  const pad = insets.top + Math.round(Math.min(38, Math.max(26, h * 0.024 + 10)));
   const wallBottom = h - COUCH_TOP * roomScale - Math.max(16, h * 0.035);
   const wide = w >= 640;
 
