@@ -2,7 +2,7 @@ import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SampleWall, type Wall } from '@/components/room/SampleWall';
 // The same layout rules as the web landing page (single source of truth).
-import { layoutRoom } from '../../../../../src/components/Landing/roomLayout';
+import { APP_LAYOUT, layoutRoom } from '../../../../../src/components/Landing/roomLayout';
 import { Vignette as VignetteLayer, WallSurface } from '@/components/room/WallSurface';
 import { useRoomStore } from '@/store/room.store';
 import { IntroCard } from './IntroCard';
@@ -19,7 +19,7 @@ export function LandingScene() {
   const { width: w, height: h } = useWindowDimensions();
   const lampOn = useRoomStore((state) => state.lampOn);
   const insets = useSafeAreaInsets();
-  const layout = layoutRoom(w, h - insets.top - insets.bottom);
+  const layout = layoutRoom(w, h - insets.top - insets.bottom, APP_LAYOUT);
   const { roomScale, floorLift } = layout;
   const lift = floorLift + insets.bottom;
   const wide = w >= 640;

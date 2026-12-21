@@ -21,8 +21,13 @@ export const WALLS = {
 const COUCH_TOP = 433;
 /** The top of the sunflower on the sideboard, the tallest thing in the room, in the same units (measured). */
 const FURNITURE_TOP = 485;
-/** Minimum floor height on smaller screens, in px (web phone view and app alike), so tabs can sit on it later. */
+/** Minimum floor height on smaller screens, in px, so tabs can sit on it later. */
 export const FLOOR_MIN = 56;
+/**
+ * The mobile app: a 10pt taller floor, and no gap between the lowest photos
+ * and the sunflower, so its wall is exactly as tall as the web's.
+ */
+export const APP_LAYOUT = { floorMin: 66, bottomGap: 0 };
 /** Bare wall above the photos on smaller screens, in px. */
 const TOP_GAP = 20;
 /** Bare wall between the lowest photos and the furniture on wide screens: at least this, in px. */
@@ -33,9 +38,10 @@ const PHONE_BOTTOM_GAP = 10;
 /**
  * @param {number} w screen width
  * @param {number} h screen height (inside the safe area, in the app)
- * @param {{ floorMin?: number }} [options] floorMin: minimum floor height on smaller screens
+ * @param {{ floorMin?: number, bottomGap?: number }} [options] on smaller screens:
+ *   floorMin: minimum floor height; bottomGap: bare wall between the lowest photos and the sunflower
  */
-export function layoutRoom(w, h, { floorMin = FLOOR_MIN } = {}) {
+export function layoutRoom(w, h, { floorMin = FLOOR_MIN, bottomGap: phoneBottomGap = PHONE_BOTTOM_GAP } = {}) {
   // Furniture grows with the screen, from phone size up to full desktop size.
   const roomScale = Math.min(0.6, h / 1500, Math.max(0.3, w / 2400));
   const bottomGap = Math.max(BOTTOM_GAP, h * 0.035);
@@ -50,7 +56,7 @@ export function layoutRoom(w, h, { floorMin = FLOOR_MIN } = {}) {
   const floorLift = Math.max(0, floorMin - 120 * roomScale);
   const pad = TOP_GAP;
   // The space actually free: above the raised floor, ending just above the sunflower.
-  const room = h - floorLift - FURNITURE_TOP * roomScale - PHONE_BOTTOM_GAP - pad;
+  const room = h - floorLift - FURNITURE_TOP * roomScale - phoneBottomGap - pad;
   // Always 5 rows, filling that space.
   const wall = WALLS.five;
   const scale = room / wall.height;
