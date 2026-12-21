@@ -17,7 +17,7 @@ function useWallFit(ref) {
     const update = () => {
       const next = layoutRoom(el.clientWidth, el.clientHeight);
       setFit((prev) =>
-        prev.wall === next.wall && prev.scale === next.scale && prev.copies === next.copies && prev.pad === next.pad && prev.roomScale === next.roomScale && prev.roomScaleY === next.roomScaleY && prev.floorLift === next.floorLift
+        prev.wall === next.wall && prev.scale === next.scale && prev.copies === next.copies && prev.pad === next.pad && prev.roomScale === next.roomScale && prev.floorLift === next.floorLift
           ? prev
           : next,
       );
@@ -61,15 +61,15 @@ function useLamp() {
 export function Landing() {
   const mainRef = useRef(null);
   const [lampOn, toggleLamp] = useLamp();
-  const { wall, scale, copies, pad, roomScale, roomScaleY, floorLift } = useWallFit(mainRef);
+  const { wall, scale, copies, pad, roomScale, floorLift } = useWallFit(mainRef);
 
   // Smaller screens center the card a little above the middle, clear of the
   // furniture; wide screens tuck it into the bottom-right corner.
   return (
     <main
       ref={mainRef}
-      className={`${lampOn ? 'lamp-dark' : ''} wall-warm relative flex min-h-0 flex-1 items-center justify-center overflow-hidden pb-[calc(300px*var(--room-scale-y)+var(--floor-lift))] lg:items-end lg:justify-end lg:pr-[4vw] lg:pb-10`}
-      style={{ '--room-scale': roomScale, '--room-scale-y': roomScaleY, '--floor-lift': `${floorLift}px` }}
+      className={`${lampOn ? 'lamp-dark' : ''} wall-warm relative flex min-h-0 flex-1 items-center justify-center overflow-hidden pb-[calc(300px*var(--room-scale)+var(--floor-lift))] lg:items-end lg:justify-end lg:pr-[4vw] lg:pb-10`}
+      style={{ '--room-scale': roomScale, '--floor-lift': `${floorLift}px` }}
     >
       {/* Sample wall: photos of life moments, quotes, notes and stickers, scrolling sideways. Decorative only. */}
       <div
