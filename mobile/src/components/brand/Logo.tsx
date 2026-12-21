@@ -3,6 +3,10 @@ import Svg, { Path } from 'react-native-svg';
 import { APP_NAME, APP_TAGLINE } from '@/constants/app';
 import { brand, fonts, usePalette } from '@/theme';
 
+/** The swash under the wordmark, in points at the web's 54px wordmark size ("touchstack" is ~201px wide). */
+const SWASH_LEFT = 4;
+const SWASH_WIDTH = 193;
+
 type Props = {
   /** Font size of the wordmark; the swash and tagline scale with it. */
   size?: number;
@@ -20,11 +24,13 @@ export function Logo({ size = 54, tagline = true, color = brand.accent }: Props)
   return (
     <View style={styles.wrap} accessible accessibilityRole="header" accessibilityLabel={`${APP_NAME}, ${APP_TAGLINE}`}>
       <View style={{ transform: [{ rotate: '-5deg' }] }}>
-        <Text style={{ fontFamily: fonts.hand, fontSize: size, lineHeight: size * 1.15, color, includeFontPadding: false }}>{APP_NAME}</Text>
+        <Text style={{ fontFamily: fonts.hand, fontSize: size, lineHeight: size * 1.1, color, includeFontPadding: false }}>{APP_NAME}</Text>
+        {/* Sized from the font size, not the measured text box (which differs per platform),
+            so it matches the web: 96% of the wordmark's 201-unit width, starting 2% in. */}
         <Svg
           viewBox="0 0 400 40"
           preserveAspectRatio="none"
-          style={{ position: 'absolute', left: '2%', width: '96%', bottom: -10 * k, height: 20 * k }}
+          style={{ position: 'absolute', left: SWASH_LEFT * k, width: SWASH_WIDTH * k, bottom: -10 * k, height: 20 * k }}
         >
           <Path d="M4 34 C100 14 250 6 396 10 C392 13 380 14 360 14 C250 15 110 24 4 34 Z" fill={color} />
         </Svg>
