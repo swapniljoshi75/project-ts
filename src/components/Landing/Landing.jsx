@@ -2,23 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { IntroCard } from './IntroCard';
 import { Room } from './Room';
 import { WallItem } from './WallItem';
-import { buildWall } from './wallItems';
-
-/**
- * The wall in two layouts: 3 rows of large photos on wide screens, where the card sits in the
- * corner, and 5 rows on smaller screens, where the card is centered. The
- * breakpoint matches Tailwind's `lg`, which moves the card. On both walls
- * every third column holds one quote card and the column before it one bigger
- * photo. On the wide wall the columns in between hold smaller photos.
- */
-const WIDE_SCREEN = 1024;
-// The wide wall is one strip of 12 columns, using the first 16 regular photos.
-const WALLS = { wide: buildWall(3, { columns: 12, small: true, photoLimit: 16 }), narrow: buildWall(5) };
-
-/** How far the couch back rises above the bottom of the screen, in room-scene units (see Room.jsx). */
-const COUCH_TOP = 433;
-/** Minimum floor height on smaller screens, in px, so tabs can sit on it later. */
-const FLOOR_MIN = 56;
+import { layoutRoom } from './roomLayout';
 
 /**
  * Sizes the living room for the screen, fits the sample wall into the space
@@ -26,28 +10,16 @@ const FLOOR_MIN = 56;
  * needed to keep the screen covered while it scrolls.
  */
 function useWallFit(ref) {
-  const [fit, setFit] = useState({ wall: WALLS.wide, scale: 1, copies: 2, pad: 0, roomScale: 0.6, floorLift: 0 });
+  const [fit, setFit] = useState(() => layoutRoom(1440, 900));
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
     const update = () => {
-      const { clientWidth: w, clientHeight: h } = el;
-      // Furniture grows with the screen, from phone size up to full desktop size.
-      const roomScale = Math.min(0.6, h / 1500, Math.max(0.3, w / 2400));
-      const pad = Math.round(Math.min(16, Math.max(8, h * 0.012)));
-      // The wall hangs above the couch, with a little bare wall in between.
-      const wall = w >= WIDE_SCREEN ? WALLS.wide : WALLS.narrow;
-      // On smaller screens the floor is at least FLOOR_MIN tall (room for tabs later);
-      // the furniture moves up by the same amount. The wall keeps its size: its lowest
-      // photos just sit a little further behind the couch.
-      const floorLift = wall === WALLS.narrow ? Math.max(0, FLOOR_MIN - 120 * roomScale) : 0;
-      const wallBottom = h - COUCH_TOP * roomScale - Math.max(16, h * 0.035);
-      const scale = (wallBottom - pad) / wall.height;
-      const copies = Math.ceil(w / scale / wall.width) + 1;
+      const next = layoutRoom(el.clientWidth, el.clientHeight);
       setFit((prev) =>
-        prev.wall === wall && prev.scale === scale && prev.copies === copies && prev.pad === pad && prev.roomScale === roomScale && prev.floorLift === floorLift
+        prev.wall === next.wall && prev.scale === next.scale && prev.copies === next.copies && prev.pad === next.pad && prev.roomScale === next.roomScale && prev.floorLift === next.floorLift
           ? prev
-          : { wall, scale, copies, pad, roomScale, floorLift },
+          : next,
       );
     };
     update();

@@ -1,48 +1,47 @@
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { SampleWall } from '@/components/room/SampleWall';
+import { SampleWall, type Wall } from '@/components/room/SampleWall';
+// The same layout rules as the web landing page (single source of truth).
+import { layoutRoom } from '../../../../../src/components/Landing/roomLayout';
 import { Vignette as VignetteLayer, WallSurface } from '@/components/room/WallSurface';
 import { useRoomStore } from '@/store/room.store';
 import { IntroCard } from './IntroCard';
 import { LivingRoom } from './LivingRoom';
 
-/** How far the couch back rises above the bottom of the screen, in room-scene units (as on the web). */
-const COUCH_TOP = 433;
-/** Height of the floor in front of the furniture on phones, in points (room for tabs). */
-const FLOOR_MIN = 76;
-
 /**
  * The web landing page, rebuilt with native components: the slowly scrolling
- * sample wall, the living room in front of it and the welcome card. The
- * sizing rules match the web's useWallFit (Landing.jsx), phone layout.
+ * sample wall, the living room in front of it and the welcome card. Sizes come
+ * from layoutRoom, the same function the web page uses, so the phone view of
+ * the web and the app match. The app only adds the safe areas (status bar,
+ * notch, home indicator) above and below.
  */
 export function LandingScene() {
   const { width: w, height: h } = useWindowDimensions();
   const lampOn = useRoomStore((state) => state.lampOn);
-  const roomScale = Math.min(0.6, h / 1500, Math.max(0.3, w / 2400));
   const insets = useSafeAreaInsets();
-  // The wall starts below the status bar / notch, with a little bare wall above it.
-  const pad = insets.top + Math.round(Math.min(38, Math.max(26, h * 0.024 + 10)));
-  // The floor is taller than on the web (at least FLOOR_MIN above the home indicator), so the
-  // tabs can sit on it later. The furniture moves up with it; the wall keeps its size
-  // (its lowest photos just sit a little further behind the couch).
-  const floorHeight = Math.max(120 * roomScale, FLOOR_MIN) + insets.bottom;
-  const lift = floorHeight - 120 * roomScale;
-  const wallBottom = h - COUCH_TOP * roomScale - Math.max(16, h * 0.035);
+  const layout = layoutRoom(w, h - insets.top - insets.bottom);
+  const { roomScale, floorLift } = layout;
+  const lift = floorLift + insets.bottom;
   const wide = w >= 640;
 
   return (
     <WallSurface vignette={false}>
-      <SampleWall width={w} top={pad} height={wallBottom - pad} dimmed={lampOn} />
+      <SampleWall
+        width={w}
+        wall={layout.wall as unknown as Wall}
+        scale={layout.scale}
+        copies={layout.copies}
+        top={insets.top + layout.pad}
+        dimmed={lampOn}
+      />
       <VignetteLayer />
-      <LivingRoom scale={roomScale} floorHeight={floorHeight} base={89 * roomScale + lift} />
-      <View pointerEvents="box-none" style={[styles.center, { paddingBottom: 300 * roomScale + lift }]}>
+      <LivingRoom scale={roomScale} floorHeight={layout.floorHeight + insets.bottom} base={89 * roomScale + lift} />
+      <View pointerEvents="box-none" style={[styles.center, { paddingTop: insets.top, paddingBottom: 300 * roomScale + lift }]}>
         <IntroCard wide={wide} />
       </View>
     </WallSurface>
   );
 }
-
 
 const styles = StyleSheet.create({
   center: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
