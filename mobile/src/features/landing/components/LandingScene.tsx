@@ -1,4 +1,5 @@
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SampleWall } from '@/components/room/SampleWall';
 import { Vignette as VignetteLayer, WallSurface } from '@/components/room/WallSurface';
 import { useRoomStore } from '@/store/room.store';
@@ -17,7 +18,9 @@ export function LandingScene() {
   const { width: w, height: h } = useWindowDimensions();
   const lampOn = useRoomStore((state) => state.lampOn);
   const roomScale = Math.min(0.6, h / 1500, Math.max(0.3, w / 2400));
-  const pad = Math.round(Math.min(16, Math.max(8, h * 0.012)));
+  const insets = useSafeAreaInsets();
+  // The wall starts below the status bar / notch, with a little bare wall above it.
+  const pad = insets.top + Math.round(Math.min(28, Math.max(16, h * 0.024)));
   const wallBottom = h - COUCH_TOP * roomScale - Math.max(16, h * 0.035);
   const wide = w >= 640;
 
