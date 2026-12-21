@@ -26,6 +26,8 @@ import { roundedRect } from './shapes';
  */
 type Props = {
   scale: number;
+  /** Drawn this much taller than wide, standing on the same spot. */
+  stretchY?: number;
   base: number;
   right: number;
   lampOn: boolean;
@@ -72,7 +74,7 @@ function Pulse({ size, border, color, delay }: { size: number; border: number; c
   );
 }
 
-export const Sideboard = memo(function Sideboard({ scale: s, base, right, lampOn, onToggleLamp }: Props) {
+export const Sideboard = memo(function Sideboard({ scale: s, stretchY = 1, base, right, lampOn, onToggleLamp }: Props) {
   // Positions inside the drawing, in points.
   const px = (x: number) => (x - VIEW.x) * s;
   const py = (y: number) => (y - VIEW.y) * s;
@@ -95,7 +97,15 @@ export const Sideboard = memo(function Sideboard({ scale: s, base, right, lampOn
   return (
     <View
       pointerEvents="box-none"
-      style={{ position: 'absolute', right: right - (VIEW.x + VIEW.w - BOX_W) * s, bottom: base, width: VIEW.w * s, height: VIEW.h * s }}
+      style={{
+        position: 'absolute',
+        right: right - (VIEW.x + VIEW.w - BOX_W) * s,
+        bottom: base,
+        width: VIEW.w * s,
+        height: VIEW.h * s,
+        transformOrigin: 'bottom',
+        transform: [{ scaleY: stretchY }],
+      }}
     >
       {/* Evening: a warm pool of lamplight on the wall. */}
       {lampOn && (

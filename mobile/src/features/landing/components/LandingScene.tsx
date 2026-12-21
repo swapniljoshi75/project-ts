@@ -20,7 +20,7 @@ export function LandingScene() {
   const lampOn = useRoomStore((state) => state.lampOn);
   const insets = useSafeAreaInsets();
   const layout = layoutRoom(w, h - insets.top - insets.bottom, APP_LAYOUT as Parameters<typeof layoutRoom>[2]);
-  const { roomScale, floorLift } = layout;
+  const { roomScale, roomScaleY, floorLift } = layout;
   const lift = floorLift + insets.bottom;
   const wide = w >= 640;
 
@@ -35,8 +35,13 @@ export function LandingScene() {
         dimmed={lampOn}
       />
       <VignetteLayer />
-      <LivingRoom scale={roomScale} floorHeight={layout.floorHeight + insets.bottom} base={89 * roomScale + lift} />
-      <View pointerEvents="box-none" style={[styles.center, { paddingTop: insets.top, paddingBottom: 300 * roomScale + lift }]}>
+      <LivingRoom
+        scale={roomScale}
+        stretchY={roomScaleY / roomScale}
+        floorHeight={layout.floorHeight + insets.bottom}
+        base={89 * roomScaleY + lift}
+      />
+      <View pointerEvents="box-none" style={[styles.center, { paddingTop: insets.top, paddingBottom: 300 * roomScaleY + lift }]}>
         <IntroCard wide={wide} />
       </View>
     </WallSurface>

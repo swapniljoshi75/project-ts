@@ -9,7 +9,8 @@ import { roundedRect } from './shapes';
  * the web), drawn in the same 1000 × 470 scene units and scaled with `scale`.
  * Its legs stand `base` points above the bottom of the screen.
  */
-type Props = { scale: number; base: number; brightness?: number };
+/** stretchY: drawn this much taller than wide, standing on the same spot. */
+type Props = { scale: number; stretchY?: number; base: number; brightness?: number };
 
 /** Where the legs end, in scene units from the top of the scene. */
 const LEGS_END = 364;
@@ -21,7 +22,7 @@ const SEATS = [130, 377, 624];
 const LEGS = [90, 492, 894];
 const ARMS = [40, 830];
 
-export const Couch = memo(function Couch({ scale, base, brightness = 1 }: Props) {
+export const Couch = memo(function Couch({ scale, stretchY = 1, base, brightness = 1 }: Props) {
   const c = (hex: string) => dim(hex, brightness);
   return (
     <View
@@ -32,6 +33,9 @@ export const Couch = memo(function Couch({ scale, base, brightness = 1 }: Props)
         bottom: base - (SCENE_H - LEGS_END) * scale,
         width: SCENE_W * scale,
         height: SCENE_H * scale,
+        // Stretch upwards from where the legs stand.
+        transformOrigin: ['50%', LEGS_END * scale, 0],
+        transform: [{ scaleY: stretchY }],
       }}
     >
       <Svg width="100%" height="100%" viewBox={`0 0 ${SCENE_W} ${SCENE_H}`}>

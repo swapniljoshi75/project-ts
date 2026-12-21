@@ -101,7 +101,7 @@ svg.wall-sticker {
 /* ---- Living room in front of the wall (see Room.jsx) ---- */
 .room {
   /* Room geometry, all derived from --room-scale (set from JS). */
-  --floor-h: calc(120px * var(--room-scale) + var(--floor-lift, 0px));
+  --floor-h: calc(120px * var(--room-scale-y, var(--room-scale)) + var(--floor-lift, 0px));
 }
 .room-floor {
   position: absolute;
@@ -132,10 +132,10 @@ svg.wall-sticker {
 .room-scene {
   position: absolute;
   left: calc(-200px * var(--room-scale));
-  bottom: calc(-17px * var(--room-scale) + var(--floor-lift, 0px));
+  bottom: calc(-17px * var(--room-scale-y, var(--room-scale)) + var(--floor-lift, 0px));
   width: 1000px;
   height: 470px;
-  transform: scale(var(--room-scale));
+  transform: scale(var(--room-scale), var(--room-scale-y, var(--room-scale)));
   transform-origin: 0 100%;
 }
 .room-scene > div { position: absolute; }
@@ -185,10 +185,10 @@ svg.wall-sticker {
 .sideboard {
   position: absolute;
   right: 16px;
-  bottom: calc(89px * var(--room-scale) + var(--floor-lift, 0px));
+  bottom: calc(89px * var(--room-scale-y, var(--room-scale)) + var(--floor-lift, 0px));
   width: 420px;
   height: 300px;
-  transform: scale(var(--room-scale));
+  transform: scale(var(--room-scale), var(--room-scale-y, var(--room-scale)));
   transform-origin: 100% 100%;
 }
 /* On wide screens it stands beside the couch, 1080 units into the scene. */
