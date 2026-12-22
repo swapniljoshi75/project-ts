@@ -96,41 +96,6 @@ function Note({ item }) {
   );
 }
 
-const TICKETS = [
-  { label: 'Cinema', color: '#d9675a', x: 0, y: 0, r: -2 },
-  { label: 'Concert', color: '#4f8a83', x: 6, y: 44, r: 2 },
-  { label: 'Museum', color: '#e0a43c', x: 0, y: 88, r: -1 },
-];
-
-function Tickets() {
-  return (
-    <div className="relative h-[124px] w-[136px]">
-      {TICKETS.map((t) => (
-        <div
-          key={t.label}
-          className="wall-ticket absolute flex h-[34px] w-[130px] items-center justify-center"
-          style={{ left: t.x, top: t.y, rotate: `${t.r}deg`, background: t.color }}
-        >
-          <span className="border border-dashed border-white/60 px-3 py-[5px] text-[11px] font-semibold tracking-[0.2em] text-white uppercase">
-            {t.label}
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function Strip({ item }) {
-  return (
-    <div className="wall-shadow flex flex-col gap-[5px] bg-white px-1.5 pt-1.5 pb-[18px]" style={{ width: item.w }}>
-      {item.srcs.map((src) => (
-        <Img key={src} src={src} height={item.w - 26} className="contrast-105 grayscale" />
-      ))}
-      <Extras item={item} />
-    </div>
-  );
-}
-
 /**
  * A die-cut sticker stuck on an item's corner: a pill with a short phrase,
  * or a plain heart.
@@ -160,7 +125,7 @@ function Sticker({ sticker }) {
   );
 }
 
-const VIEWS = { polaroid: Polaroid, print: Print, frame: Frame, quote: Quote, note: Note, tickets: Tickets, strip: Strip };
+const VIEWS = { polaroid: Polaroid, print: Print, frame: Frame, quote: Quote, note: Note };
 
 /** One decorative item pinned to the landing-page wall. */
 export function WallItem({ item }) {

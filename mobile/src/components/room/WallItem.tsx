@@ -11,13 +11,12 @@ import { WALL_PHOTOS } from './wallPhotos';
  */
 export type WallItemData = {
   id: string;
-  type: 'polaroid' | 'print' | 'frame' | 'quote' | 'note' | 'tickets' | 'strip';
+  type: 'polaroid' | 'print' | 'frame' | 'quote' | 'note';
   x: number;
   y: number;
   w: number;
   h?: number;
   src?: string;
-  srcs?: string[];
   caption?: string;
   tape?: number;
   pin?: string;

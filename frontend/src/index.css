@@ -73,12 +73,6 @@ svg.wall-sticker {
   background: radial-gradient(circle at 35% 30%, #ffffff88 0 2px, var(--pin) 3px);
   box-shadow: 1px 3px 3px rgba(0, 0, 0, 0.3);
 }
-/* Ticket stub with punched notches on both ends. */
-.wall-ticket {
-  mask:
-    radial-gradient(circle at 0 50%, transparent 6px, #000 6.5px) left / 51% 100% no-repeat,
-    radial-gradient(circle at 100% 50%, transparent 6px, #000 6.5px) right / 51% 100% no-repeat;
-}
 
 /* ---- Welcome card: a clean white panel floating over the wall ---- */
 .intro-card {
