@@ -230,18 +230,16 @@ function packSideways(items) {
 }
 
 /**
- * When each item first appears on the landing page, in ms. A few photos, at
- * random spots, are already on the wall from the start (no entry in the map);
- * the rest pop on one at a time in a random order (new each visit), all
- * within about two seconds. Shared by the web and the app.
+ * When each item first appears on the landing page, in ms: the photos pop
+ * onto the wall one at a time in a random order (new each visit), all within
+ * about two seconds. Shared by the web and the app.
  */
-export function appearDelays(items, { start = 250, total = 1900, alreadyUp = 0.25, random = Math.random } = {}) {
+export function appearDelays(items, { start = 250, total = 1900, random = Math.random } = {}) {
   const ids = items.map((item) => item.id);
   for (let i = ids.length - 1; i > 0; i -= 1) {
     const j = Math.floor(random() * (i + 1));
     [ids[i], ids[j]] = [ids[j], ids[i]];
   }
-  const popping = ids.slice(Math.round(ids.length * alreadyUp));
-  const step = popping.length > 1 ? total / (popping.length - 1) : 0;
-  return Object.fromEntries(popping.map((id, rank) => [id, Math.round(start + rank * step)]));
+  const step = ids.length > 1 ? total / (ids.length - 1) : 0;
+  return Object.fromEntries(ids.map((id, rank) => [id, Math.round(start + rank * step)]));
 }
