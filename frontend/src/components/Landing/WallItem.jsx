@@ -127,53 +127,15 @@ function Sticker({ sticker }) {
 
 const VIEWS = { polaroid: Polaroid, print: Print, frame: Frame, quote: Quote, note: Note };
 
-/** The finger of the "add a photo" demo (a pointing hand, after Lucide's "pointer" icon). */
-function Finger() {
-  return (
-    <svg className="add-finger" viewBox="0 0 24 24" fill="#fff" stroke="#2b2420" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M22 14a8 8 0 0 1-8 8" />
-      <path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2" />
-      <path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1" />
-      <path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10" />
-      <path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
-    </svg>
-  );
-}
-
-/** The empty spot the demo shows before the photo goes in: dashed outline, a + and a tapping finger. */
-function AddSlot() {
-  return (
-    <div className="add-slot">
-      <span className="add-ripple" />
-      <span className="add-plus">
-        <svg viewBox="0 0 24 24" width="26" height="26" stroke="#fff" strokeWidth="3" strokeLinecap="round" aria-hidden>
-          <path d="M12 5v14M5 12h14" />
-        </svg>
-      </span>
-      <Finger />
-    </div>
-  );
-}
-
-/**
- * One decorative item pinned to the landing-page wall. `demo` plays the
- * "add a photo" demo on it: 'empty' shows an empty slot being tapped,
- * 'fill' brings the photo up into place.
- */
-export function WallItem({ item, demoKey, demo }) {
+/** One decorative item pinned to the landing-page wall. */
+export function WallItem({ item }) {
   const View = VIEWS[item.type];
   return (
-    <div
-      className="absolute origin-top-left"
-      data-wall-key={demoKey}
-      data-photo={item.src ? '' : undefined}
-      style={{ left: item.x, top: item.y, rotate: `${item.rotate}deg`, scale: ITEM_SCALE, zIndex: demo ? 2 : undefined }}
-    >
-      <div className={`relative ${demo === 'empty' ? 'opacity-0' : demo === 'fill' ? 'add-rise' : ''}`}>
+    <div className="absolute origin-top-left" style={{ left: item.x, top: item.y, rotate: `${item.rotate}deg`, scale: ITEM_SCALE }}>
+      <div className="relative">
         <View item={item} />
         <Sticker sticker={item.sticker} />
       </div>
-      {demo === 'empty' && <AddSlot />}
     </div>
   );
 }

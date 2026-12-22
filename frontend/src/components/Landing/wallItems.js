@@ -228,35 +228,3 @@ function packSideways(items) {
     items: placed.map((p) => ({ ...p.item, x: p.left })),
   };
 }
-
-/** Timing of the "tap + to add a photo" demo on the landing wall, in ms. */
-export const ADD_DEMO = { empty: 1900, fill: 900, every: 7000 };
-
-/**
- * Runs the landing wall's "add a photo" demo: every few seconds pick() names
- * a photo that is on screen; it turns into an empty dashed slot with a +,
- * a finger taps it, and the photo rises into place. onChange gets
- * { key, phase: 'empty' | 'fill' } or null. Plain JS so the web and the app
- * share it. Returns a stop function.
- */
-export function startAddDemo(pick, onChange, { first = 1500, timing = ADD_DEMO } = {}) {
-  const timers = new Set();
-  const later = (fn, ms) => {
-    const t = setTimeout(() => (timers.delete(t), fn()), ms);
-    timers.add(t);
-  };
-  const cycle = () => {
-    const key = pick();
-    if (key) {
-      onChange({ key, phase: 'empty' });
-      later(() => onChange({ key, phase: 'fill' }), timing.empty);
-      later(() => onChange(null), timing.empty + timing.fill);
-    }
-    later(cycle, timing.every);
-  };
-  later(cycle, first);
-  return () => {
-    timers.forEach(clearTimeout);
-    onChange(null);
-  };
-}
