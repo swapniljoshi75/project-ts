@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRef, useState } from 'react';
 import { Controller, useForm, type Resolver } from 'react-hook-form';
-import { StyleSheet, View, type TextInputInstance } from 'react-native';
+import { Platform, StyleSheet, View, type TextInputInstance } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Button } from '@/components/common/Button';
 import { FieldMessage } from '@/components/forms/FieldMessage';
@@ -69,7 +69,9 @@ export function ProfileForm({ initial, withUsername, currentUsername, submitLabe
     }
   });
 
-  const step = (index: number) => FadeInDown.delay(60 * index).duration(380);
+  // No entrance animation on Android: layout animations around a TextInput make it
+  // lose focus there (the keyboard opens and closes straight away).
+  const step = (index: number) => (Platform.OS === 'android' ? undefined : FadeInDown.delay(60 * index).duration(380));
 
   return (
     <View style={styles.form}>

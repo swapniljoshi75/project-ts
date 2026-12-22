@@ -29,7 +29,7 @@ export const TextField = forwardRef<TextInputInstance, TextFieldProps>(function 
         style={[
           styles.box,
           { backgroundColor: palette.field, borderColor },
-          focused && !error ? styles.focusRing : null,
+          focused && !error && Platform.OS === 'ios' ? styles.focusRing : null,
           !editable && styles.disabled,
         ]}
       >
