@@ -6,7 +6,7 @@ import { buildWall } from './wallItems';
  * (mobile/src/features/landing/components/LandingScene.tsx), so the web's
  * phone view and the app lay out the room with exactly the same numbers.
  *
- * Wide screens (>= WIDE_SCREEN): 4 rows of photos, card in the corner.
+ * Wide screens (>= WIDE_SCREEN): 3 rows of large photos, card in the corner.
  * Medium screens (web only, TABLET up to WIDE_SCREEN): 5 rows of photos, the card centered.
  * Smaller screens (phones; tablets too in the app) stack everything, with no card:
  *   the logo at the top, 4 rows of photos, then the "Every moment deserves…"
@@ -15,8 +15,8 @@ import { buildWall } from './wallItems';
 export const WIDE_SCREEN = 1024;
 
 export const WALLS = {
-  // The wide wall is one strip of 12 columns, 4 rows.
-  wide: buildWall(4, { columns: 12, small: true }),
+  // The wide wall is one strip of 12 columns, using the first 16 regular photos.
+  wide: buildWall(3, { columns: 12, small: true, photoLimit: 16 }),
   four: buildWall(4),
   five: buildWall(5),
 };
