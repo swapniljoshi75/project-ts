@@ -7,7 +7,8 @@ import { buildWall } from './wallItems';
  * phone view and the app lay out the room with exactly the same numbers.
  *
  * Wide screens (>= WIDE_SCREEN): 3 rows of large photos, card in the corner.
- * Smaller screens (phones, tablets) stack everything, with no card:
+ * Medium screens (web only, TABLET up to WIDE_SCREEN): 5 rows of photos, the card centered.
+ * Smaller screens (phones; tablets too in the app) stack everything, with no card:
  *   the logo at the top, 4 rows of photos, then the "Every moment deserves…"
  *   heading and the main button on the bare wall, the furniture and the floor.
  */
@@ -17,6 +18,7 @@ export const WALLS = {
   // The wide wall is one strip of 12 columns, using the first 16 regular photos.
   wide: buildWall(3, { columns: 12, small: true, photoLimit: 16 }),
   four: buildWall(4),
+  five: buildWall(5),
 };
 
 /** How far the couch back rises above the bottom of the screen, in room-scene units (see Room.jsx). */
@@ -47,15 +49,16 @@ const STACK = {
 
 /** Minimum floor height on smaller screens, in px (room for tabs later). */
 export const FLOOR_MIN = 56;
-/** The mobile app's floor is a little taller. */
-export const APP_LAYOUT = { floorMin: 66 };
+/** The mobile app: a little taller floor, and the stacked layout on tablets too. */
+export const APP_LAYOUT = { floorMin: 66, stackBelow: Infinity };
 
 /**
  * @param {number} w screen width
  * @param {number} h screen height (inside the safe area, in the app)
- * @param {{ floorMin?: number }} [options] floorMin: minimum floor height on smaller screens
+ * @param {{ floorMin?: number, stackBelow?: number }} [options] floorMin: minimum floor height on
+ *   smaller screens; stackBelow: screens narrower than this use the stacked layout
  */
-export function layoutRoom(w, h, { floorMin = FLOOR_MIN } = {}) {
+export function layoutRoom(w, h, { floorMin = FLOOR_MIN, stackBelow = TABLET } = {}) {
   // Furniture grows with the screen, from phone size up to full desktop size.
   const roomScale = Math.min(0.6, h / 1500, Math.max(0.3, w / 2400));
   const bottomGap = Math.max(BOTTOM_GAP, h * 0.035);
@@ -65,6 +68,16 @@ export function layoutRoom(w, h, { floorMin = FLOOR_MIN } = {}) {
     const wall = WALLS.wide;
     const scale = (h - COUCH_TOP * roomScale - bottomGap - pad) / wall.height;
     return finish({ stacked: false, w, wall, scale, pad, roomScale, couchCut: COUCH_CUT.wide, floorLift: 0, floorHeight: 120 * roomScale, cardBottom: 300 * roomScale });
+  }
+
+  if (w >= stackBelow) {
+    // Medium screens: 5 rows of photos above the furniture, the card centered over them.
+    const floorLift = Math.max(0, floorMin - 120 * roomScale);
+    const pad = 20;
+    const wall = WALLS.five;
+    const scale = (h - floorLift - FURNITURE_TOP * roomScale - 10 - pad) / wall.height;
+    const cardBottom = 300 * roomScale + Math.max(0, 66 - 120 * roomScale);
+    return finish({ stacked: false, w, wall, scale, pad, roomScale, couchCut: COUCH_CUT.wide, floorLift, floorHeight: 120 * roomScale + floorLift, cardBottom });
   }
 
   // Stacked: logo, 4 rows of photos, heading and button, furniture, floor.

@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { DesignButton, IntroCard, WallHeading } from './IntroCard';
+import { GoogleButton, IntroCard, WallHeading } from './IntroCard';
 import { Logo } from '../Brand/Logo';
 import { Room } from './Room';
 import { WallItem } from './WallItem';
@@ -101,7 +101,7 @@ export function Landing() {
           </div>
           <div className="absolute inset-x-6 flex flex-col items-center justify-center gap-5 sm:gap-7" style={{ top: fit.headingTop, height: fit.headingHeight }}>
             <WallHeading />
-            <DesignButton />
+            <GoogleButton />
           </div>
         </>
       ) : (
