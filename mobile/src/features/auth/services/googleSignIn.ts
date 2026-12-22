@@ -60,7 +60,7 @@ export async function getGoogleTokens(): Promise<{ idToken: string; accessToken?
     }
     // Development builds name the cause, e.g. DEVELOPER_ERROR (code 10) when the
     // Android OAuth client's package name or SHA-1 doesn't match this build.
-    if (__DEV__) console.warn('Google sign-in failed', error);
+    if (__DEV__) console.warn('Google sign-in failed', error, `(web client id: ${env.googleWebClientId || 'MISSING'})`);
     const code = __DEV__ && isErrorWithCode(error) ? ` (${error.code})` : '';
     throw new AppError('UNKNOWN', `Google sign-in failed. Please try again.${code}`, { cause: error });
   }
