@@ -14,22 +14,24 @@ export function WallSurface({ children, style, vignette = true }: { children?: R
   const palette = usePalette();
   return (
     <View style={[styles.fill, { backgroundColor: palette.wall }, style]}>
-      <Grain />
-      {vignette && <Vignette />}
+      <Grain light={palette.mode === 'light'} />
+      {/* Light mode is a plain white wall, as on the web; the evening wall keeps its shading. */}
+      {vignette && palette.mode !== 'light' && <Vignette />}
       {children}
     </View>
   );
 }
 
 /** The fine paint grain, tiled by hand so it looks the same on every platform. */
-function Grain() {
+function Grain({ light }: { light: boolean }) {
   const [size, setSize] = useState({ width: 0, height: 0 });
   const columns = Math.ceil(size.width / TILE);
   const rows = Math.ceil(size.height / TILE);
   return (
     <View
       pointerEvents="none"
-      style={[StyleSheet.absoluteFill, styles.clip]}
+      // Softer on the white wall, so it reads like the web's fine grain.
+      style={[StyleSheet.absoluteFill, styles.clip, light && { opacity: 0.5 }]}
       onLayout={(event: LayoutChangeEvent) => setSize(event.nativeEvent.layout)}
     >
       {Array.from({ length: rows * columns }, (_, i) => (
