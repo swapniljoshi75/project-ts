@@ -1,5 +1,5 @@
-import { memo } from 'react';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import { memo, useEffect } from 'react';
+import Animated, { FadeInDown, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { Image, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { fonts } from '@/theme';
@@ -149,16 +149,32 @@ const VIEWS = { polaroid: Polaroid, print: Print, frame: Print, quote: Quote, no
 /** Fades the item in as it settles onto the wall, after `delay` ms. */
 const popIn = (delay: number) => FadeInDown.delay(delay).duration(600);
 
-export const WallItem = memo(function WallItem({ item, itemScale, delay }: { item: WallItemData; itemScale: number; delay?: number }) {
+export const WallItem = memo(function WallItem({
+  item,
+  itemScale,
+  delay,
+  hidden = false,
+}: {
+  item: WallItemData;
+  itemScale: number;
+  delay?: number;
+  /** Faded out for a moment while its photo is swapped (the wall shuffle). */
+  hidden?: boolean;
+}) {
+  const shown = useSharedValue(1);
+  useEffect(() => {
+    shown.value = withTiming(hidden ? 0 : 1, { duration: 500 });
+  }, [hidden, shown]);
+  const fade = useAnimatedStyle(() => ({ opacity: shown.value }));
   const View_ = VIEWS[item.type as keyof typeof VIEWS];
   if (!View_) return null;
   return (
-    <View style={{ position: 'absolute', left: item.x, top: item.y, transformOrigin: 'left top', transform: [{ scale: itemScale }] }}>
+    <Animated.View style={[{ position: 'absolute', left: item.x, top: item.y, transformOrigin: 'left top', transform: [{ scale: itemScale }] }, fade]}>
       <Animated.View entering={delay == null ? undefined : popIn(delay)}>
         <View_ item={item} />
         <Sticker sticker={item.sticker} />
       </Animated.View>
-    </View>
+    </Animated.View>
   );
 });
 

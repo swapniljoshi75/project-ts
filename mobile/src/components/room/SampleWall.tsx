@@ -1,8 +1,8 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import Animated, { Easing, cancelAnimation, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 // The same wall layout the web landing page hangs (single source of truth).
-import { ITEM_SCALE, appearDelays } from '../../../../frontend/src/components/Landing/wallItems';
+import { ITEM_SCALE, appearDelays, startWallShuffle } from '../../../../frontend/src/components/Landing/wallItems';
 import { SPLASH_MIN_MS } from '@/constants/app';
 import { WallItem, type WallItemData } from './WallItem';
 
@@ -49,14 +49,28 @@ export function SampleWall({ width, wall, scale, copies, top, dimmed }: Props) {
     [wall, reduceMotion],
   );
 
+  // Then photos keep fading out and back in as other photos, for as long as the page is open.
+  const [shuffle, setShuffle] = useState<{ src: Record<string, string>; hidden: Set<string> } | null>(null);
+  useEffect(() => {
+    setShuffle(null);
+    if (reduceMotion) return undefined;
+    return startWallShuffle(wall.items, setShuffle, { delay: SPLASH_MIN_MS + 3000 });
+  }, [wall, reduceMotion]);
+
   const items = useMemo(
     () =>
       Array.from({ length: copies }, (_, copy) =>
         wall.items.map((item) => (
-          <WallItem key={`${copy}:${item.id}`} item={{ ...item, x: item.x + copy * wall.width }} itemScale={ITEM_SCALE} delay={delays?.[item.id]} />
+          <WallItem
+            key={`${copy}:${item.id}`}
+            item={{ ...item, x: item.x + copy * wall.width, src: shuffle?.src[item.id] ?? item.src }}
+            itemScale={ITEM_SCALE}
+            delay={delays?.[item.id]}
+            hidden={!!shuffle?.hidden.has(item.id)}
+          />
         )),
       ),
-    [copies, wall, delays],
+    [copies, wall, delays, shuffle],
   );
 
   return (

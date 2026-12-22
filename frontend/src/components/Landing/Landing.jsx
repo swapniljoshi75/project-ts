@@ -4,7 +4,7 @@ import { Logo } from '../Brand/Logo';
 import { Room } from './Room';
 import { WallItem } from './WallItem';
 import { layoutRoom } from './roomLayout';
-import { appearDelays } from './wallItems';
+import { appearDelays, startWallShuffle } from './wallItems';
 
 /**
  * Sizes the living room for the screen, fits the sample wall into the space
@@ -63,6 +63,13 @@ export function Landing() {
   const { wall, scale, copies, pad, roomScale, floorLift, cardBottom } = fit;
   // The photos pop onto the wall one by one, in a random order each visit.
   const delays = useMemo(() => appearDelays(wall.items), [wall]);
+  // Then, for as long as the page is open, photos keep fading out and back in as other photos.
+  const [shuffle, setShuffle] = useState(null);
+  useEffect(() => {
+    setShuffle(null);
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+    return startWallShuffle(wall.items, setShuffle, { delay: 3000 });
+  }, [wall]);
 
   // Wide screens tuck the welcome card into the bottom-right corner. Smaller
   // screens stack it instead: logo on top, then the photos, then the heading
@@ -82,7 +89,12 @@ export function Landing() {
         <div className="wall-scroll relative" style={{ '--strip': `${wall.width}px`, width: wall.width * copies, height: wall.height }}>
           {Array.from({ length: copies }, (_, copy) =>
             wall.items.map((item) => (
-              <WallItem key={`${copy}:${item.id}`} item={{ ...item, x: item.x + copy * wall.width }} delay={delays[item.id]} />
+              <WallItem
+                key={`${copy}:${item.id}`}
+                item={{ ...item, x: item.x + copy * wall.width, src: shuffle?.src[item.id] ?? item.src }}
+                delay={delays[item.id]}
+                hidden={shuffle?.hidden.has(item.id)}
+              />
             )),
           )}
         </div>
