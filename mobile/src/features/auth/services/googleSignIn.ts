@@ -28,9 +28,11 @@ function ready(): GoogleModule {
     module.GoogleSignin.configure({
       webClientId: env.googleWebClientId,
       iosClientId: env.googleIosClientId || undefined,
-      // Birthday and gender, when the person has shared them with Google, pre-fill sign-up.
-      // (Sensitive scopes: Google shows an "unverified app" notice until the app passes its review.)
-      scopes: ['profile', 'email', 'https://www.googleapis.com/auth/user.birthday.read', 'https://www.googleapis.com/auth/user.gender.read'],
+      // Name and email only. Birthday and gender (user.birthday.read, user.gender.read)
+      // are sensitive scopes that block sign-in until Google verifies the app, so
+      // people enter them on "About you" instead. The API still accepts an access
+      // token to pre-fill them, for when the app is verified.
+      scopes: ['profile', 'email'],
     });
     configured = true;
   }
@@ -38,9 +40,8 @@ function ready(): GoogleModule {
 }
 
 /**
- * Opens Google's account picker and returns an ID token for the API to verify,
- * plus an access token for reading birthday and gender. Throws
- * SIGN_IN_CANCELLED if the person closes it.
+ * Opens Google's account picker and returns an ID token for the API to verify.
+ * Throws SIGN_IN_CANCELLED if the person closes it.
  */
 export async function getGoogleTokens(): Promise<{ idToken: string; accessToken?: string }> {
   const { GoogleSignin, isSuccessResponse, isErrorWithCode, statusCodes } = ready();
@@ -50,10 +51,7 @@ export async function getGoogleTokens(): Promise<{ idToken: string; accessToken?
     if (!isSuccessResponse(response)) throw new AppError('SIGN_IN_CANCELLED');
     const idToken = response.data.idToken;
     if (!idToken) throw new AppError('INVALID_GOOGLE_TOKEN');
-    const accessToken = await GoogleSignin.getTokens()
-      .then((tokens) => tokens.accessToken)
-      .catch(() => undefined);
-    return { idToken, accessToken };
+    return { idToken };
   } catch (error) {
     if (error instanceof AppError) throw error;
     if (isErrorWithCode(error)) {

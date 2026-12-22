@@ -12,7 +12,7 @@ The Expo (React Native) app for touchstack. It talks to the touchstack API in [`
 2. **Landing page** (signed-out people only): the web landing page rebuilt natively, with
    **Continue with Google** on its card.
 3. **About you** (sign-up step 1): first and last name, date of birth (native picker, 13+) and
-   gender, pre-filled with whatever the Google account shares, all editable.
+   gender. The name comes from the Google account; date of birth and gender are entered here.
 4. **Pick a username** (step 2): Instagram-style (letters, numbers, `_` and `.`, 3–30 characters,
    unique, checked live). Free suggestions from the person's name; the first is filled in, any can
    be picked or edited. Returning people skip both steps.
@@ -78,10 +78,10 @@ Credentials), in one project:
    `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` (and in `GOOGLE_CLIENT_IDS` on the backend). `app.config.js`
    adds the URL scheme iOS needs from it.
 
-4. Enable the **People API** in the same project. The app asks for the `user.birthday.read` and
-   `user.gender.read` scopes to pre-fill sign-up; Google calls these sensitive, so the consent
-   screen shows an "unverified app" notice until the app passes Google's verification (fine for
-   testing with test users).
+4. Google sign-in asks only for name and email (`profile`, `email`), which need no Google
+   verification. Birthday and gender are typed on "About you". (The backend can still pre-fill
+   them from the People API if the app later asks for the sensitive `user.birthday.read` and
+   `user.gender.read` scopes, once Google has verified the app.)
 
 Then rebuild the app (`npx expo run:android`).
 
@@ -132,7 +132,7 @@ mobile/
 └─ src/
    ├─ app/                         # Expo Router screens + route guards (_layout.tsx)
    │  ├─ index.tsx                 # landing page (with Continue with Google)
-   │  ├─ about-you.tsx             # sign-up step 1: name, DOB, gender (pre-filled from Google)
+   │  ├─ about-you.tsx             # sign-up step 1: name, DOB, gender (name from Google)
    │  ├─ choose-username.tsx       # sign-up step 2: username + suggestions
    │  └─ home.tsx                  # the wall page (empty), log out
    ├─ features/
