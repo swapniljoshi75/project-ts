@@ -63,12 +63,10 @@ export function AnimatedSplash({ ready, holdForMinimum, onFinish }: Props) {
     opacity: 1 - mark.value,
     transform: [{ scale: 1 - 0.08 * mark.value }],
   }));
-  const wordStyle = useAnimatedStyle(() => ({
-    opacity: Math.min(1, settle.value * 3),
-    transform: [{ translateY: 10 * (1 - settle.value) }],
-  }));
-  // A white sheet over the wordmark slides off to the right: the name is "written" in.
-  const coverStyle = useAnimatedStyle(() => ({ transform: [{ translateX: write.value * (logoWidth + 40) }] }));
+  const wordStyle = useAnimatedStyle(() => ({ transform: [{ translateY: 10 * (1 - settle.value) }] }));
+  // The wordmark is "written" in: a clipping box grows from the left edge to its full width.
+  // Nothing shows until the wordmark has been measured, so it never flashes in whole first.
+  const clipStyle = useAnimatedStyle(() => ({ width: write.value * logoWidth }));
   const extrasStyle = useAnimatedStyle(() => ({ opacity: Math.max(0, (settle.value - 0.7) / 0.3) }));
 
   return (
@@ -79,9 +77,14 @@ export function AnimatedSplash({ ready, holdForMinimum, onFinish }: Props) {
             <Animated.Image source={MARK} style={[{ width: MARK_SIZE, height: MARK_SIZE }, markStyle]} resizeMode="contain" />
           </View>
           <View style={styles.center}>
-            <Animated.View style={[styles.word, wordStyle]} onLayout={(e) => setLogoWidth(e.nativeEvent.layout.width)}>
+            {/* Invisible copy, only to measure the wordmark. */}
+            <View style={[styles.word, styles.measure]} onLayout={(e) => setLogoWidth(e.nativeEvent.layout.width)} pointerEvents="none">
               <Logo size={64} tagline={false} />
-              <Animated.View style={[styles.cover, { backgroundColor: whitePalette.page }, coverStyle]} />
+            </View>
+            <Animated.View style={[styles.clip, { width: logoWidth }, wordStyle]}>
+              <Animated.View style={[styles.clipBox, clipStyle]}>
+                <View style={[styles.word, { width: logoWidth || undefined }]}>{logoWidth > 0 && <Logo size={64} tagline={false} />}</View>
+              </Animated.View>
             </Animated.View>
             <Animated.View style={extrasStyle}>
               <Text style={[styles.tagline, { color: whitePalette.ink }]}>{APP_TAGLINE.toUpperCase()}</Text>
@@ -100,8 +103,10 @@ const styles = StyleSheet.create({
   layer: { zIndex: 50 },
   fill: { flex: 1 },
   center: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
-  word: { overflow: 'hidden', paddingHorizontal: 12, paddingVertical: 14 },
-  cover: { position: 'absolute', top: 0, bottom: 0, left: -20, right: -20 },
+  word: { paddingHorizontal: 12, paddingVertical: 14 },
+  measure: { position: 'absolute', opacity: 0 },
+  clip: { alignItems: 'flex-start' },
+  clipBox: { overflow: 'hidden' },
   tagline: { fontFamily: fonts.sansSemiBold, fontSize: 13, letterSpacing: 5.4, paddingLeft: 5, marginTop: 8 },
   dots: { marginTop: 40, alignItems: 'center' },
 });
