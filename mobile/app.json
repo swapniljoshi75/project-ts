@@ -39,7 +39,36 @@
         }
       ],
       "expo-secure-store",
-      "@react-native-community/datetimepicker",
+      [
+        "@react-native-community/datetimepicker",
+        {
+          "android": {
+            "datePicker": {
+              "colorAccent": {
+                "light": "#e4502a"
+              },
+              "colorControlActivated": {
+                "light": "#e4502a"
+              },
+              "colorControlHighlight": {
+                "light": "#fbe1d8"
+              },
+              "textColorPrimary": {
+                "light": "#2b2420"
+              },
+              "textColorSecondary": {
+                "light": "#6b5f55"
+              },
+              "windowBackground": {
+                "light": "#ffffff"
+              },
+              "selectableItemBackgroundBorderless": {
+                "light": "#fbe1d8"
+              }
+            }
+          }
+        }
+      ],
       "@react-native-google-signin/google-signin"
     ],
     "experiments": {
