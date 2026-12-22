@@ -1,4 +1,6 @@
-import { memo } from 'react';
+import { memo, useEffect } from 'react';
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { AddSlot } from './AddSlot';
 import { Image, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { fonts } from '@/theme';
@@ -145,15 +147,32 @@ function Sticker({ sticker }: { sticker: WallItemData['sticker'] }) {
 
 const VIEWS = { polaroid: Polaroid, print: Print, frame: Print, quote: Quote, note: Note } as const;
 
-export const WallItem = memo(function WallItem({ item, itemScale }: { item: WallItemData; itemScale: number }) {
+const RISE = Easing.bezier(0.22, 1, 0.36, 1);
+
+/**
+ * One item on the landing wall. `demo` plays the "add a photo" demo on it:
+ * 'empty' shows an empty slot being tapped, 'fill' brings the photo up into place.
+ */
+export const WallItem = memo(function WallItem({ item, itemScale, demo }: { item: WallItemData; itemScale: number; demo?: 'empty' | 'fill' }) {
+  const rise = useSharedValue(1);
+  useEffect(() => {
+    if (demo === 'empty') rise.value = 0;
+    else if (demo === 'fill') rise.value = withTiming(1, { duration: 900, easing: RISE });
+    else rise.value = 1;
+  }, [demo, rise]);
+  const riseStyle = useAnimatedStyle(() => ({
+    opacity: rise.value,
+    transform: [{ translateY: 70 * (1 - rise.value) }, { scale: 1 + 0.05 * (1 - rise.value) }],
+  }));
   const View_ = VIEWS[item.type as keyof typeof VIEWS];
   if (!View_) return null;
   return (
-    <View style={{ position: 'absolute', left: item.x, top: item.y, transformOrigin: 'left top', transform: [{ scale: itemScale }] }}>
-      <View>
+    <View style={{ position: 'absolute', left: item.x, top: item.y, transformOrigin: 'left top', transform: [{ scale: itemScale }], zIndex: demo ? 2 : undefined }}>
+      <Animated.View style={riseStyle}>
         <View_ item={item} />
         <Sticker sticker={item.sticker} />
-      </View>
+      </Animated.View>
+      {demo === 'empty' && <AddSlot />}
     </View>
   );
 });

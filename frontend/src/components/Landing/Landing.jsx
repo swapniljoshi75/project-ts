@@ -4,6 +4,7 @@ import { Logo } from '../Brand/Logo';
 import { Room } from './Room';
 import { WallItem } from './WallItem';
 import { layoutRoom } from './roomLayout';
+import { startAddDemo } from './wallItems';
 
 /**
  * Sizes the living room for the screen, fits the sample wall into the space
@@ -55,11 +56,35 @@ function useLamp() {
   return [on, () => setOn((value) => !value)];
 }
 
+/**
+ * The "tap + to add a photo" demo: every few seconds a photo that is well
+ * inside the screen becomes an empty slot, gets tapped, and rises back in.
+ */
+function useAddDemo(mainRef, wall) {
+  const [demo, setDemo] = useState(null);
+  useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const pick = () => {
+      const main = mainRef.current;
+      if (!main) return null;
+      const box = main.getBoundingClientRect();
+      const inView = [...main.querySelectorAll('[data-wall-key][data-photo]')].filter((el) => {
+        const r = el.getBoundingClientRect();
+        return r.left > box.left + box.width * 0.12 && r.right < box.left + box.width * 0.78 && r.top > box.top && r.bottom < box.bottom;
+      });
+      return inView.length ? inView[Math.floor(Math.random() * inView.length)].dataset.wallKey : null;
+    };
+    return startAddDemo(pick, setDemo);
+  }, [mainRef, wall]);
+  return demo;
+}
+
 export function Landing() {
   const mainRef = useRef(null);
   const [lampOn, toggleLamp] = useLamp();
   const fit = useWallFit(mainRef);
   const { wall, scale, copies, pad, roomScale, floorLift, cardBottom } = fit;
+  const demo = useAddDemo(mainRef, wall);
 
   // Wide screens tuck the welcome card into the bottom-right corner. Smaller
   // screens stack it instead: logo on top, then the photos, then the heading
@@ -79,7 +104,12 @@ export function Landing() {
         <div className="wall-scroll relative" style={{ '--strip': `${wall.width}px`, width: wall.width * copies, height: wall.height }}>
           {Array.from({ length: copies }, (_, copy) =>
             wall.items.map((item) => (
-              <WallItem key={`${copy}:${item.id}`} item={{ ...item, x: item.x + copy * wall.width }} />
+              <WallItem
+                key={`${copy}:${item.id}`}
+                demoKey={`${copy}:${item.id}`}
+                demo={demo?.key === `${copy}:${item.id}` ? demo.phase : undefined}
+                item={{ ...item, x: item.x + copy * wall.width }}
+              />
             )),
           )}
         </div>

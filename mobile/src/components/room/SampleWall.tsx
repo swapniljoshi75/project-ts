@@ -1,8 +1,9 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import Animated, { Easing, cancelAnimation, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 // The same wall layout the web landing page hangs (single source of truth).
-import { ITEM_SCALE } from '../../../../frontend/src/components/Landing/wallItems';
+import { ITEM_SCALE, startAddDemo } from '../../../../frontend/src/components/Landing/wallItems';
+import { SPLASH_MIN_MS } from '@/constants/app';
 import { WallItem, type WallItemData } from './WallItem';
 
 export type Wall = { width: number; height: number; items: WallItemData[] };
@@ -41,12 +42,40 @@ export function SampleWall({ width, wall, scale, copies, top, dimmed }: Props) {
 
   const stripStyle = useAnimatedStyle(() => ({ transform: [{ translateX: -offset.value * wall.width * scale }] }));
 
+  // The "tap + to add a photo" demo: every few seconds a photo well inside the
+  // screen becomes an empty slot, gets tapped, and rises back in.
+  const [demo, setDemo] = useState<{ key: string; phase: 'empty' | 'fill' } | null>(null);
+  useEffect(() => {
+    if (reduceMotion) return undefined;
+    const pick = () => {
+      const shift = offset.value * wall.width;
+      const spots: string[] = [];
+      for (let copy = 0; copy < copies; copy += 1) {
+        for (const item of wall.items) {
+          if (!item.src) continue;
+          const centre = (item.x + copy * wall.width - shift + (item.w * ITEM_SCALE) / 2) * scale;
+          if (centre > width * 0.22 && centre < width * 0.72) spots.push(`${copy}:${item.id}`);
+        }
+      }
+      return spots.length ? spots[Math.floor(Math.random() * spots.length)] : null;
+    };
+    // The landing page mounts under the splash, so the first demo waits for it.
+    return startAddDemo(pick, setDemo, { first: SPLASH_MIN_MS + 1500 });
+  }, [wall, copies, scale, width, offset, reduceMotion]);
+
   const items = useMemo(
     () =>
       Array.from({ length: copies }, (_, copy) =>
-        wall.items.map((item) => <WallItem key={`${copy}:${item.id}`} item={{ ...item, x: item.x + copy * wall.width }} itemScale={ITEM_SCALE} />),
+        wall.items.map((item) => (
+          <WallItem
+            key={`${copy}:${item.id}`}
+            item={{ ...item, x: item.x + copy * wall.width }}
+            itemScale={ITEM_SCALE}
+            demo={demo?.key === `${copy}:${item.id}` ? demo.phase : undefined}
+          />
+        )),
       ),
-    [copies, wall],
+    [copies, wall, demo],
   );
 
   return (
