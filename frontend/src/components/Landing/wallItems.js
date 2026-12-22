@@ -157,15 +157,8 @@ const BIG_ROWS = [0, 2, 1, 4, 3];
  * repeats this strip and slides it sideways for an endless horizontal scroll.
  */
 export function buildWall(rows, { columns = Infinity, small = false, photoLimit = PHOTOS.length } = {}) {
-  // Regular photos past photoLimit, then any quote cards the quote columns
-  // don't use, join the small pool, so small columns are always full.
-  const quoteColumns = Math.floor((Math.min(columns, 99) + 1) / 3);
-  const pools = {
-    photo: PHOTOS.slice(0, photoLimit),
-    big: [...BIG_PHOTOS],
-    quote: [...QUOTES],
-    small: [...SMALL_PHOTOS, ...PHOTOS.slice(photoLimit), ...QUOTES.slice(quoteColumns)],
-  };
+  // Regular photos past photoLimit join the small pool, so no photo goes unused.
+  const pools = { photo: PHOTOS.slice(0, photoLimit), big: [...BIG_PHOTOS], quote: [...QUOTES], small: [...SMALL_PHOTOS, ...PHOTOS.slice(photoLimit)] };
   const smallColumns = Math.floor(columns / 3);
   const fitted = [];
   for (let c = 0; c < columns; c++) {
