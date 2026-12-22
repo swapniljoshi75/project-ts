@@ -37,7 +37,10 @@
           "resizeMode": "contain",
           "backgroundColor": "#ebe3d6"
         }
-      ]
+      ],
+      "expo-secure-store",
+      "@react-native-community/datetimepicker",
+      "@react-native-google-signin/google-signin"
     ],
     "experiments": {
       "typedRoutes": true

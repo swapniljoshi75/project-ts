@@ -2,6 +2,7 @@ import { StyleSheet, Text, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { WandSparkles } from "lucide-react-native";
 import { Logo } from "@/components/brand/Logo";
+import { router } from "expo-router";
 import { Button } from "@/components/common/Button";
 import { Card } from "@/components/common/Card";
 import { brand, fonts, usePalette } from "@/theme";
@@ -38,13 +39,13 @@ export function IntroCard({ wide }: Props) {
               </Text>
             ) : null}
             <View style={[styles.cta, wide && styles.ctaWide]}>
-              {/* Not wired up yet, as on the web: the next flow will be built when asked for. */}
+              {/* Starts sign-up: Google sign-in, then the profile. */}
               <Button
                 label="Design Your Own Wall"
                 icon={WandSparkles}
-                disabled
-                dimWhenDisabled={false}
+                onPress={() => router.push('/sign-in')}
                 fullWidth={false}
+                accessibilityHint="Sign in with Google to start your wall"
                 testID="landing-get-started"
               />
             </View>
