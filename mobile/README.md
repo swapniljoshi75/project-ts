@@ -98,9 +98,9 @@ eas login
 cd mobile
 eas init                                   # links the app to an Expo project (adds its id to app.json)
 
-# .env is not uploaded to EAS, so give the build its public settings:
-eas env:create --environment development --visibility plaintext --name EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID --value <web client id>
-eas env:create --environment development --visibility plaintext --name EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID --value <ios client id>
+# The Google Web client ID is set in eas.json (it is public). .env is not uploaded to EAS,
+# so add the iOS client ID there too, or as an EAS variable, once you build for iOS:
+#   eas env:create --environment development --visibility plaintext --name EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID --value <ios client id>
 
 eas build --profile development --platform android
 ```
