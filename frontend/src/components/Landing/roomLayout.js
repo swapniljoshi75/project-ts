@@ -15,8 +15,8 @@ import { buildWall } from './wallItems';
 export const WIDE_SCREEN = 1024;
 
 export const WALLS = {
-  // The wide wall is one strip of 12 columns, using the first 16 regular photos.
-  wide: buildWall(3, { columns: 12, small: true, photoLimit: 16 }),
+  // Both walls hold the same 24 items (see wallItems.js).
+  wide: buildWall(3),
   four: buildWall(4),
 };
 

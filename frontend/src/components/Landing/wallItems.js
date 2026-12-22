@@ -2,10 +2,11 @@
  * Sample items hung on the landing-page wall. Purely decorative: they show new
  * visitors what a wall can hold (photos, polaroids, quotes, notes, stickers).
  *
- * Items are laid out as a staggered masonry of columns with a set number of
- * items each (3 on wide screens, 5 on smaller ones). Every third column holds
- * one quote card, and the column before it holds one bigger photo. The wall is
- * ROW_HEIGHT tall per row and scaled to fit the space above the furniture.
+ * Every screen shows the same 24 items: 6 columns of 4 on phones and tablets,
+ * 8 columns of 3 on wide screens. On the 4-row wall every third column holds
+ * one quote card and the column before it one bigger photo; the 3-row wall is
+ * arranged by hand (WIDE_COLUMNS). The wall is ROW_HEIGHT tall per row and
+ * scaled to fit the space above the furniture.
  * Image credits: public/wall/CREDITS.md.
  */
 
@@ -61,34 +62,12 @@ const PHOTOS = [
 const BIG_PHOTOS = [
   { type: 'print', src: photo('hiking-friends'), w: 270, h: 200, tape: 4, sticker: { kind: 'pill', text: 'good vibes', color: '#e0a43c', tilt: 6 } },
   { type: 'frame', src: photo('family-sea'), w: 260, h: 190, finish: 'white', sticker: { kind: 'pill', text: 'forever ♡', color: '#e46a8a', corner: 'tr', tilt: 6 } },
-  { type: 'frame', src: photo('friends-laughing'), w: 260, h: 195, finish: 'white' },
-  { type: 'print', src: photo('dinner-toast'), w: 260, h: 185, tape: 5, sticker: { kind: 'heart', color: '#e4502a', corner: 'tr', tilt: -8 } },
 ];
 
-/**
- * Smaller photos for the columns that hold one extra item on wide screens
- * (see buildWall's `small`).
- */
-const SMALL_PHOTOS = [
-  { type: 'print', src: photo('friends-jump'), w: 140, h: 100, tape: 2 },
-  { type: 'print', src: photo('coffee-laugh'), w: 125, h: 125, pin: '#c9584f', dy: 30 },
-  { type: 'print', src: photo('mother-son-beach'), w: 140, h: 100, tape: 4 },
-
-  { type: 'frame', src: photo('hat-smile'), w: 126, h: 140, finish: 'white' },
-  { type: 'polaroid', src: photo('bike-ride'), w: 170, h: 125, caption: 'sundays', tape: 1 },
-  { type: 'print', src: photo('dad-kids'), w: 140, h: 100, tape: 6 },
-
-  { type: 'frame', src: photo('together'), w: 120, h: 125, finish: 'white' },
-  { type: 'print', src: photo('lazy-sunday'), w: 140, h: 100, pin: '#c9584f' },
-  { type: 'frame', src: photo('city-wander'), w: 155, h: 155, finish: 'white' },
-];
-
-/** Quote cards and handwritten notes: one in every third column. */
+/** Quote cards and handwritten notes: one in every third column of the 4-row wall. */
 const QUOTES = [
   { type: 'quote', w: 140, h: 170, finish: 'white', lines: ['Collect', 'moments,'], emphasis: 'not things.', byline: 'Life note', size: 18 },
   { type: 'note', w: 140, h: 150, bg: '#fbe0d7', size: 26, tape: 5, text: ['enjoy the', 'little things ♡'] },
-  { type: 'note', w: 140, h: 150, bg: '#f7eedb', size: 26, tape: 3, text: ['the best is', 'yet to come'] },
-  { type: 'quote', w: 140, h: 170, finish: 'white', lines: ['Life is a', 'beautiful'], emphasis: 'journey.', size: 19 },
 ];
 
 /** Natural (unscaled) size of an item, matching how WallItem draws it. */
@@ -147,38 +126,48 @@ function layoutColumn(column, x0, width, key, wallHeight) {
 const QUOTE_ROWS = [1, 2, 0, 3, 4];
 const BIG_ROWS = [0, 2, 1, 4, 3];
 
+const nameOf = (item) => item.src?.split('/').pop().replace('.jpg', '');
+const BY_NAME = Object.fromEntries([...PHOTOS, ...BIG_PHOTOS].map((item) => [nameOf(item), item]));
+const [COLLECT, ENJOY] = QUOTES;
+
+/** The same 24 items for wide screens, as 8 columns of 3. */
+const WIDE_COLUMNS = [
+  ['hiking-friends', 'wedding-rings', 'smile-denim'],
+  ['friends-sunset', COLLECT, 'mom-kids-sofa'],
+  ['family-sunset', 'couple-sunset', 'little-photographer'],
+  ['holding-hands', 'sleeping-baby', 'kids-forest'],
+  ['old-friends', 'family-sea', 'big-win'],
+  ['heart-hands', ENJOY, 'little-champ'],
+  ['art-day', 'hiker-lake', 'graduation'],
+  ['baby-first-bite', 'golden-hour', 'sunny-smile'],
+].map((col) => col.map((item) => (typeof item === 'string' ? BY_NAME[item] : item)));
+
 /**
- * Builds one strip of the wall with `rows` items in every column, side by
- * side. Every third column holds one quote card, the column before it holds
- * one bigger photo, and the rest are regular photos. It uses as many columns as
- * the photos can fill completely, or `columns` columns. With `small`, the
- * regular columns between them hold the smaller photos instead, shared
- * evenly. `photoLimit` keeps the wall to the first that-many regular photos. The landing page
- * repeats this strip and slides it sideways for an endless horizontal scroll.
+ * Builds one strip of the wall with `rows` items in every column: the
+ * hand-arranged WIDE_COLUMNS for 3 rows, otherwise columns filled in order
+ * (every third column holds one quote card, the column before it one bigger
+ * photo, the rest regular photos). The landing page repeats this strip and
+ * slides it sideways for an endless horizontal scroll.
  */
-export function buildWall(rows, { columns = Infinity, small = false, photoLimit = PHOTOS.length } = {}) {
-  // Regular photos past photoLimit join the small pool, so no photo goes unused.
-  const pools = { photo: PHOTOS.slice(0, photoLimit), big: [...BIG_PHOTOS], quote: [...QUOTES], small: [...SMALL_PHOTOS, ...PHOTOS.slice(photoLimit)] };
-  const smallColumns = Math.floor(columns / 3);
+export function buildWall(rows) {
+  const fitted = rows === 3 ? WIDE_COLUMNS.map((col, key) => ({ col, key })) : fillColumns(rows);
+  const height = rows * ROW_HEIGHT;
+  const items = fitted.flatMap(({ col, key }, c) => {
+    const x0 = fitted.slice(0, c).reduce((sum, f) => sum + columnWidth(f.col), 0);
+    return layoutColumn(col, x0, columnWidth(col), key, height);
+  });
+  return { ...packSideways(items), height };
+}
+
+function fillColumns(rows) {
+  const pools = { photo: [...PHOTOS], big: [...BIG_PHOTOS], quote: [...QUOTES] };
   const fitted = [];
-  for (let c = 0; c < columns; c++) {
+  for (let c = 0; ; c++) {
     const kind = ['big', 'quote', 'photo'][c % 3];
-    if (kind === 'photo' && small) {
-      // Share the small photos evenly between the remaining small columns.
-      const left = smallColumns - fitted.filter((f) => f.small).length;
-      // Every small column gets a full set of `rows` items, so none leaves a gap.
-      const take = Math.min(rows, Math.ceil(pools.small.length / Math.max(1, left)));
-      if (!take) break;
-      fitted.push({ col: pools.small.splice(0, take).map((item) => ({ ...item, small: true })), key: c, small: true });
-      continue;
-    }
     const special = kind === 'photo' ? 0 : 1;
     if (special && !pools[kind].length) break;
-    // With a column limit, a column takes whatever regular photos are left
-    // rather than stopping the wall short.
     const need = rows - special;
-    if (pools.photo.length < need && columns === Infinity) break;
-    if (!pools.photo.length && !special) break;
+    if (pools.photo.length < need) break;
     const col = pools.photo.splice(0, need);
     if (special) {
       const at = (kind === 'big' ? BIG_ROWS : QUOTE_ROWS)[Math.floor(c / 3) % 5] % (col.length + 1);
@@ -189,13 +178,7 @@ export function buildWall(rows, { columns = Infinity, small = false, photoLimit 
   // End on a regular column so the strip's last column never sits next to its
   // first (big) column with no regular column between them when it repeats.
   while (fitted.length > 1 && fitted.length % 3 !== 0) fitted.pop();
-
-  const height = rows * ROW_HEIGHT;
-  const items = fitted.flatMap(({ col, key }, c) => {
-    const x0 = fitted.slice(0, c).reduce((sum, f) => sum + columnWidth(f.col), 0);
-    return layoutColumn(col, x0, columnWidth(col), key, height);
-  });
-  return { ...packSideways(items), height };
+  return fitted;
 }
 
 /** The space kept between an item and its neighbour to the left. */
