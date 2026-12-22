@@ -15,7 +15,7 @@
         "simulator": false
       },
       "env": {
-        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "838744154094-h5at2kf1ndfvies7r2mdrklfi8c1dou0.apps.googleusercontent.com"
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "838744154094-3pgga3u483rgri742jd03jvof134l4ja.apps.googleusercontent.com"
       }
     },
     "preview": {
@@ -25,14 +25,14 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "838744154094-h5at2kf1ndfvies7r2mdrklfi8c1dou0.apps.googleusercontent.com"
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "838744154094-3pgga3u483rgri742jd03jvof134l4ja.apps.googleusercontent.com"
       }
     },
     "production": {
       "environment": "production",
       "autoIncrement": true,
       "env": {
-        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "838744154094-h5at2kf1ndfvies7r2mdrklfi8c1dou0.apps.googleusercontent.com"
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "838744154094-3pgga3u483rgri742jd03jvof134l4ja.apps.googleusercontent.com"
       }
     }
   },
