@@ -45,11 +45,9 @@ export default function AboutYouScreen() {
       />
 
       <View style={styles.switch}>
-        <Text style={[styles.switchText, { color: palette.inkMuted }]}>
-          Signed in as {user?.email ?? 'your Google account'}.{' '}
-          <Text style={[styles.link, { color: palette.inkSoft }]} onPress={() => signOut()} accessibilityRole="link">
-            Use another account
-          </Text>
+        <Text style={[styles.switchText, { color: palette.inkMuted }]}>Signed in as {user?.email ?? 'your Google account'}</Text>
+        <Text style={[styles.switchText, styles.link, { color: palette.inkSoft }]} onPress={() => signOut()} accessibilityRole="link">
+          Use another account
         </Text>
       </View>
     </Screen>
@@ -65,7 +63,7 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   body: { fontFamily: fonts.sans, fontSize: 15, lineHeight: 22, marginTop: 8 },
-  switch: { marginTop: 26, alignItems: 'center' },
+  switch: { marginTop: 18, alignItems: 'center', gap: 4 },
   switchText: {
     fontFamily: fonts.sans,
     fontSize: 13,

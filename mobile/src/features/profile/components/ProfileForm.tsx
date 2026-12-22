@@ -169,8 +169,9 @@ export function ProfileForm({ initial, withUsername, currentUsername, submitLabe
 }
 
 const styles = StyleSheet.create({
-  form: { gap: 22 },
+  // Fills the screen, so the button sits at the bottom of the page.
+  form: { flexGrow: 1, gap: 22 },
   row: { flexDirection: 'row', gap: 12 },
   half: { flex: 1 },
-  actions: { gap: 12, marginTop: 6 },
+  actions: { gap: 12, marginTop: 'auto', paddingTop: 12 },
 });
