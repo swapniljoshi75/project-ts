@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Image, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { fonts } from '@/theme';
@@ -145,15 +146,18 @@ function Sticker({ sticker }: { sticker: WallItemData['sticker'] }) {
 
 const VIEWS = { polaroid: Polaroid, print: Print, frame: Print, quote: Quote, note: Note } as const;
 
-export const WallItem = memo(function WallItem({ item, itemScale }: { item: WallItemData; itemScale: number }) {
+/** Fades the item in as it settles onto the wall, after `delay` ms. */
+const popIn = (delay: number) => FadeInDown.delay(delay).duration(600);
+
+export const WallItem = memo(function WallItem({ item, itemScale, delay }: { item: WallItemData; itemScale: number; delay?: number }) {
   const View_ = VIEWS[item.type as keyof typeof VIEWS];
   if (!View_) return null;
   return (
     <View style={{ position: 'absolute', left: item.x, top: item.y, transformOrigin: 'left top', transform: [{ scale: itemScale }] }}>
-      <View>
+      <Animated.View entering={delay == null ? undefined : popIn(delay)}>
         <View_ item={item} />
         <Sticker sticker={item.sticker} />
-      </View>
+      </Animated.View>
     </View>
   );
 });
