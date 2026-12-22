@@ -85,6 +85,45 @@ Credentials), in one project:
 
 Then rebuild the app (`npx expo run:android`).
 
+## Development build with EAS (real devices)
+
+Google sign-in is a native module, so it does not run in Expo Go. Install a development build of
+touchstack on the phone once; after that `npx expo start` and fast refresh work as in Expo Go.
+
+One-time setup (an Expo account is free):
+
+```bash
+npm install -g eas-cli
+eas login
+cd mobile
+eas init                                   # links the app to an Expo project (adds its id to app.json)
+
+# .env is not uploaded to EAS, so give the build its public settings:
+eas env:create --environment development --visibility plaintext --name EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID --value <web client id>
+eas env:create --environment development --visibility plaintext --name EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID --value <ios client id>
+
+eas build --profile development --platform android
+```
+
+The first build asks to generate an Android keystore: say yes. Then add that key's SHA-1 to Google:
+`eas credentials -p android` > development > shows **SHA1 Fingerprint**. In the Google Cloud console
+create an **Android** OAuth client with package `com.touchstack.app` and that SHA-1 (keep the one for
+your local debug key too if you have it). Without this, Google sign-in fails with `DEVELOPER_ERROR`.
+
+When the build finishes, open its link (or scan the QR code) on the phone and install the APK.
+
+Every day:
+
+```bash
+cd backend && npm run dev
+cd mobile && npx expo start               # open touchstack on the phone, pick this server / scan the QR
+```
+
+The phone must reach both the Mac's Metro server and the API, so keep it on the same Wi-Fi and set
+`EXPO_PUBLIC_API_URL=http://<mac ip>:4000` in `mobile/.env`. JavaScript changes arrive instantly.
+Rebuild (`eas build --profile development --platform android`) only after native changes: a new
+native package, `app.json`/`app.config.js` changes, or new Google client IDs.
+
 ## Structure
 
 ```
