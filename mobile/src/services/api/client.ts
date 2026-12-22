@@ -15,12 +15,16 @@ const TIMEOUT_MS = 15_000;
 /** Sends a JSON request to the touchstack API and turns its errors into AppErrors. */
 export async function apiRequest<T>(path: string, { method = 'GET', body, query, token, signal }: RequestOptions = {}): Promise<T> {
   const url = `${env.apiUrl}/v1${path}${query ? `?${new URLSearchParams(query).toString()}` : ''}`;
-  const timeout = AbortSignal.timeout(TIMEOUT_MS);
+  // A plain AbortController and timer: AbortSignal.timeout/any aren't available in every React Native runtime.
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  const onAbort = () => controller.abort();
+  signal?.addEventListener('abort', onAbort);
   let response: Response;
   try {
     response = await fetch(url, {
       method,
-      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+      signal: controller.signal,
       headers: {
         Accept: 'application/json',
         ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
@@ -31,6 +35,9 @@ export async function apiRequest<T>(path: string, { method = 'GET', body, query,
   } catch (error) {
     if (signal?.aborted) throw error;
     throw new AppError('NETWORK', undefined, { cause: error });
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', onAbort);
   }
   if (response.status === 204) return undefined as T;
   const data = (await response.json().catch(() => null)) as { error?: { code?: string; message?: string; fields?: Record<string, string> } } | null;
