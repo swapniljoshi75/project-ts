@@ -62,3 +62,8 @@ All images are free photos from [Unsplash](https://unsplash.com), used under the
 | together.jpg | photo-1555817128-342e1c8b3101 |
 | hat-smile.jpg | photo-1539571696357-5a69c17a67c6 |
 | city-wander.jpg | photo-1488161628813-04466f872be2 |
+
+## Original quote art
+
+Drawn for touchstack (no outside source): `poster-enjoy-every-moment.jpg`, `poster-be-kind.jpg`,
+`hex-dream-big.png`, `hex-good-things.png` (hexagon plaques with a transparent background).

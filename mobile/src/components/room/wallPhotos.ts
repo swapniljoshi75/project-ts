@@ -57,4 +57,9 @@ export const WALL_PHOTOS: Record<string, number> = {
   'together': require('../../../../frontend/public/wall/together.jpg'),
   'wedding-day': require('../../../../frontend/public/wall/wedding-day.jpg'),
   'wedding-rings': require('../../../../frontend/public/wall/wedding-rings.jpg'),
+  // Original quote art made for touchstack (see CREDITS.md).
+  'hex-dream-big': require('../../../../frontend/public/wall/hex-dream-big.png'),
+  'hex-good-things': require('../../../../frontend/public/wall/hex-good-things.png'),
+  'poster-be-kind': require('../../../../frontend/public/wall/poster-be-kind.jpg'),
+  'poster-enjoy-every-moment': require('../../../../frontend/public/wall/poster-enjoy-every-moment.jpg'),
 };
