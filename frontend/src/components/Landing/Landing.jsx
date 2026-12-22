@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { IntroCard } from './IntroCard';
+import { DesignButton, IntroCard, WallHeading } from './IntroCard';
+import { Logo } from '../Brand/Logo';
 import { Room } from './Room';
 import { WallItem } from './WallItem';
 import { layoutRoom } from './roomLayout';
@@ -16,11 +17,7 @@ function useWallFit(ref) {
     if (!el) return undefined;
     const update = () => {
       const next = layoutRoom(el.clientWidth, el.clientHeight);
-      setFit((prev) =>
-        prev.wall === next.wall && prev.scale === next.scale && prev.copies === next.copies && prev.pad === next.pad && prev.roomScale === next.roomScale && prev.floorLift === next.floorLift && prev.cardBottom === next.cardBottom
-          ? prev
-          : next,
-      );
+      setFit((prev) => (Object.keys(next).every((key) => prev[key] === next[key]) ? prev : next));
     };
     update();
     const observer = new ResizeObserver(update);
@@ -61,15 +58,17 @@ function useLamp() {
 export function Landing() {
   const mainRef = useRef(null);
   const [lampOn, toggleLamp] = useLamp();
-  const { wall, scale, copies, pad, roomScale, floorLift, cardBottom } = useWallFit(mainRef);
+  const fit = useWallFit(mainRef);
+  const { wall, scale, copies, pad, roomScale, floorLift, cardBottom } = fit;
 
-  // Smaller screens center the card a little above the middle, clear of the
-  // furniture; wide screens tuck it into the bottom-right corner.
+  // Wide screens tuck the welcome card into the bottom-right corner. Smaller
+  // screens stack it instead: logo on top, heading below the photos, and the
+  // button on the floor (the same layout as the mobile app).
   return (
     <main
       ref={mainRef}
       className={`${lampOn ? 'lamp-dark' : ''} wall-warm relative flex min-h-0 flex-1 items-center justify-center overflow-hidden pb-[var(--card-bottom)] lg:items-end lg:justify-end lg:pr-[4vw] lg:pb-10`}
-      style={{ '--room-scale': roomScale, '--floor-lift': `${floorLift}px`, '--card-bottom': `${cardBottom}px` }}
+      style={{ '--room-scale': roomScale, '--floor-lift': `${floorLift}px`, '--card-bottom': `${cardBottom}px`, '--couch-cut': fit.couchCut }}
     >
       {/* Sample wall: photos of life moments, quotes, notes and stickers, scrolling sideways. Decorative only. */}
       <div
@@ -95,7 +94,21 @@ export function Landing() {
 
       <Room scale={roomScale} lampOn={lampOn} onToggleLamp={toggleLamp} />
 
-      <IntroCard />
+      {fit.stacked ? (
+        <>
+          <div className="rise-in absolute inset-x-0" style={{ top: fit.logoTop }}>
+            <Logo />
+          </div>
+          <div className="absolute inset-x-6 flex items-center justify-center" style={{ top: fit.headingTop, height: fit.headingHeight }}>
+            <WallHeading />
+          </div>
+          <div className="absolute inset-x-0 bottom-0 flex items-center justify-center" style={{ height: fit.floorHeight }}>
+            <DesignButton />
+          </div>
+        </>
+      ) : (
+        <IntroCard />
+      )}
     </main>
   );
 }

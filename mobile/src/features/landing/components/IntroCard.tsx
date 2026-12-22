@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, type StyleProp, type TextStyle } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useState } from 'react';
 import { Logo } from '@/components/brand/Logo';
@@ -13,21 +13,7 @@ type Props = { wide?: boolean };
 /** The welcome card from the web landing page. */
 export function IntroCard({ wide }: Props) {
   const palette = usePalette();
-  const signInWithGoogle = useAuthStore((state) => state.signInWithGoogle);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const signIn = async () => {
-    setError(null);
-    setLoading(true);
-    try {
-      // On success the route guards move on to "About you", or home for returning people.
-      await signInWithGoogle();
-    } catch (failure) {
-      if (!isAppError(failure, 'SIGN_IN_CANCELLED')) setError(getErrorMessage(failure));
-      setLoading(false);
-    }
-  };
+  const { signIn, loading, error } = useGoogleSignIn();
 
   return (
     <Animated.View entering={FadeInDown.duration(600).delay(150)} style={[styles.wrap, wide && styles.wrapWide]}>
@@ -36,10 +22,7 @@ export function IntroCard({ wide }: Props) {
         <Card style={styles.card} padded={false}>
           <View style={[styles.inner, wide && styles.innerWide]}>
             <Logo size={wide ? 80 : 54} />
-            <Text style={[styles.heading, wide && styles.headingWide, { color: palette.ink }]} accessibilityRole="header">
-              Every moment deserves{'\n'}
-              <Text style={styles.accent}>a place</Text> on your wall.
-            </Text>
+            <WallHeading wide={wide} style={styles.headingGap} />
             {wide ? (
               <Text style={[styles.subtitle, { color: palette.inkSoft }]}>All your favorite moments, together on one digital wall.</Text>
             ) : null}
@@ -59,7 +42,69 @@ export function IntroCard({ wide }: Props) {
   );
 }
 
+/** Signs in with Google; on success the route guards move on to "About you", or home for returning people. */
+function useGoogleSignIn() {
+  const signInWithGoogle = useAuthStore((state) => state.signInWithGoogle);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const signIn = async () => {
+    setError(null);
+    setLoading(true);
+    try {
+      await signInWithGoogle();
+    } catch (failure) {
+      if (!isAppError(failure, 'SIGN_IN_CANCELLED')) setError(getErrorMessage(failure));
+      setLoading(false);
+    }
+  };
+  return { signIn, loading, error };
+}
+
+/** "Every moment deserves a place on your wall." On the card (wide screens) or on the bare wall. */
+export function WallHeading({ wide, style }: { wide?: boolean; style?: StyleProp<TextStyle> }) {
+  const palette = usePalette();
+  return (
+    <Text style={[styles.heading, wide && styles.headingWide, { color: palette.ink }, style]} accessibilityRole="header">
+      Every moment deserves{'\n'}
+      <Text style={styles.accent}>a place</Text> on your wall.
+    </Text>
+  );
+}
+
+/** The Google button on its own (it sits on the floor on phones and tablets), with any error above it. */
+export function FloorSignIn() {
+  const { signIn, loading, error } = useGoogleSignIn();
+  return (
+    <View style={styles.floorSignIn}>
+      {error ? (
+        <Text style={[styles.floorError]} accessibilityRole="alert" numberOfLines={2}>
+          {error}
+        </Text>
+      ) : null}
+      <GoogleButton onPress={signIn} loading={loading} />
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  floorSignIn: { alignItems: 'center' },
+  floorError: {
+    position: 'absolute',
+    bottom: '100%',
+    marginBottom: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 12,
+    overflow: 'hidden',
+    backgroundColor: 'rgba(255,255,255,0.94)',
+    color: brand.danger,
+    fontFamily: fonts.sans,
+    fontSize: 13,
+    lineHeight: 18,
+    textAlign: 'center',
+    width: 300,
+  },
+  headingGap: { marginTop: 20 },
   error: {
     fontFamily: fonts.sans,
     fontSize: 13,
@@ -79,14 +124,13 @@ const styles = StyleSheet.create({
   },
   innerWide: { paddingHorizontal: 56, paddingTop: 44, paddingBottom: 40 },
   heading: {
-    marginTop: 20,
     fontFamily: fonts.serif,
     fontSize: 24,
-    lineHeight: 28,
+    lineHeight: 30,
     letterSpacing: -0.24,
     textAlign: 'center',
   },
-  headingWide: { marginTop: 28, fontSize: 34, lineHeight: 40 },
+  headingWide: { fontSize: 34, lineHeight: 42 },
   accent: { fontFamily: fonts.serifItalic, color: brand.accent },
   subtitle: {
     marginTop: 14,

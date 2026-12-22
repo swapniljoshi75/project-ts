@@ -17,6 +17,8 @@ type Props = {
   sideboardRight?: number;
   /** What sits on the floor (the tab navigation, in the app). */
   floorContent?: ReactNode;
+  /** How much of the couch is hidden past the left edge, in scene units. */
+  couchCut?: number;
 };
 
 /**
@@ -24,14 +26,14 @@ type Props = {
  * lamp that switches day and evening. Shared by the landing page and the
  * signed-in app, so both are the same place.
  */
-export function LivingRoom({ scale, floorHeight, base, sideboardRight = 16, floorContent }: Props) {
+export function LivingRoom({ scale, floorHeight, base, sideboardRight = 16, floorContent, couchCut }: Props) {
   const lampOn = useRoomStore((state) => state.lampOn);
   const toggleLamp = useRoomStore((state) => state.toggleLamp);
   const palette = usePalette();
   return (
     <View pointerEvents="box-none" style={StyleSheet.absoluteFill}>
       <Floor height={floorHeight}>{floorContent}</Floor>
-      <Couch scale={scale} base={base} brightness={palette.roomBrightness} />
+      <Couch scale={scale} base={base} brightness={palette.roomBrightness} cut={couchCut} />
       <Sideboard scale={scale} base={base} right={sideboardRight} lampOn={lampOn} onToggleLamp={toggleLamp} />
     </View>
   );

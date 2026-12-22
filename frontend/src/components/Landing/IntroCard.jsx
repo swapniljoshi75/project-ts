@@ -11,9 +11,7 @@ export function IntroCard() {
       <div className="relative">
         <Logo />
 
-        <h1 className="mt-5 font-serif text-[24px] sm:mt-7 leading-[1.16] tracking-[-0.01em] text-ink sm:text-[34px]">
-          Every moment deserves<br /> <em className="whitespace-nowrap text-[#e4502a]">a place</em> on your wall.
-        </h1>
+        <WallHeading className="mt-5 sm:mt-7" />
         {/* Hidden on phones, so the card covers less of the wall. */}
         <p className="mx-auto mt-3 hidden max-w-[400px] sm:block text-[14.5px] sm:mt-4 sm:text-[15.5px] leading-relaxed text-ink-soft">
           {/* If it doesn't fit on one line, it breaks only after the comma. */}
@@ -22,15 +20,30 @@ export function IntroCard() {
         </p>
 
         <div className="mt-6 flex justify-center sm:mt-8">
-          {/* Not wired up yet — the creation flow comes next. */}
-          <button type="button" disabled aria-disabled="true" className="intro-cta flex h-[50px] sm:h-[54px] cursor-default items-center gap-3 rounded-full pr-7 pl-2 text-[15px] font-semibold text-white">
-            <span className="grid size-[38px] place-items-center rounded-full bg-white/20 text-white ring-1 ring-white/25">
-              <WandSparkles size={17} strokeWidth={2.2} />
-            </span>
-            Design Your Own Wall
-          </button>
+          <DesignButton />
         </div>
       </div>
     </section>
+  );
+}
+
+/** "Every moment deserves a place on your wall." On the card (wide screens) or on the bare wall (smaller screens). */
+export function WallHeading({ className = '' }) {
+  return (
+    <h1 className={`wall-heading font-serif text-[24px] leading-[1.25] tracking-[-0.01em] text-ink sm:text-[34px] lg:leading-[1.16] text-center ${className}`}>
+      Every moment deserves<br /> <em className="whitespace-nowrap text-[#e4502a]">a place</em> on your wall.
+    </h1>
+  );
+}
+
+/** The main button. Not wired up yet: the creation flow comes next. */
+export function DesignButton() {
+  return (
+    <button type="button" disabled aria-disabled="true" className="intro-cta flex h-[50px] sm:h-[54px] cursor-default items-center gap-3 rounded-full pr-7 pl-2 text-[15px] font-semibold text-white">
+      <span className="grid size-[38px] place-items-center rounded-full bg-white/20 text-white ring-1 ring-white/25">
+        <WandSparkles size={17} strokeWidth={2.2} />
+      </span>
+      Design Your Own Wall
+    </button>
   );
 }

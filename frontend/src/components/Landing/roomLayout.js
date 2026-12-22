@@ -7,41 +7,51 @@ import { buildWall } from './wallItems';
  * phone view and the app lay out the room with exactly the same numbers.
  *
  * Wide screens (>= WIDE_SCREEN): 3 rows of large photos, card in the corner.
- * Smaller screens: always 5 rows of photos, in the same order on web and app; a taller floor (room for tabs later); the card centered.
+ * Smaller screens (phones, tablets) stack everything, with no card:
+ *   the logo at the top, 4 rows of photos, the "Every moment deserves…"
+ *   heading on the bare wall, the furniture, and a taller floor that holds
+ *   the main button.
  */
 export const WIDE_SCREEN = 1024;
 
 export const WALLS = {
   // The wide wall is one strip of 12 columns, using the first 16 regular photos.
   wide: buildWall(3, { columns: 12, small: true, photoLimit: 16 }),
-  five: buildWall(5),
+  four: buildWall(4),
 };
 
 /** How far the couch back rises above the bottom of the screen, in room-scene units (see Room.jsx). */
 const COUCH_TOP = 433;
 /** The top of the sunflower on the sideboard, the tallest thing in the room, in the same units (measured). */
 const FURNITURE_TOP = 485;
-/** Minimum floor height on smaller screens, in px, so tabs can sit on it later. */
-export const FLOOR_MIN = 56;
-/**
- * The mobile app: a 10pt taller floor, and no gap between the lowest photos
- * and the sunflower, so its wall is exactly as tall as the web's.
- */
-export const APP_LAYOUT = { floorMin: 66, bottomGap: 0 };
-/** Bare wall above the photos on smaller screens, in px. */
-const TOP_GAP = 20;
 /** Bare wall between the lowest photos and the furniture on wide screens: at least this, in px. */
 const BOTTOM_GAP = 16;
-/** Bare wall between the lowest photos and the top of the sunflower on smaller screens, in px. */
-const PHONE_BOTTOM_GAP = 10;
+/**
+ * How much of the couch is hidden past the left edge, in room-scene units:
+ * wide screens show all three seats; smaller screens two and a half.
+ */
+const COUCH_CUT = { wide: 200, stacked: 255 };
+/** Screens at least this wide (but below WIDE_SCREEN) are tablets: bigger logo and heading. */
+export const TABLET = 640;
+
+/**
+ * The stacked layout of smaller screens, in px from the top of the screen
+ * (inside the safe area, in the app) down to the floor.
+ */
+const STACK = {
+  phone: { logoTop: 28, logo: 118, heading: 92 },
+  tablet: { logoTop: 40, logo: 170, heading: 128 },
+  /** Floor height: room for the main button (and the tabs later). */
+  floor: 104,
+  /** Bare wall between the heading and the top of the sunflower. */
+  furnitureGap: 6,
+};
 
 /**
  * @param {number} w screen width
  * @param {number} h screen height (inside the safe area, in the app)
- * @param {{ floorMin?: number, bottomGap?: number }} [options] on smaller screens:
- *   floorMin: minimum floor height; bottomGap: bare wall between the lowest photos and the sunflower
  */
-export function layoutRoom(w, h, { floorMin = FLOOR_MIN, bottomGap: phoneBottomGap = PHONE_BOTTOM_GAP } = {}) {
+export function layoutRoom(w, h) {
   // Furniture grows with the screen, from phone size up to full desktop size.
   const roomScale = Math.min(0.6, h / 1500, Math.max(0.3, w / 2400));
   const bottomGap = Math.max(BOTTOM_GAP, h * 0.035);
@@ -50,20 +60,35 @@ export function layoutRoom(w, h, { floorMin = FLOOR_MIN, bottomGap: phoneBottomG
     const pad = Math.round(Math.min(16, Math.max(8, h * 0.012)));
     const wall = WALLS.wide;
     const scale = (h - COUCH_TOP * roomScale - bottomGap - pad) / wall.height;
-    return finish({ w, wall, scale, pad, roomScale, floorLift: 0, floorHeight: 120 * roomScale, cardBottom: 300 * roomScale });
+    return finish({ stacked: false, w, wall, scale, pad, roomScale, couchCut: COUCH_CUT.wide, floorLift: 0, floorHeight: 120 * roomScale, cardBottom: 300 * roomScale });
   }
 
-  const floorLift = Math.max(0, floorMin - 120 * roomScale);
-  const pad = TOP_GAP;
-  // The space actually free: above the raised floor, ending just above the sunflower.
-  const room = h - floorLift - FURNITURE_TOP * roomScale - phoneBottomGap - pad;
-  // Always 5 rows, filling that space.
-  const wall = WALLS.five;
-  const scale = room / wall.height;
-  // The card is centred in the space above this, the same on web and app
-  // (measured from the app's raised floor, so both put it in the same place).
-  const cardBottom = 300 * roomScale + Math.max(0, APP_LAYOUT.floorMin - 120 * roomScale);
-  return finish({ w, wall, scale, pad, roomScale, floorLift, floorHeight: 120 * roomScale + floorLift, cardBottom });
+  // Stacked: logo, 4 rows of photos, heading, furniture, floor with the button.
+  const tablet = w >= TABLET;
+  const sizes = tablet ? STACK.tablet : STACK.phone;
+  const floorLift = Math.max(0, STACK.floor - 120 * roomScale);
+  const furnitureTop = floorLift + FURNITURE_TOP * roomScale + STACK.furnitureGap;
+  const logoTop = sizes.logoTop;
+  const pad = logoTop + sizes.logo;
+  const headingTop = h - furnitureTop - sizes.heading;
+  const wall = WALLS.four;
+  const scale = Math.max(0.1, headingTop - pad) / wall.height;
+  return finish({
+    stacked: true,
+    tablet,
+    w,
+    wall,
+    scale,
+    pad,
+    logoTop,
+    headingTop,
+    headingHeight: sizes.heading,
+    roomScale,
+    couchCut: COUCH_CUT.stacked,
+    floorLift,
+    floorHeight: 120 * roomScale + floorLift,
+    cardBottom: 0,
+  });
 }
 
 /** Adds how many copies of the wall strip keep the screen covered while it scrolls. */

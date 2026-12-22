@@ -9,7 +9,13 @@ import { roundedRect } from './shapes';
  * the web), drawn in the same 1000 × 470 scene units and scaled with `scale`.
  * Its legs stand `base` points above the bottom of the screen.
  */
-type Props = { scale: number; base: number; brightness?: number };
+type Props = {
+  scale: number;
+  base: number;
+  brightness?: number;
+  /** How much of the couch is hidden past the left edge, in scene units (200 shows all three seats). */
+  cut?: number;
+};
 
 /** Where the legs end, in scene units from the top of the scene. */
 const LEGS_END = 364;
@@ -21,14 +27,14 @@ const SEATS = [130, 377, 624];
 const LEGS = [90, 492, 894];
 const ARMS = [40, 830];
 
-export const Couch = memo(function Couch({ scale, base, brightness = 1 }: Props) {
+export const Couch = memo(function Couch({ scale, base, brightness = 1, cut = 200 }: Props) {
   const c = (hex: string) => dim(hex, brightness);
   return (
     <View
       pointerEvents="none"
       style={{
         position: 'absolute',
-        left: -200 * scale,
+        left: -cut * scale,
         bottom: base - (SCENE_H - LEGS_END) * scale,
         width: SCENE_W * scale,
         height: SCENE_H * scale,

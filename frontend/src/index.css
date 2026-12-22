@@ -131,7 +131,7 @@ svg.wall-sticker {
 /* A 1000-unit-wide scene, scaled down and pinned to the bottom-left corner. */
 .room-scene {
   position: absolute;
-  left: calc(-200px * var(--room-scale));
+  left: calc(-1px * var(--couch-cut, 200) * var(--room-scale));
   bottom: calc(-17px * var(--room-scale) + var(--floor-lift, 0px));
   width: 1000px;
   height: 470px;
@@ -361,7 +361,8 @@ html.lamp-dark body { background: #1f1f21; }
     0 24px 48px -16px rgba(0, 0, 0, 0.7),
     0 60px 120px -40px rgba(0, 0, 0, 0.8);
 }
-.lamp-dark .intro-card .text-ink { color: #f4ece3; }
+.lamp-dark .intro-card .text-ink,
+.lamp-dark .wall-heading { color: #f4ece3; }
 .lamp-dark .intro-card .text-ink-soft { color: #c8b8a8; }
 
 /* 15% larger than first drawn, still sitting on the same spot (centred at 232px). */
