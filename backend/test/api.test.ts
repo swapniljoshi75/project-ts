@@ -22,7 +22,7 @@ const googleExtras = async (accessToken: string) =>
   accessToken === 'people-ok' ? { dateOfBirth: '1994-08-15', gender: 'male' as const } : { dateOfBirth: null, gender: null };
 const app = createApp({ config, db, verifyGoogle, googleExtras });
 
-const profile = { username: 'Asha.Rao', firstName: 'Asha', lastName: 'Rao', dateOfBirth: '1995-04-12', gender: 'female' };
+const profile = { username: 'Asha_Rao', firstName: 'Asha', lastName: 'Rao', dateOfBirth: '1995-04-12', gender: 'female' };
 
 async function signIn(token = 'good:g-1:asha@gmail.com') {
   const res = await request(app).post('/v1/auth/google').send({ idToken: token }).expect(200);
@@ -67,7 +67,7 @@ describe('profile', () => {
   it('finishes the profile and returns it from /me', async () => {
     const { token } = await signIn();
     const saved = await request(app).put('/v1/me/profile').set(bearer(token)).send(profile).expect(200);
-    assert.equal(saved.body.user.username, 'asha.rao');
+    assert.equal(saved.body.user.username, 'asha_rao');
     assert.equal(saved.body.user.isProfileComplete, true);
     const me = await request(app).get('/v1/me').set(bearer(token)).expect(200);
     assert.equal(me.body.user.dateOfBirth, '1995-04-12');
@@ -77,7 +77,7 @@ describe('profile', () => {
     const a = await signIn('good:g-1:a@gmail.com');
     await request(app).put('/v1/me/profile').set(bearer(a.token)).send(profile).expect(200);
     const b = await signIn('good:g-2:b@gmail.com');
-    const res = await request(app).put('/v1/me/profile').set(bearer(b.token)).send({ ...profile, username: 'ASHA.RAO' }).expect(409);
+    const res = await request(app).put('/v1/me/profile').set(bearer(b.token)).send({ ...profile, username: 'ASHA_RAO' }).expect(409);
     assert.equal(res.body.error.code, 'USERNAME_TAKEN');
   });
 
@@ -85,9 +85,9 @@ describe('profile', () => {
     const a = await signIn('good:g-1:a@gmail.com');
     await request(app).put('/v1/me/profile').set(bearer(a.token)).send(profile).expect(200);
     const b = await signIn('good:g-2:b@gmail.com');
-    const taken = await request(app).get('/v1/usernames/availability').query({ username: 'asha.rao' }).set(bearer(b.token)).expect(200);
+    const taken = await request(app).get('/v1/usernames/availability').query({ username: 'asha_rao' }).set(bearer(b.token)).expect(200);
     assert.equal(taken.body.available, false);
-    const mine = await request(app).get('/v1/usernames/availability').query({ username: 'asha.rao' }).set(bearer(a.token)).expect(200);
+    const mine = await request(app).get('/v1/usernames/availability').query({ username: 'asha_rao' }).set(bearer(a.token)).expect(200);
     assert.equal(mine.body.available, true);
     const bad = await request(app).get('/v1/usernames/availability').query({ username: 'a b' }).set(bearer(b.token)).expect(200);
     assert.equal(bad.body.available, false);
@@ -126,19 +126,19 @@ describe('two-step sign-up', () => {
     const step1 = await request(app).put('/v1/me/details').set(bearer(token)).send(details).expect(200);
     assert.equal(step1.body.user.detailsConfirmed, true);
     assert.equal(step1.body.user.isProfileComplete, false);
-    const step2 = await request(app).put('/v1/me/username').set(bearer(token)).send({ username: 'asha.rao' }).expect(200);
+    const step2 = await request(app).put('/v1/me/username').set(bearer(token)).send({ username: 'asha_rao' }).expect(200);
     assert.equal(step2.body.user.isProfileComplete, true);
   });
 
   it('suggests free usernames from the name', async () => {
     const a = await signIn('good:g-1:a@gmail.com');
     await request(app).put('/v1/me/details').set(bearer(a.token)).send(details).expect(200);
-    await request(app).put('/v1/me/username').set(bearer(a.token)).send({ username: 'asha.rao' }).expect(200);
+    await request(app).put('/v1/me/username').set(bearer(a.token)).send({ username: 'asha_rao' }).expect(200);
     const b = await signIn('good:g-2:b@gmail.com');
     await request(app).put('/v1/me/details').set(bearer(b.token)).send(details).expect(200);
     const res = await request(app).get('/v1/usernames/suggestions').set(bearer(b.token)).expect(200);
     assert.equal(res.body.suggestions.length, 5);
-    assert.ok(!res.body.suggestions.includes('asha.rao'), 'taken name is not suggested');
+    assert.ok(!res.body.suggestions.includes('asha_rao'), 'taken name is not suggested');
     assert.equal(res.body.suggestions[0], 'asharao');
   });
 });

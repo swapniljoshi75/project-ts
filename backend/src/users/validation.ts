@@ -13,12 +13,11 @@ export const GENDERS = ['male', 'female', 'other', 'prefer_not_to_say'] as const
 export function usernameProblem(username: string): string | null {
   if (!username) return 'Choose a username.';
   if (/\s/.test(username)) return 'Usernames can’t contain spaces.';
-  if (!/^[a-z0-9._]+$/.test(username)) return 'Only letters, numbers, underscores and periods are allowed.';
+  if (username.includes('.')) return 'Usernames can’t contain periods. Use an underscore instead.';
+  if (!/^[a-z0-9_]+$/.test(username)) return 'Only letters, numbers and underscores are allowed.';
   if (username.length < USERNAME_MIN) return `Use at least ${USERNAME_MIN} characters.`;
   if (username.length > USERNAME_MAX) return `Use at most ${USERNAME_MAX} characters.`;
-  if (username.startsWith('.') || username.endsWith('.')) return 'Usernames can’t start or end with a period.';
-  if (username.includes('..')) return 'Usernames can’t have two periods in a row.';
-  if (/^[0-9._]+$/.test(username)) return 'Include at least one letter.';
+  if (/^[0-9_]+$/.test(username)) return 'Include at least one letter.';
   return null;
 }
 

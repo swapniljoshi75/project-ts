@@ -12,5 +12,7 @@ export const profileApi = {
   usernameAvailability: (token: string, username: string, signal?: AbortSignal) =>
     apiRequest<{ username: string; available: boolean; reason: string | null }>('/usernames/availability', { query: { username }, token, signal }),
   /** Free usernames based on the person's name, best first. */
-  usernameSuggestions: (token: string) => apiRequest<{ suggestions: string[] }>('/usernames/suggestions', { token }).then((r) => r.suggestions),
+  /** Free usernames from the person's name, or variations on `from` (a taken username they typed). */
+  usernameSuggestions: (token: string, from?: string) =>
+    apiRequest<{ suggestions: string[] }>('/usernames/suggestions', { token, query: from ? { from } : undefined }).then((r) => r.suggestions),
 };

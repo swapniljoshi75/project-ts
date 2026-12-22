@@ -1,7 +1,7 @@
 import { profileSchema, validateDateOfBirth, validateUsername } from '@/validation/schemas';
 
 describe('username rules (Instagram-style)', () => {
-  it.each(['asha', 'asha.rao', 'asha_rao_95', 'a.b_c'])('allows %s', (name) => {
+  it.each(['asha', 'asha_rao', 'asha_rao_95', '_a_b_c'])('allows %s', (name) => {
     expect(validateUsername(name)).toBeNull();
   });
 
@@ -11,9 +11,8 @@ describe('username rules (Instagram-style)', () => {
     ['a'.repeat(31), 'at most 30'],
     ['asha rao', 'spaces'],
     ['asha-rao', 'Only letters'],
-    ['.asha', 'start or end'],
-    ['asha.', 'start or end'],
-    ['as..ha', 'two periods'],
+    ['asha.rao', 'periods'],
+    ['.asha', 'periods'],
     ['1234', 'at least one letter'],
   ])('rejects "%s"', (name, message) => {
     expect(validateUsername(name)).toContain(message);
@@ -29,10 +28,10 @@ describe('date of birth', () => {
 });
 
 describe('profile form', () => {
-  const valid = { username: ' @Asha.Rao ', firstName: ' Asha ', lastName: 'Rao', dateOfBirth: '1995-04-12', gender: 'female' };
+  const valid = { username: ' @Asha_Rao ', firstName: ' Asha ', lastName: 'Rao', dateOfBirth: '1995-04-12', gender: 'female' };
 
   it('normalises the username and trims names', () => {
-    expect(profileSchema.parse(valid)).toEqual({ ...valid, username: 'asha.rao', firstName: 'Asha' });
+    expect(profileSchema.parse(valid)).toEqual({ ...valid, username: 'asha_rao', firstName: 'Asha' });
   });
 
   it('needs every field', () => {

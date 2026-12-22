@@ -30,6 +30,23 @@ export default function ChooseUsernameScreen() {
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const availability = useUsernameAvailability(username);
+  // When what they typed is taken, suggest variations on it instead.
+  const [takenIdeas, setTakenIdeas] = useState<{ for: string; list: string[] } | null>(null);
+  const typed = normalizeUsername(username);
+  const showTaken = availability.status === 'taken' && takenIdeas?.for === typed && takenIdeas.list.length > 0;
+  const shown = showTaken ? takenIdeas!.list : suggestions;
+
+  useEffect(() => {
+    if (!token || availability.status !== 'taken' || suggestions?.includes(typed)) return;
+    let cancelled = false;
+    profileApi
+      .usernameSuggestions(token, typed)
+      .then((list) => !cancelled && setTakenIdeas({ for: typed, list }))
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [token, availability.status, typed, suggestions]);
 
   useEffect(() => {
     if (!token) return;
@@ -89,14 +106,16 @@ export default function ChooseUsernameScreen() {
       </Animated.View>
 
       <Animated.View entering={FadeInDown.delay(160).duration(450)} style={styles.suggestions}>
-        <Text style={[styles.suggestLabel, { color: palette.inkMuted }]}>Suggestions</Text>
-        {suggestions === null ? (
+        <Text style={[styles.suggestLabel, { color: palette.inkMuted }]}>
+          {showTaken ? `@${typed} is taken. Try one of these` : 'Suggestions'}
+        </Text>
+        {shown === null ? (
           <ActivityIndicator color={palette.inkMuted} style={styles.loading} />
-        ) : suggestions.length === 0 ? (
+        ) : shown.length === 0 ? (
           <FieldMessage hint="No suggestions right now. Type your own." />
         ) : (
           <View style={styles.chips}>
-            {suggestions.map((name) => {
+            {shown.map((name) => {
               const selected = normalizeUsername(username) === name;
               return (
                 <Animated.View key={name} entering={FadeIn.duration(200)}>

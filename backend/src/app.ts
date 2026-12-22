@@ -10,7 +10,7 @@ import type { Config } from './config.js';
 import type { Db } from './db/pool.js';
 import { HttpError, errorHandler, notFound } from './http/errors.js';
 import { UserRepository } from './users/repository.js';
-import { usernameCandidates } from './users/suggestions.js';
+import { usernameCandidates, usernameVariants } from './users/suggestions.js';
 import { detailsSchema, normalizeUsername, profileSchema, usernameBodySchema, usernameProblem, usernameQuerySchema } from './users/validation.js';
 
 export type AppDeps = { config: Config; db: Db; verifyGoogle?: GoogleVerifier; googleExtras?: GoogleExtrasFetcher };
@@ -25,7 +25,7 @@ export type AppDeps = { config: Config; db: Db; verifyGoogle?: GoogleVerifier; g
  *   PUT  /me/username              sign-up step 2: username
  *   PUT  /me/profile               edit everything
  *   GET  /usernames/availability   is a username free?
- *   GET  /usernames/suggestions    free usernames based on the person's name
+ *   GET  /usernames/suggestions    free usernames based on the person's name (?from=<typed> for variations on a taken one)
  */
 export function createApp({ config, db, verifyGoogle = createGoogleVerifier(config.googleClientIds), googleExtras = fetchGoogleExtras }: AppDeps) {
   const users = new UserRepository(db);
@@ -113,7 +113,8 @@ export function createApp({ config, db, verifyGoogle = createGoogleVerifier(conf
   v1.get('/usernames/suggestions', auth, async (req, res) => {
     const user = await users.findById(req.auth!.userId);
     if (!user) throw new HttpError(401, 'UNAUTHENTICATED', 'Please sign in again.');
-    const free = await users.freeUsernames(usernameCandidates(user));
+    const from = typeof req.query.from === 'string' ? req.query.from.slice(0, 40) : '';
+    const free = await users.freeUsernames(from ? usernameVariants(from, user) : usernameCandidates(user));
     res.json({ suggestions: free.slice(0, 5) });
   });
 
