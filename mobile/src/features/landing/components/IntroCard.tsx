@@ -71,13 +71,13 @@ export function WallHeading({ wide, style }: { wide?: boolean; style?: StyleProp
   );
 }
 
-/** The Google button on its own (it sits on the floor on phones and tablets), with any error above it. */
-export function FloorSignIn() {
+/** The Google button on its own (under the heading on phones and tablets), with any error above it. */
+export function WallSignIn() {
   const { signIn, loading, error } = useGoogleSignIn();
   return (
-    <View style={styles.floorSignIn}>
+    <View style={styles.wallSignIn}>
       {error ? (
-        <Text style={[styles.floorError]} accessibilityRole="alert" numberOfLines={2}>
+        <Text style={[styles.wallError]} accessibilityRole="alert" numberOfLines={2}>
           {error}
         </Text>
       ) : null}
@@ -87,8 +87,8 @@ export function FloorSignIn() {
 }
 
 const styles = StyleSheet.create({
-  floorSignIn: { alignItems: 'center' },
-  floorError: {
+  wallSignIn: { alignItems: 'center' },
+  wallError: {
     position: 'absolute',
     bottom: '100%',
     marginBottom: 8,

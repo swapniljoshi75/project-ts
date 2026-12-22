@@ -4,24 +4,24 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Logo } from '@/components/brand/Logo';
 import { SampleWall, type Wall } from '@/components/room/SampleWall';
 // The same layout rules as the web landing page (single source of truth).
-import { layoutRoom } from '../../../../../frontend/src/components/Landing/roomLayout';
+import { APP_LAYOUT, layoutRoom } from '../../../../../frontend/src/components/Landing/roomLayout';
 import { Vignette as VignetteLayer, WallSurface } from '@/components/room/WallSurface';
 import { useRoomStore } from '@/store/room.store';
-import { FloorSignIn, IntroCard, WallHeading } from './IntroCard';
+import { WallSignIn, IntroCard, WallHeading } from './IntroCard';
 import { LivingRoom } from './LivingRoom';
 
 /**
  * The landing page, built with native components from the same layout rules
  * as the web (layoutRoom). Phones and tablets stack it: the logo on top, the
- * slowly scrolling photo wall, the heading on the bare wall, the living room,
- * and the Google button on the floor. Wide screens use the welcome card. The
+ * slowly scrolling photo wall, the heading and the Google button on the bare
+ * wall, then the living room. Wide screens use the welcome card. The
  * app only adds the safe areas (status bar, notch, home indicator).
  */
 export function LandingScene() {
   const { width: w, height: h } = useWindowDimensions();
   const lampOn = useRoomStore((state) => state.lampOn);
   const insets = useSafeAreaInsets();
-  const layout = layoutRoom(w, h - insets.top - insets.bottom);
+  const layout = layoutRoom(w, h - insets.top - insets.bottom, APP_LAYOUT);
   const { roomScale, floorLift } = layout;
   const lift = floorLift + insets.bottom;
   const floorHeight = layout.floorHeight + insets.bottom;
@@ -43,23 +43,14 @@ export function LandingScene() {
       />
       <VignetteLayer />
       {layout.stacked ? (
-        <View pointerEvents="none" style={[styles.heading, { top: insets.top + layout.headingTop, height: layout.headingHeight }]}>
+        <View pointerEvents="box-none" style={[styles.heading, { top: insets.top + layout.headingTop, height: layout.headingHeight }]}>
           <WallHeading wide={layout.tablet} />
+          <View style={{ marginTop: layout.tablet ? 28 : 20 }}>
+            <WallSignIn />
+          </View>
         </View>
       ) : null}
-      <LivingRoom
-        scale={roomScale}
-        floorHeight={floorHeight}
-        base={89 * roomScale + lift}
-        couchCut={layout.couchCut}
-        floorContent={
-          layout.stacked ? (
-            <View pointerEvents="box-none" style={[styles.floor, { paddingBottom: insets.bottom }]}>
-              <FloorSignIn />
-            </View>
-          ) : undefined
-        }
-      />
+      <LivingRoom scale={roomScale} floorHeight={floorHeight} base={89 * roomScale + lift} couchCut={layout.couchCut} />
       {layout.stacked ? null : (
         <View
           pointerEvents="box-none"
@@ -74,7 +65,6 @@ export function LandingScene() {
 
 const styles = StyleSheet.create({
   logo: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
-  heading: { position: 'absolute', left: 24, right: 24, justifyContent: 'center' },
-  floor: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  heading: { position: 'absolute', left: 24, right: 24, alignItems: 'center', justifyContent: 'center' },
   center: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
 });

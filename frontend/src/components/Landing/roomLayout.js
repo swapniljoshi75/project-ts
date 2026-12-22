@@ -8,9 +8,8 @@ import { buildWall } from './wallItems';
  *
  * Wide screens (>= WIDE_SCREEN): 3 rows of large photos, card in the corner.
  * Smaller screens (phones, tablets) stack everything, with no card:
- *   the logo at the top, 4 rows of photos, the "Every moment deserves…"
- *   heading on the bare wall, the furniture, and a taller floor that holds
- *   the main button.
+ *   the logo at the top, 4 rows of photos, then the "Every moment deserves…"
+ *   heading and the main button on the bare wall, the furniture and the floor.
  */
 export const WIDE_SCREEN = 1024;
 
@@ -39,19 +38,24 @@ export const TABLET = 640;
  * (inside the safe area, in the app) down to the floor.
  */
 const STACK = {
-  phone: { logoTop: 28, logo: 118, heading: 92 },
-  tablet: { logoTop: 40, logo: 170, heading: 128 },
-  /** Floor height: room for the main button (and the tabs later). */
-  floor: 104,
-  /** Bare wall between the heading and the top of the sunflower. */
+  // heading: the heading and the button under it, together.
+  phone: { logoTop: 28, logo: 118, heading: 164 },
+  tablet: { logoTop: 40, logo: 170, heading: 186 },
+  /** Bare wall between the button and the top of the sunflower. */
   furnitureGap: 6,
 };
+
+/** Minimum floor height on smaller screens, in px (room for tabs later). */
+export const FLOOR_MIN = 56;
+/** The mobile app's floor is a little taller. */
+export const APP_LAYOUT = { floorMin: 66 };
 
 /**
  * @param {number} w screen width
  * @param {number} h screen height (inside the safe area, in the app)
+ * @param {{ floorMin?: number }} [options] floorMin: minimum floor height on smaller screens
  */
-export function layoutRoom(w, h) {
+export function layoutRoom(w, h, { floorMin = FLOOR_MIN } = {}) {
   // Furniture grows with the screen, from phone size up to full desktop size.
   const roomScale = Math.min(0.6, h / 1500, Math.max(0.3, w / 2400));
   const bottomGap = Math.max(BOTTOM_GAP, h * 0.035);
@@ -63,10 +67,10 @@ export function layoutRoom(w, h) {
     return finish({ stacked: false, w, wall, scale, pad, roomScale, couchCut: COUCH_CUT.wide, floorLift: 0, floorHeight: 120 * roomScale, cardBottom: 300 * roomScale });
   }
 
-  // Stacked: logo, 4 rows of photos, heading, furniture, floor with the button.
+  // Stacked: logo, 4 rows of photos, heading and button, furniture, floor.
   const tablet = w >= TABLET;
   const sizes = tablet ? STACK.tablet : STACK.phone;
-  const floorLift = Math.max(0, STACK.floor - 120 * roomScale);
+  const floorLift = Math.max(0, floorMin - 120 * roomScale);
   const furnitureTop = floorLift + FURNITURE_TOP * roomScale + STACK.furnitureGap;
   const logoTop = sizes.logoTop;
   const pad = logoTop + sizes.logo;

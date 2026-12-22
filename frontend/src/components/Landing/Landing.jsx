@@ -62,8 +62,8 @@ export function Landing() {
   const { wall, scale, copies, pad, roomScale, floorLift, cardBottom } = fit;
 
   // Wide screens tuck the welcome card into the bottom-right corner. Smaller
-  // screens stack it instead: logo on top, heading below the photos, and the
-  // button on the floor (the same layout as the mobile app).
+  // screens stack it instead: logo on top, then the photos, then the heading
+  // and the button (the same layout as the mobile app).
   return (
     <main
       ref={mainRef}
@@ -99,10 +99,8 @@ export function Landing() {
           <div className="rise-in absolute inset-x-0" style={{ top: fit.logoTop }}>
             <Logo />
           </div>
-          <div className="absolute inset-x-6 flex items-center justify-center" style={{ top: fit.headingTop, height: fit.headingHeight }}>
+          <div className="absolute inset-x-6 flex flex-col items-center justify-center gap-5 sm:gap-7" style={{ top: fit.headingTop, height: fit.headingHeight }}>
             <WallHeading />
-          </div>
-          <div className="absolute inset-x-0 bottom-0 flex items-center justify-center" style={{ height: fit.floorHeight }}>
             <DesignButton />
           </div>
         </>
