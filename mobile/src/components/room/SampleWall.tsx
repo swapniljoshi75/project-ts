@@ -2,8 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { View } from 'react-native';
 import Animated, { Easing, cancelAnimation, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 // The same wall layout the web landing page hangs (single source of truth).
-import { ITEM_SCALE, appearDelays } from '../../../../frontend/src/components/Landing/wallItems';
-import { SPLASH_MIN_MS } from '@/constants/app';
+import { ITEM_SCALE } from '../../../../frontend/src/components/Landing/wallItems';
 import { WallItem, type WallItemData } from './WallItem';
 
 export type Wall = { width: number; height: number; items: WallItemData[] };
@@ -42,21 +41,12 @@ export function SampleWall({ width, wall, scale, copies, top, dimmed }: Props) {
 
   const stripStyle = useAnimatedStyle(() => ({ transform: [{ translateX: -offset.value * wall.width * scale }] }));
 
-  // The photos pop onto the wall one by one, in a random order each launch.
-  // The landing page mounts under the splash, so the first photo waits until the splash has faded (SPLASH_MIN_MS + its fade).
-  const delays = useMemo(
-    () => (reduceMotion ? null : (appearDelays(wall.items, { start: SPLASH_MIN_MS + 450 }) as Record<string, number>)),
-    [wall, reduceMotion],
-  );
-
   const items = useMemo(
     () =>
       Array.from({ length: copies }, (_, copy) =>
-        wall.items.map((item) => (
-          <WallItem key={`${copy}:${item.id}`} item={{ ...item, x: item.x + copy * wall.width }} itemScale={ITEM_SCALE} delay={delays?.[item.id]} />
-        )),
+        wall.items.map((item) => <WallItem key={`${copy}:${item.id}`} item={{ ...item, x: item.x + copy * wall.width }} itemScale={ITEM_SCALE} />),
       ),
-    [copies, wall, delays],
+    [copies, wall],
   );
 
   return (

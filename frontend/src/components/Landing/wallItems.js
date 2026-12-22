@@ -228,18 +228,3 @@ function packSideways(items) {
     items: placed.map((p) => ({ ...p.item, x: p.left })),
   };
 }
-
-/**
- * When each item first appears on the landing page, in ms: the photos pop
- * onto the wall one at a time in a random order (new each visit), all within
- * about two seconds. Shared by the web and the app.
- */
-export function appearDelays(items, { start = 250, total = 1900, random = Math.random } = {}) {
-  const ids = items.map((item) => item.id);
-  for (let i = ids.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(random() * (i + 1));
-    [ids[i], ids[j]] = [ids[j], ids[i]];
-  }
-  const step = ids.length > 1 ? total / (ids.length - 1) : 0;
-  return Object.fromEntries(ids.map((id, rank) => [id, Math.round(start + rank * step)]));
-}
