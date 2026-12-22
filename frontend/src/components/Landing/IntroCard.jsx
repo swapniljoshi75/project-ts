@@ -29,7 +29,7 @@ export function IntroCard() {
 /** "Every moment deserves a place on your wall." On the card (wide screens) or on the bare wall (smaller screens). */
 export function WallHeading({ className = '' }) {
   return (
-    <h1 className={`wall-heading font-serif text-[24px] leading-[1.25] tracking-[-0.01em] text-ink sm:text-[34px] lg:leading-[1.16] text-center ${className}`}>
+    <h1 className={`wall-heading font-serif text-[24px] leading-[1.25] tracking-[-0.01em] text-ink sm:text-[34px] sm:leading-[1.16] text-center ${className}`}>
       Every moment deserves<br /> <em className="whitespace-nowrap text-[#e4502a]">a place</em> on your wall.
     </h1>
   );

@@ -113,7 +113,7 @@ svg.wall-sticker {
     linear-gradient(180deg, #8a5a36, #6e4527);
 }
 /* Smaller screens: the floor is split into exactly four sections (one per future tab). */
-@media (max-width: 63.99rem) {
+@media (max-width: 39.99rem) {
   .room-floor {
     background:
       linear-gradient(180deg, rgba(40, 22, 10, 0.35), rgba(40, 22, 10, 0) 40%),
@@ -186,7 +186,7 @@ svg.wall-sticker {
   transform-origin: 100% 100%;
 }
 /* On wide screens it stands beside the couch, 1080 units into the scene. */
-@media (min-width: 64rem) {
+@media (min-width: 40rem) {
   .sideboard {
     right: auto;
     left: calc(880px * var(--room-scale));
