@@ -31,6 +31,9 @@ const BOTTOM_GAP = 16;
  * wide screens show all three seats; smaller screens two and a half.
  */
 const COUCH_CUT = { wide: 200, stacked: 255 };
+
+/** Share of the space above the couch that the wall fills on wide screens. */
+const WIDE_WALL_FILL = 0.9;
 /** Screens at least this wide (but below WIDE_SCREEN) are tablets: bigger logo and heading. */
 export const TABLET = 640;
 
@@ -40,10 +43,12 @@ export const TABLET = 640;
  */
 const STACK = {
   // heading: the heading and the button under it, together.
-  phone: { logoTop: 28, logo: 106, heading: 144 },
-  tablet: { logoTop: 40, logo: 158, heading: 168 },
+  phone: { logoTop: 14, logo: 112, heading: 144 },
+  tablet: { logoTop: 26, logo: 164, heading: 168 },
   /** Bare wall between the button and the top of the sunflower. */
   furnitureGap: 6,
+  /** Bare wall between the photos and the heading below them. */
+  wallGap: 8,
 };
 
 /** Minimum floor height on smaller screens, in px (room for tabs later). */
@@ -63,9 +68,13 @@ export function layoutRoom(w, h, { floorMin = FLOOR_MIN, stackBelow = TABLET } =
   const bottomGap = Math.max(BOTTOM_GAP, h * 0.035);
 
   if (w >= WIDE_SCREEN) {
-    const pad = Math.round(Math.min(16, Math.max(8, h * 0.012)));
+    const top = Math.round(Math.min(16, Math.max(8, h * 0.012)));
     const wall = WALLS.wide;
-    const scale = (h - COUCH_TOP * roomScale - bottomGap - pad) / wall.height;
+    // The wall fills WIDE_WALL_FILL of the height above the couch, with the
+    // rest split as bare wall above and below it.
+    const room = h - COUCH_TOP * roomScale - bottomGap - top;
+    const scale = (room * WIDE_WALL_FILL) / wall.height;
+    const pad = Math.round(top + (room * (1 - WIDE_WALL_FILL)) / 2);
     return finish({ stacked: false, w, wall, scale, pad, roomScale, couchCut: COUCH_CUT.wide, floorLift: 0, floorHeight: 120 * roomScale, cardBottom: 300 * roomScale });
   }
 
@@ -88,7 +97,7 @@ export function layoutRoom(w, h, { floorMin = FLOOR_MIN, stackBelow = TABLET } =
   const pad = logoTop + sizes.logo;
   const headingTop = h - furnitureTop - sizes.heading;
   const wall = WALLS.four;
-  const scale = Math.max(0.1, headingTop - pad) / wall.height;
+  const scale = Math.max(0.1, headingTop - STACK.wallGap - pad) / wall.height;
   return finish({
     stacked: true,
     tablet,
