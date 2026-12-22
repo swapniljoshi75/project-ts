@@ -28,11 +28,9 @@ function ready(): GoogleModule {
     module.GoogleSignin.configure({
       webClientId: env.googleWebClientId,
       iosClientId: env.googleIosClientId || undefined,
-      // Name and email only. Birthday and gender (user.birthday.read, user.gender.read)
-      // are sensitive scopes that block sign-in until Google verifies the app, so
-      // people enter them on "About you" instead. The API still accepts an access
-      // token to pre-fill them, for when the app is verified.
-      scopes: ['profile', 'email'],
+      // No extra scopes: Google's defaults (name, email, ID token) are all sign-in needs.
+      // Birthday and gender are sensitive scopes that block sign-in until Google verifies
+      // the app, so people enter them on "About you" instead.
     });
     configured = true;
   }
@@ -47,6 +45,8 @@ export async function getGoogleTokens(): Promise<{ idToken: string; accessToken?
   const { GoogleSignin, isSuccessResponse, isErrorWithCode, statusCodes } = ready();
   try {
     await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
+    // Forget any account cached from an earlier attempt (e.g. one granted different scopes).
+    await GoogleSignin.signOut().catch(() => undefined);
     const response = await GoogleSignin.signIn();
     if (!isSuccessResponse(response)) throw new AppError('SIGN_IN_CANCELLED');
     const idToken = response.data.idToken;
