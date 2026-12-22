@@ -16,8 +16,8 @@ The Expo (React Native) app for touchstack. It talks to the touchstack API in [`
 4. **Pick a username** (step 2): Instagram-style (letters, numbers, `_` and `.`, 3–30 characters,
    unique, checked live). Free suggestions from the person's name; the first is filled in, any can
    be picked or edited. Returning people skip both steps.
-5. **Home**: an empty page for now, with **Edit profile** (all fields) and **Log out**. Logging
-   out ends the session; the account and profile stay.
+5. **Wall page** (home): empty for now, with only a log-out button. Logging out ends the
+   session; the account and profile stay.
 
 Everything after the landing page is plain white (`whitePalette`, applied by `<Screen>`); only the
 landing page keeps the wall, room and lamp.
@@ -95,11 +95,10 @@ mobile/
    │  ├─ index.tsx                 # landing page (with Continue with Google)
    │  ├─ about-you.tsx             # sign-up step 1: name, DOB, gender (pre-filled from Google)
    │  ├─ choose-username.tsx       # sign-up step 2: username + suggestions
-   │  ├─ home.tsx                  # empty home, edit profile, log out
-   │  └─ edit-profile.tsx
+   │  └─ home.tsx                  # the wall page (empty), log out
    ├─ features/
    │  ├─ auth/                     # GoogleButton, googleSignIn (native module), authApi
-   │  ├─ profile/                  # ProfileForm, Avatar, profileApi
+   │  ├─ profile/                  # ProfileForm, profileApi
    │  ├─ onboarding/               # UsernameField (+ live availability), DOB field, gender
    │  └─ landing/                  # landing page scene
    ├─ store/auth.store.ts          # session life cycle (Zustand); token in SecureStore

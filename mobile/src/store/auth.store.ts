@@ -5,7 +5,7 @@ import { getGoogleTokens, signOutOfGoogle } from '@/features/auth/services/googl
 import { profileApi } from '@/features/profile/services/profileApi';
 import { AppError, isAppError } from '@/services/api/errors';
 import { SECURE_KEYS, secureStorage } from '@/services/storage/secureStorage';
-import type { DetailsInput, ProfileInput, User } from '@/types/user';
+import type { DetailsInput, User } from '@/types/user';
 
 /**
  * Where the person is. The root layout's route guards read this:
@@ -25,7 +25,6 @@ type AuthState = {
   signInWithGoogle: () => Promise<void>;
   saveDetails: (details: DetailsInput) => Promise<User>;
   saveUsername: (username: string) => Promise<User>;
-  saveProfile: (profile: ProfileInput) => Promise<User>;
   /** Back from the username step to the details step (nothing is lost). */
   editDetails: () => void;
   signOut: () => Promise<void>;
@@ -87,7 +86,6 @@ export const useAuthStore = create<AuthState>((set, get) => {
 
     saveDetails: (details) => save((token) => profileApi.saveDetails(token, details)),
     saveUsername: (username) => save((token) => profileApi.saveUsername(token, username)),
-    saveProfile: (profile) => save((token) => profileApi.save(token, profile)),
 
     editDetails() {
       if (get().status === 'needsUsername') set({ status: 'needsDetails' });

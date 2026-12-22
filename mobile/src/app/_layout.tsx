@@ -18,7 +18,7 @@ SplashScreen.preventAutoHideAsync().catch(() => undefined);
  * then shows only the screens that fit where the person is:
  * - signed out: the landing page (with Continue with Google);
  * - signed in, new: "About you" (details from Google), then "Pick a username";
- * - signed in: home and edit profile (signed-in people never see the landing page;
+ * - signed in: the wall page (signed-in people never see the landing page;
  *   they get the splash screen while the session is checked).
  */
 export default function RootLayout() {
@@ -65,7 +65,6 @@ export default function RootLayout() {
           </Stack.Protected>
           <Stack.Protected guard={status === 'signedIn'}>
             <Stack.Screen name="home" />
-            <Stack.Screen name="edit-profile" options={{ animation: 'slide_from_right' }} />
           </Stack.Protected>
         </Stack>
       )}

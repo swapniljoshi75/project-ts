@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
+import { ChevronLeft } from 'lucide-react-native';
 import { Button } from '@/components/common/Button';
 import { FieldMessage } from '@/components/forms/FieldMessage';
 import { Screen } from '@/components/layout/Screen';
-import { ScreenHeader } from '@/components/layout/ScreenHeader';
+import { IconButton } from '@/components/common/IconButton';
 import { UsernameField } from '@/features/onboarding/components/UsernameField';
 import { useUsernameAvailability } from '@/features/onboarding/hooks/useUsernameAvailability';
 import { profileApi } from '@/features/profile/services/profileApi';
@@ -65,13 +66,15 @@ export default function ChooseUsernameScreen() {
 
   return (
     <Screen
-      header={<ScreenHeader onBack={editDetails} />}
       footer={<Button label="Continue" onPress={submit} loading={saving} disabled={!ready} testID="username-submit" />}
     >
       <Animated.View entering={FadeInDown.duration(450)} style={styles.intro}>
-        <Text style={[styles.title, { color: palette.ink }]} accessibilityRole="header">
-          Pick a username
-        </Text>
+        <View style={styles.titleRow}>
+          <IconButton icon={ChevronLeft} onPress={editDetails} accessibilityLabel="Back to your details" />
+          <Text style={[styles.title, { color: palette.ink }]} accessibilityRole="header">
+            Pick a username
+          </Text>
+        </View>
         <Text style={[styles.body, { color: palette.inkSoft }]}>This is how friends find you. You can change it later.</Text>
       </Animated.View>
 
@@ -125,7 +128,8 @@ export default function ChooseUsernameScreen() {
 }
 
 const styles = StyleSheet.create({
-  intro: { marginTop: 8, marginBottom: 28 },
+  intro: { marginTop: 16, marginBottom: 28 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginLeft: -4 },
   title: {
     fontFamily: fonts.serif,
     fontSize: 32,
