@@ -160,25 +160,7 @@ function Sticker({ sticker }) {
   );
 }
 
-/** Quote art: posters hang as unframed prints; a cut-out (the hexagon) casts its shadow from its own shape. */
-function Art({ item }) {
-  if (item.cutout) {
-    return (
-      <div className="relative" style={{ width: item.w }}>
-        <img src={item.src} alt="" loading="eager" draggable="false" className="wall-cutout block w-full" style={{ height: item.h }} />
-        <Extras item={item} />
-      </div>
-    );
-  }
-  return (
-    <div className="wall-shadow relative" style={{ width: item.w }}>
-      <Img src={item.src} height={item.h} />
-      <Extras item={item} />
-    </div>
-  );
-}
-
-const VIEWS = { polaroid: Polaroid, print: Print, frame: Frame, art: Art, quote: Quote, note: Note, tickets: Tickets, strip: Strip };
+const VIEWS = { polaroid: Polaroid, print: Print, frame: Frame, quote: Quote, note: Note, tickets: Tickets, strip: Strip };
 
 /** One decorative item pinned to the landing-page wall. */
 export function WallItem({ item }) {
