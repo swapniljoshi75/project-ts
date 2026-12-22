@@ -2,3 +2,6 @@ node_modules
 dist
 *.local
 .DS_Store
+
+# Lockfiles are not committed (team choice)
+package-lock.json
