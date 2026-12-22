@@ -245,38 +245,3 @@ export function appearDelays(items, { start = 250, total = 1900, alreadyUp = 0.2
   const step = popping.length > 1 ? total / (popping.length - 1) : 0;
   return Object.fromEntries(popping.map((id, rank) => [id, Math.round(start + rank * step)]));
 }
-
-/**
- * Keeps the sample wall alive: every few seconds two photos fade out and come
- * back with their pictures swapped, so new photos keep appearing in random
- * spots. Calls onChange({ src: { id: src }, hidden: Set<id> }) on every step.
- * Plain JS (no React) so the web and the app share it. Returns a stop function.
- */
-export function startWallShuffle(items, onChange, { every = 2200, fade = 550, delay = 0, random = Math.random } = {}) {
-  const photos = items.filter((item) => item.src).map((item) => item.id);
-  if (photos.length < 2) return () => {};
-  const src = Object.fromEntries(items.filter((item) => item.src).map((item) => [item.id, item.src]));
-  let hidden = new Set();
-  const timers = new Set();
-  const later = (fn, ms) => {
-    const t = setTimeout(() => (timers.delete(t), fn()), ms);
-    timers.add(t);
-  };
-  const emit = () => onChange({ src: { ...src }, hidden: new Set(hidden) });
-
-  const step = () => {
-    const a = photos[Math.floor(random() * photos.length)];
-    let b = a;
-    while (b === a) b = photos[Math.floor(random() * photos.length)];
-    hidden = new Set([a, b]);
-    emit();
-    later(() => {
-      [src[a], src[b]] = [src[b], src[a]];
-      hidden = new Set();
-      emit();
-    }, fade + 150);
-    later(step, every);
-  };
-  later(step, delay);
-  return () => timers.forEach(clearTimeout);
-}

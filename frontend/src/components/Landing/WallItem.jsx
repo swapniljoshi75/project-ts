@@ -128,13 +128,10 @@ function Sticker({ sticker }) {
 const VIEWS = { polaroid: Polaroid, print: Print, frame: Frame, quote: Quote, note: Note };
 
 /** One decorative item pinned to the landing-page wall. */
-export function WallItem({ item, delay, hidden }) {
+export function WallItem({ item, delay }) {
   const View = VIEWS[item.type];
   return (
-    <div
-      className="absolute origin-top-left transition-opacity duration-500 ease-out"
-      style={{ left: item.x, top: item.y, rotate: `${item.rotate}deg`, scale: ITEM_SCALE, opacity: hidden ? 0 : 1 }}
-    >
+    <div className="absolute origin-top-left" style={{ left: item.x, top: item.y, rotate: `${item.rotate}deg`, scale: ITEM_SCALE }}>
       <div className={delay == null ? 'relative' : 'wall-pop relative'} style={delay == null ? undefined : { animationDelay: `${delay}ms` }}>
         <View item={item} />
         <Sticker sticker={item.sticker} />
