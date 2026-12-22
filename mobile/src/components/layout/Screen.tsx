@@ -23,7 +23,8 @@ export function Screen({ children, header, footer, contentStyle, scroll = true }
     <ScrollView
       contentContainerStyle={[styles.content, contentStyle]}
       keyboardShouldPersistTaps="handled"
-      keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+      // Android: 'on-drag' closes the keyboard as soon as it opens (the resize scrolls the page).
+      keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'none'}
       showsVerticalScrollIndicator={false}
     >
       {children}
