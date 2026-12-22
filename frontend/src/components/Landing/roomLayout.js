@@ -7,7 +7,7 @@ import { buildWall } from './wallItems';
  * phone view and the app lay out the room with exactly the same numbers.
  *
  * Wide screens (>= WIDE_SCREEN): 3 rows of large photos, card in the corner.
- * Medium screens (web only, TABLET up to WIDE_SCREEN): 5 rows of photos, the card centered.
+ * Medium screens (web only, TABLET up to WIDE_SCREEN): 4 rows of photos, the card centered.
  * Smaller screens (phones; tablets too in the app) stack everything, with no card:
  *   the logo at the top, 4 rows of photos, then the "Every moment deserves…"
  *   heading and the main button on the bare wall, the furniture and the floor.
@@ -18,7 +18,6 @@ export const WALLS = {
   // The wide wall is one strip of 12 columns, using the first 16 regular photos.
   wide: buildWall(3, { columns: 12, small: true, photoLimit: 16 }),
   four: buildWall(4),
-  five: buildWall(5),
 };
 
 /** How far the couch back rises above the bottom of the screen, in room-scene units (see Room.jsx). */
@@ -71,10 +70,10 @@ export function layoutRoom(w, h, { floorMin = FLOOR_MIN, stackBelow = TABLET } =
   }
 
   if (w >= stackBelow) {
-    // Medium screens: 5 rows of photos above the furniture, the card centered over them.
+    // Medium screens: 4 rows of photos above the furniture, the card centered over them.
     const floorLift = Math.max(0, floorMin - 120 * roomScale);
     const pad = 20;
-    const wall = WALLS.five;
+    const wall = WALLS.four;
     const scale = (h - floorLift - FURNITURE_TOP * roomScale - 10 - pad) / wall.height;
     const cardBottom = 300 * roomScale + Math.max(0, 66 - 120 * roomScale);
     return finish({ stacked: false, w, wall, scale, pad, roomScale, couchCut: COUCH_CUT.wide, floorLift, floorHeight: 120 * roomScale + floorLift, cardBottom });
