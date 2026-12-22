@@ -13,7 +13,7 @@ const localApi = Platform.OS === 'android' ? 'http://10.0.2.2:4000' : 'http://lo
 const googleWebClientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID ?? '';
 
 export const env = {
-  /** The touchstack API (server/), without a trailing slash. */
+  /** The touchstack API (backend/), without a trailing slash. */
   apiUrl: (process.env.EXPO_PUBLIC_API_URL || localApi).replace(/\/$/, ''),
   /** Google "Web application" client ID: the ID tokens the app gets are issued to it, and the API checks for it. */
   googleWebClientId,

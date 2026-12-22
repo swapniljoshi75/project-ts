@@ -6,7 +6,7 @@ import { normalizeUsername } from '@/utils/username';
 
 /**
  * The profile rules, checked as people type. The API enforces the same rules
- * (server/src/users/validation.ts); keep the two in step.
+ * (backend/src/users/validation.ts); keep the two in step.
  */
 
 export const USERNAME_RULES = `${USERNAME_MIN}–${USERNAME_MAX} characters: letters, numbers, underscores and periods.`;

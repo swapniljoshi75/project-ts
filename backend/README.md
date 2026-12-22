@@ -1,4 +1,4 @@
-# touchstack API
+# touchstack backend (API)
 
 Node.js (Express 5, TypeScript) + PostgreSQL. Serves the mobile app (`../mobile`).
 
@@ -7,7 +7,7 @@ Node.js (Express 5, TypeScript) + PostgreSQL. Serves the mobile app (`../mobile`
 Needs Node.js 22+ and PostgreSQL 14+.
 
 ```bash
-cd server
+cd backend
 npm install
 cp .env.example .env              # set DATABASE_URL and JWT_SECRET
 createdb touchstack               # or create it any way you like

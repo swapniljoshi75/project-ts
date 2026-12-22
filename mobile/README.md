@@ -2,7 +2,7 @@
 
 > *Every moment deserves a place.*
 
-The Expo (React Native) app for touchstack. It talks to the touchstack API in [`../server`](../server)
+The Expo (React Native) app for touchstack. It talks to the touchstack API in [`../backend`](../backend)
 (Node.js + PostgreSQL).
 
 ## What it does today
@@ -28,10 +28,10 @@ and the profile form can't be reopened once it is done.
 
 ## Run it
 
-You need the API running first (see [`../server/README.md`](../server/README.md)):
+You need the API running first (see [`../backend/README.md`](../backend/README.md)):
 
 ```bash
-cd server && npm install && npm run dev      # API on http://localhost:4000
+cd backend && npm install && npm run dev      # API on http://localhost:4000
 ```
 
 Then the app:
@@ -69,13 +69,13 @@ To turn on real Google sign-in, create OAuth clients in the Google Cloud console
 Credentials), in one project:
 
 1. **Web application** client. Its ID goes in `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` (app) and
-   `GOOGLE_CLIENT_IDS` (server). The app asks Google for ID tokens issued to this client, and the
+   `GOOGLE_CLIENT_IDS` (backend). The app asks Google for ID tokens issued to this client, and the
    API checks them.
 2. **Android** client: package `com.touchstack.app` and the SHA-1 of the signing key
    (`cd android && ./gradlew signingReport` after the first `npx expo run:android`; add the
    release/Play key later too).
 3. **iOS** client: bundle ID `com.touchstack.app`. Its ID goes in
-   `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` (and in `GOOGLE_CLIENT_IDS` on the server). `app.config.js`
+   `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` (and in `GOOGLE_CLIENT_IDS` on the backend). `app.config.js`
    adds the URL scheme iOS needs from it.
 
 4. Enable the **People API** in the same project. The app asks for the `user.birthday.read` and

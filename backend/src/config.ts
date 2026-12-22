@@ -8,7 +8,7 @@ function list(value: string | undefined): string[] {
 
 function required(name: string): string {
   const value = process.env[name];
-  if (!value) throw new Error(`Missing environment variable ${name} (see server/.env.example).`);
+  if (!value) throw new Error(`Missing environment variable ${name} (see backend/.env.example).`);
   return value;
 }
 

@@ -8,7 +8,7 @@ export const GENDER_LABELS: Record<Gender, string> = {
   prefer_not_to_say: 'Prefer not to say',
 };
 
-/** The signed-in user, as the API returns it (server/src/users/repository.ts). */
+/** The signed-in user, as the API returns it (backend/src/users/repository.ts). */
 export type User = {
   id: string;
   email: string | null;

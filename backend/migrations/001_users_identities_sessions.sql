@@ -3,7 +3,7 @@
 -- Designed to grow: a user can later link more sign-in methods (a verified
 -- mobile number next to Google), and walls, wall members (admin / member
 -- roles, like group chats), friend requests, friendships and friend lists
--- will reference users.id. See server/README.md, "Data model".
+-- will reference users.id. See backend/README.md, "Data model".
 
 create extension if not exists citext;
 

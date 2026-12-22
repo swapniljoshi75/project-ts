@@ -5,7 +5,7 @@ import type { User } from '@/types/user';
 
 /**
  * The session life cycle against a fake API: sign in, finish the profile,
- * restart the app, log out. (The real API has its own tests in server/test.)
+ * restart the app, log out. (The real API has its own tests in backend/test.)
  */
 const user = (overrides: Partial<User> = {}): User => ({
   id: 'u1',

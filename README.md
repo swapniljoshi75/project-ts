@@ -34,10 +34,10 @@ Then open http://localhost:5173.
 
 The Expo (React Native) app lives in [`mobile/`](mobile/README.md): splash, landing page, Google
 sign-in, profile setup, and an empty home with edit profile and log out. Its API (Node.js +
-PostgreSQL) lives in [`server/`](server/README.md).
+PostgreSQL) lives in [`backend/`](backend/README.md).
 
 ```bash
-cd server && npm install && npm run dev       # API on :4000 (needs PostgreSQL, see server/README.md)
+cd backend && npm install && npm run dev       # API on :4000 (needs PostgreSQL, see backend/README.md)
 cd mobile && npm install && npx expo run:android
 ```
 

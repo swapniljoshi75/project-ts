@@ -1,7 +1,7 @@
 /**
  * One error type for the whole app. Services throw an AppError with a stable
  * `code`; screens show `message`, which is always safe to show to a person.
- * Codes match the API's (server/src/http/errors.ts) plus app-only ones.
+ * Codes match the API's (backend/src/http/errors.ts) plus app-only ones.
  */
 export type AppErrorCode =
   | 'NETWORK'
