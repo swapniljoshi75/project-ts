@@ -32,7 +32,6 @@ All images are free photos from [Unsplash](https://unsplash.com), used under the
 | holding-hands.jpg | photo-1520854221256-17451cc331bf |
 | party.jpg | photo-1517457373958-b7bdd4587205 |
 | portrait-pink.jpg | photo-1500917293891-ef795e70e1f6 |
-| baby-toys.jpg | photo-1515488042361-ee00e0ddd4e4 |
 | friends-jump.jpg | photo-1506869640319-fe1a24fd76dc |
 | smile-denim.jpg | photo-1517841905240-472988babdf9 |
 | little-photographer.jpg | photo-1516627145497-ae6968895b74 |

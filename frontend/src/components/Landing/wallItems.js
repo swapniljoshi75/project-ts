@@ -84,7 +84,6 @@ const SMALL_PHOTOS = [
   { type: 'print', src: photo('mother-son-beach'), w: 140, h: 100, tape: 4 },
 
   { type: 'frame', src: photo('hat-smile'), w: 126, h: 140, finish: 'white' },
-  { type: 'print', src: photo('baby-toys'), w: 140, h: 110, pin: '#3e8a7a', sticker: { kind: 'heart', color: '#e46a8a', corner: 'tr', tilt: 12, size: 36 } },
   { type: 'polaroid', src: photo('bike-ride'), w: 170, h: 125, caption: 'sundays', tape: 1 },
   { type: 'print', src: photo('dad-kids'), w: 140, h: 100, tape: 6 },
 

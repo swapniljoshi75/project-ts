@@ -5,7 +5,6 @@
 export const WALL_PHOTOS: Record<string, number> = {
   'art-day': require('../../../../frontend/public/wall/art-day.jpg'),
   'baby-first-bite': require('../../../../frontend/public/wall/baby-first-bite.jpg'),
-  'baby-toys': require('../../../../frontend/public/wall/baby-toys.jpg'),
   'big-win': require('../../../../frontend/public/wall/big-win.jpg'),
   'bike-ride': require('../../../../frontend/public/wall/bike-ride.jpg'),
   'booth-1': require('../../../../frontend/public/wall/booth-1.jpg'),
