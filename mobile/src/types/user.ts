@@ -20,17 +20,22 @@ export type User = {
   dateOfBirth: string | null;
   gender: Gender | null;
   avatarUrl: string | null;
+  /** Sign-up step 1 done: name, date of birth and gender confirmed. */
+  detailsConfirmed: boolean;
+  /** Sign-up done: details confirmed and a username chosen. */
   isProfileComplete: boolean;
   createdAt: string;
   updatedAt: string;
   lastLoginAt: string;
 };
 
-/** The profile form: sent to finish sign-up and to edit the profile. */
-export type ProfileInput = {
-  username: string;
+/** Sign-up step 1: the details from Google, checked by the person. */
+export type DetailsInput = {
   firstName: string;
   lastName: string;
   dateOfBirth: string;
   gender: Gender;
 };
+
+/** Edit profile: everything at once. */
+export type ProfileInput = DetailsInput & { username: string };

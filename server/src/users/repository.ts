@@ -1,6 +1,6 @@
 import type { Db } from '../db/pool.js';
 import { HttpError } from '../http/errors.js';
-import type { ProfileInput } from './validation.js';
+import type { DetailsInput, ProfileInput } from './validation.js';
 
 export type Gender = 'male' | 'female' | 'other' | 'prefer_not_to_say';
 
@@ -14,6 +14,9 @@ export type User = {
   dateOfBirth: string | null;
   gender: Gender | null;
   avatarUrl: string | null;
+  /** Sign-up step 1 (name, date of birth, gender) is done. */
+  detailsConfirmed: boolean;
+  /** Sign-up is done: details confirmed and a username chosen. */
   isProfileComplete: boolean;
   createdAt: string;
   updatedAt: string;
@@ -29,6 +32,7 @@ type Row = {
   date_of_birth: string | null;
   gender: Gender | null;
   avatar_url: string | null;
+  details_confirmed_at: Date | null;
   profile_completed_at: Date | null;
   created_at: Date;
   updated_at: Date;
@@ -44,6 +48,7 @@ const toUser = (row: Row): User => ({
   dateOfBirth: row.date_of_birth,
   gender: row.gender,
   avatarUrl: row.avatar_url,
+  detailsConfirmed: row.details_confirmed_at !== null,
   isProfileComplete: row.profile_completed_at !== null,
   createdAt: row.created_at.toISOString(),
   updatedAt: row.updated_at.toISOString(),
@@ -58,6 +63,9 @@ export type Identity = {
   firstName: string | null;
   lastName: string | null;
   avatarUrl: string | null;
+  /** Only when the person shared them with Google: used to pre-fill sign-up. */
+  dateOfBirth?: string | null;
+  gender?: Gender | null;
 };
 
 const isUniqueViolation = (error: unknown, constraint: string) =>
@@ -93,8 +101,8 @@ export class UserRepository {
         userId = byEmail?.rows[0]?.id;
         if (!userId) {
           const created = await client.query<{ id: string }>(
-            'insert into users (email, first_name, last_name, avatar_url) values ($1, $2, $3, $4) returning id',
-            [identity.email, identity.firstName, identity.lastName, identity.avatarUrl],
+            'insert into users (email, first_name, last_name, avatar_url, date_of_birth, gender) values ($1, $2, $3, $4, $5, $6) returning id',
+            [identity.email, identity.firstName, identity.lastName, identity.avatarUrl, identity.dateOfBirth ?? null, identity.gender ?? null],
           );
           userId = created.rows[0]!.id;
           isNew = true;
@@ -106,7 +114,19 @@ export class UserRepository {
           identity.email,
         ]);
       }
-      const { rows } = await client.query<Row>('update users set last_login_at = now() where id = $1 returning *', [userId]);
+      // Until the person confirms their details, keep the pre-fill fresh from what Google shares.
+      const { rows } = await client.query<Row>(
+        `update users
+            set last_login_at = now(),
+                first_name = case when details_confirmed_at is null then coalesce(first_name, $2) else first_name end,
+                last_name = case when details_confirmed_at is null then coalesce(last_name, $3) else last_name end,
+                date_of_birth = case when details_confirmed_at is null then coalesce(date_of_birth, $4) else date_of_birth end,
+                gender = case when details_confirmed_at is null then coalesce(gender, $5) else gender end,
+                avatar_url = coalesce(avatar_url, $6)
+          where id = $1
+        returning *`,
+        [userId, identity.firstName, identity.lastName, identity.dateOfBirth ?? null, identity.gender ?? null, identity.avatarUrl],
+      );
       await client.query('commit');
       return { user: toUser(rows[0]!), isNew };
     } catch (error) {
@@ -122,17 +142,48 @@ export class UserRepository {
     return !rows[0] || rows[0].id === excludeUserId;
   }
 
-  /** Sets the profile (first time or an edit). Marks it complete the first time. */
+  /** Of these usernames, the ones nobody has yet. */
+  async freeUsernames(candidates: string[]): Promise<string[]> {
+    const { rows } = await this.db.query<{ username: string }>('select username from users where username = any($1::citext[])', [candidates]);
+    const taken = new Set(rows.map((row) => row.username.toLowerCase()));
+    return candidates.filter((name) => !taken.has(name));
+  }
+
+  /** Sign-up step 1: confirm name, date of birth and gender. */
+  async saveDetails(id: string, input: DetailsInput): Promise<User> {
+    return this.update(
+      id,
+      `first_name = $2, last_name = $3, date_of_birth = $4, gender = $5,
+       details_confirmed_at = coalesce(details_confirmed_at, now()),
+       profile_completed_at = case when username is not null then coalesce(profile_completed_at, now()) end`,
+      [input.firstName, input.lastName, input.dateOfBirth, input.gender],
+    );
+  }
+
+  /** Sign-up step 2 (or a later change): the username. Finishes sign-up once the details are confirmed. */
+  async saveUsername(id: string, username: string): Promise<User> {
+    return this.update(
+      id,
+      `username = $2,
+       profile_completed_at = case when details_confirmed_at is not null then coalesce(profile_completed_at, now()) end`,
+      [username],
+    );
+  }
+
+  /** Edit profile: everything at once. */
   async saveProfile(id: string, input: ProfileInput): Promise<User> {
+    return this.update(
+      id,
+      `username = $2, first_name = $3, last_name = $4, date_of_birth = $5, gender = $6,
+       details_confirmed_at = coalesce(details_confirmed_at, now()),
+       profile_completed_at = coalesce(profile_completed_at, now())`,
+      [input.username, input.firstName, input.lastName, input.dateOfBirth, input.gender],
+    );
+  }
+
+  private async update(id: string, assignments: string, values: unknown[]): Promise<User> {
     try {
-      const { rows } = await this.db.query<Row>(
-        `update users
-            set username = $2, first_name = $3, last_name = $4, date_of_birth = $5, gender = $6,
-                profile_completed_at = coalesce(profile_completed_at, now()), updated_at = now()
-          where id = $1
-        returning *`,
-        [id, input.username, input.firstName, input.lastName, input.dateOfBirth, input.gender],
-      );
+      const { rows } = await this.db.query<Row>(`update users set ${assignments}, updated_at = now() where id = $1 returning *`, [id, ...values]);
       if (!rows[0]) throw new HttpError(404, 'NOT_FOUND', 'This account no longer exists.');
       return toUser(rows[0]);
     } catch (error) {

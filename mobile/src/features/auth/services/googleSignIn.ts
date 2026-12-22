@@ -28,7 +28,9 @@ function ready(): GoogleModule {
     module.GoogleSignin.configure({
       webClientId: env.googleWebClientId,
       iosClientId: env.googleIosClientId || undefined,
-      scopes: ['profile', 'email'],
+      // Birthday and gender, when the person has shared them with Google, pre-fill sign-up.
+      // (Sensitive scopes: Google shows an "unverified app" notice until the app passes its review.)
+      scopes: ['profile', 'email', 'https://www.googleapis.com/auth/user.birthday.read', 'https://www.googleapis.com/auth/user.gender.read'],
     });
     configured = true;
   }
@@ -36,18 +38,22 @@ function ready(): GoogleModule {
 }
 
 /**
- * Opens Google's account picker and returns an ID token for the API to verify.
- * Throws SIGN_IN_CANCELLED if the person closes it.
+ * Opens Google's account picker and returns an ID token for the API to verify,
+ * plus an access token for reading birthday and gender. Throws
+ * SIGN_IN_CANCELLED if the person closes it.
  */
-export async function getGoogleIdToken(): Promise<string> {
+export async function getGoogleTokens(): Promise<{ idToken: string; accessToken?: string }> {
   const { GoogleSignin, isSuccessResponse, isErrorWithCode, statusCodes } = ready();
   try {
     await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
     const response = await GoogleSignin.signIn();
     if (!isSuccessResponse(response)) throw new AppError('SIGN_IN_CANCELLED');
-    const token = response.data.idToken;
-    if (!token) throw new AppError('INVALID_GOOGLE_TOKEN', 'Google didn’t return an ID token. Check the Web client ID.');
-    return token;
+    const idToken = response.data.idToken;
+    if (!idToken) throw new AppError('INVALID_GOOGLE_TOKEN', 'Google didn’t return an ID token. Check the Web client ID.');
+    const accessToken = await GoogleSignin.getTokens()
+      .then((tokens) => tokens.accessToken)
+      .catch(() => undefined);
+    return { idToken, accessToken };
   } catch (error) {
     if (error instanceof AppError) throw error;
     if (isErrorWithCode(error)) {

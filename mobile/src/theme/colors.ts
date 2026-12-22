@@ -77,6 +77,21 @@ export const lightPalette: Palette = {
   scrim: 'rgba(30, 18, 8, 0.45)',
 };
 
+/** The app outside the landing page: clean white, with the same ink and accent. */
+export const whitePalette: Palette = {
+  ...lightPalette,
+  wall: '#ffffff',
+  page: '#ffffff',
+  paper: '#ffffff',
+  cream: '#f7f4ef',
+  card: '#ffffff',
+  cardEnd: '#ffffff',
+  cardBorder: 'rgba(43, 36, 32, 0.08)',
+  field: '#f8f6f3',
+  fieldBorder: '#ebe6df',
+  divider: '#efebe5',
+};
+
 export const darkPalette: Palette = {
   mode: 'dark',
   wall: '#323234',

@@ -28,12 +28,15 @@ For tests, create `.env.test` like `.env` but with its own database, e.g.
 
 | Method | Path | |
 | --- | --- | --- |
-| POST | `/auth/google` `{ idToken }` | Verify a Google ID token; find or create the user; returns `{ token, user, isNew }` |
+| POST | `/auth/google` `{ idToken, accessToken? }` | Verify a Google ID token; find or create the user (birthday and gender pre-filled from the People API when the access token allows); returns `{ token, user, isNew }` |
 | POST | `/auth/dev` `{ email, firstName?, lastName? }` | Development-only sign-in (needs `ALLOW_DEV_SIGN_IN=true`; always off in production) |
 | POST | `/auth/logout` | End this session (the user is kept) |
 | GET | `/me` | The signed-in user |
-| PUT | `/me/profile` `{ username, firstName, lastName, dateOfBirth, gender }` | Finish or edit the profile |
+| PUT | `/me/details` `{ firstName, lastName, dateOfBirth, gender }` | Sign-up step 1 |
+| PUT | `/me/username` `{ username }` | Sign-up step 2 (finishes sign-up) |
+| PUT | `/me/profile` `{ username, firstName, lastName, dateOfBirth, gender }` | Edit everything |
 | GET | `/usernames/availability?username=` | Is a username free (and valid)? |
+| GET | `/usernames/suggestions` | Up to 5 free usernames from the person's name |
 
 Signed-in requests send `Authorization: Bearer <token>`. Errors are
 `{ error: { code, message, fields? } }`, e.g. `USERNAME_TAKEN` (409) or `INVALID_INPUT` (400).
@@ -46,7 +49,7 @@ immediately. Google tokens are checked for signature, expiry and audience (`GOOG
 Today (`migrations/001_users_identities_sessions.sql`):
 
 - **users**: email, first/last name, username (unique, case-insensitive), date of birth, gender,
-  avatar URL, `profile_completed_at`; plus `phone_number` / `phone_verified_at` for later.
+  avatar URL, `details_confirmed_at` (step 1), `profile_completed_at` (sign-up done); plus `phone_number` / `phone_verified_at` for later.
 - **auth_identities**: how a user signs in (`google` now; `phone` later), unique per provider
   account. A user can have several, so a mobile number can be added as a second way in or a
   required check without a new account.

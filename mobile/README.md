@@ -7,17 +7,20 @@ The Expo (React Native) app for touchstack. It talks to the touchstack API in [`
 
 ## What it does today
 
-1. **Splash screen** at every launch while the saved session is checked. Signed-in people stay on
-   it for a moment and then go straight into the app, never to the landing page.
-2. **Landing page** (signed-out people only): the web landing page rebuilt natively. **Design Your
-   Own Wall** opens sign-in.
-3. **Sign in with Google.** New people go on to set up their profile; returning people with a
-   profile go straight to home.
-4. **Profile setup**, on one page: an Instagram-style username (checked live: letters, numbers,
-   `_` and `.`, 3–30 characters, unique), first name, last name, date of birth (native picker, 13+)
-   and gender.
-5. **Home**: an empty page for now, with **Edit profile** (same form, filled in) and **Log out**.
-   Logging out ends the session; the account and profile stay.
+1. **Splash screen** (white) at every launch while the saved session is checked. Signed-in people
+   stay on it for a moment and then go straight into the app, never to the landing page.
+2. **Landing page** (signed-out people only): the web landing page rebuilt natively, with
+   **Continue with Google** on its card.
+3. **About you** (sign-up step 1): first and last name, date of birth (native picker, 13+) and
+   gender, pre-filled with whatever the Google account shares, all editable.
+4. **Pick a username** (step 2): Instagram-style (letters, numbers, `_` and `.`, 3–30 characters,
+   unique, checked live). Free suggestions from the person's name; the first is filled in, any can
+   be picked or edited. Returning people skip both steps.
+5. **Home**: an empty page for now, with **Edit profile** (all fields) and **Log out**. Logging
+   out ends the session; the account and profile stay.
+
+Everything after the landing page is plain white (`whitePalette`, applied by `<Screen>`); only the
+landing page keeps the wall, room and lamp.
 
 Route guards in `src/app/_layout.tsx` show only the screens that fit where the person is
 (signed out / profile not set up / signed in), so back can't return to sign-in after signing in,
@@ -75,6 +78,11 @@ Credentials), in one project:
    `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` (and in `GOOGLE_CLIENT_IDS` on the server). `app.config.js`
    adds the URL scheme iOS needs from it.
 
+4. Enable the **People API** in the same project. The app asks for the `user.birthday.read` and
+   `user.gender.read` scopes to pre-fill sign-up; Google calls these sensitive, so the consent
+   screen shows an "unverified app" notice until the app passes Google's verification (fine for
+   testing with test users).
+
 Then rebuild the app (`npx expo run:android`).
 
 ## Structure
@@ -84,9 +92,9 @@ mobile/
 ├─ app.json, app.config.js, metro.config.js, tsconfig.json, .env.example
 └─ src/
    ├─ app/                         # Expo Router screens + route guards (_layout.tsx)
-   │  ├─ index.tsx                 # landing page
-   │  ├─ sign-in.tsx               # Continue with Google
-   │  ├─ setup-profile.tsx         # username, name, DOB, gender
+   │  ├─ index.tsx                 # landing page (with Continue with Google)
+   │  ├─ about-you.tsx             # sign-up step 1: name, DOB, gender (pre-filled from Google)
+   │  ├─ choose-username.tsx       # sign-up step 2: username + suggestions
    │  ├─ home.tsx                  # empty home, edit profile, log out
    │  └─ edit-profile.tsx
    ├─ features/

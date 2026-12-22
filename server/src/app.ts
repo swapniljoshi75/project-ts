@@ -3,26 +3,31 @@ import express, { Router } from 'express';
 import helmet from 'helmet';
 import { z } from 'zod';
 import { createGoogleVerifier, type GoogleVerifier } from './auth/google.js';
+import { fetchGoogleExtras, type GoogleExtrasFetcher } from './auth/googlePeople.js';
 import { requireAuth } from './auth/middleware.js';
 import { SessionService } from './auth/sessions.js';
 import type { Config } from './config.js';
 import type { Db } from './db/pool.js';
 import { HttpError, errorHandler, notFound } from './http/errors.js';
 import { UserRepository } from './users/repository.js';
-import { normalizeUsername, profileSchema, usernameProblem, usernameQuerySchema } from './users/validation.js';
+import { usernameCandidates } from './users/suggestions.js';
+import { detailsSchema, normalizeUsername, profileSchema, usernameBodySchema, usernameProblem, usernameQuerySchema } from './users/validation.js';
 
-export type AppDeps = { config: Config; db: Db; verifyGoogle?: GoogleVerifier };
+export type AppDeps = { config: Config; db: Db; verifyGoogle?: GoogleVerifier; googleExtras?: GoogleExtrasFetcher };
 
 /**
  * The HTTP API (all under /v1):
- *   POST /auth/google              sign in with a Google ID token
+ *   POST /auth/google              sign in with a Google ID token (+ access token to pre-fill birthday/gender)
  *   POST /auth/dev                 development-only sign in (no Google)
  *   POST /auth/logout              end this session (the user is kept)
  *   GET  /me                       the signed-in user
- *   PUT  /me/profile               finish or edit the profile
+ *   PUT  /me/details               sign-up step 1: name, date of birth, gender
+ *   PUT  /me/username              sign-up step 2: username
+ *   PUT  /me/profile               edit everything
  *   GET  /usernames/availability   is a username free?
+ *   GET  /usernames/suggestions    free usernames based on the person's name
  */
-export function createApp({ config, db, verifyGoogle = createGoogleVerifier(config.googleClientIds) }: AppDeps) {
+export function createApp({ config, db, verifyGoogle = createGoogleVerifier(config.googleClientIds), googleExtras = fetchGoogleExtras }: AppDeps) {
   const users = new UserRepository(db);
   const sessions = new SessionService(db, config.jwtSecret, config.sessionTtlDays);
   const auth = requireAuth(sessions);
@@ -48,10 +53,13 @@ export function createApp({ config, db, verifyGoogle = createGoogleVerifier(conf
   };
 
   v1.post('/auth/google', async (req, res) => {
-    const { idToken } = z.object({ idToken: z.string().min(1, 'Missing Google token.') }).parse(req.body);
+    const { idToken, accessToken } = z
+      .object({ idToken: z.string().min(1, 'Missing Google token.'), accessToken: z.string().optional() })
+      .parse(req.body);
     const identity = await verifyGoogle(idToken);
     if (!identity) throw new HttpError(401, 'INVALID_GOOGLE_TOKEN', 'Google sign-in could not be verified. Please try again.');
-    res.json(await startSession(identity, req.get('user-agent')));
+    const extras = accessToken ? await googleExtras(accessToken, identity.providerUserId) : null;
+    res.json(await startSession({ ...identity, ...extras }, req.get('user-agent')));
   });
 
   v1.post('/auth/dev', async (req, res) => {
@@ -61,11 +69,23 @@ export function createApp({ config, db, verifyGoogle = createGoogleVerifier(conf
         email: z.email().transform((email) => email.toLowerCase()),
         firstName: z.string().trim().max(50).optional(),
         lastName: z.string().trim().max(50).optional(),
+        // Stand-ins for what Google may share, to try the pre-filled form.
+        dateOfBirth: z.iso.date().optional(),
+        gender: z.enum(['male', 'female', 'other', 'prefer_not_to_say']).optional(),
       })
       .parse(req.body);
     res.json(
       await startSession(
-        { provider: 'dev', providerUserId: body.email, email: body.email, firstName: body.firstName || null, lastName: body.lastName || null, avatarUrl: null },
+        {
+          provider: 'dev',
+          providerUserId: body.email,
+          email: body.email,
+          firstName: body.firstName || null,
+          lastName: body.lastName || null,
+          avatarUrl: null,
+          dateOfBirth: body.dateOfBirth ?? null,
+          gender: body.gender ?? null,
+        },
         req.get('user-agent'),
       ),
     );
@@ -80,6 +100,21 @@ export function createApp({ config, db, verifyGoogle = createGoogleVerifier(conf
     const user = await users.findById(req.auth!.userId);
     if (!user) throw new HttpError(401, 'UNAUTHENTICATED', 'Please sign in again.');
     res.json({ user });
+  });
+
+  v1.put('/me/details', auth, async (req, res) => {
+    res.json({ user: await users.saveDetails(req.auth!.userId, detailsSchema.parse(req.body)) });
+  });
+
+  v1.put('/me/username', auth, async (req, res) => {
+    res.json({ user: await users.saveUsername(req.auth!.userId, usernameBodySchema.parse(req.body).username) });
+  });
+
+  v1.get('/usernames/suggestions', auth, async (req, res) => {
+    const user = await users.findById(req.auth!.userId);
+    if (!user) throw new HttpError(401, 'UNAUTHENTICATED', 'Please sign in again.');
+    const free = await users.freeUsernames(usernameCandidates(user));
+    res.json({ suggestions: free.slice(0, 5) });
   });
 
   v1.put('/me/profile', auth, async (req, res) => {

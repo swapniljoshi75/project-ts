@@ -42,14 +42,16 @@ const nameField = (label: string) =>
     .min(1, `Enter your ${label}.`)
     .max(NAME_MAX, `Use at most ${NAME_MAX} characters.`);
 
-export const profileSchema = z.object({
-  username: z
-    .string()
-    .transform(normalizeUsername)
-    .superRefine((value, ctx) => {
-      const message = validateUsername(value);
-      if (message) ctx.addIssue({ code: 'custom', message });
-    }),
+const usernameField = z
+  .string()
+  .transform(normalizeUsername)
+  .superRefine((value, ctx) => {
+    const message = validateUsername(value);
+    if (message) ctx.addIssue({ code: 'custom', message });
+  });
+
+/** Sign-up step 1 (and part of edit profile): name, date of birth, gender. */
+export const detailsSchema = z.object({
   firstName: nameField('first name'),
   lastName: nameField('last name'),
   dateOfBirth: z.string().superRefine((value, ctx) => {
@@ -58,6 +60,12 @@ export const profileSchema = z.object({
   }),
   gender: z.enum(GENDERS, { error: 'Choose an option.' }),
 });
+
+/** Sign-up step 2. */
+export const usernameSchema = z.object({ username: usernameField });
+
+/** Edit profile: everything. */
+export const profileSchema = detailsSchema.extend({ username: usernameField });
 
 /** What the form holds while editing (gender may still be unset). */
 export type ProfileFormValues = Omit<z.input<typeof profileSchema>, 'gender'> & { gender: z.input<typeof profileSchema>['gender'] | null };

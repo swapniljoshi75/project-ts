@@ -62,14 +62,20 @@ const dateOfBirth = z
     else if (ageOn(value, today) < MIN_AGE_YEARS) ctx.addIssue({ code: 'custom', message: `You need to be at least ${MIN_AGE_YEARS} to use touchstack.` });
   });
 
-/** The profile form: used to finish sign-up and to edit the profile later. */
-export const profileSchema = z.object({
-  username,
+/** Sign-up step 1: the details Google shared, checked and edited by the person. */
+export const detailsSchema = z.object({
   firstName: name('first name'),
   lastName: name('last name'),
   dateOfBirth,
   gender: z.enum(GENDERS, { error: 'Choose an option.' }),
 });
+export type DetailsInput = z.output<typeof detailsSchema>;
+
+/** Sign-up step 2: the username. */
+export const usernameBodySchema = z.object({ username });
+
+/** Edit profile: everything at once. */
+export const profileSchema = detailsSchema.extend({ username });
 export type ProfileInput = z.output<typeof profileSchema>;
 
 export const usernameQuerySchema = z.object({ username: z.string() });

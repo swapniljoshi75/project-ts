@@ -8,7 +8,7 @@ import { ToastHost } from '@/components/common/ToastHost';
 import { useAppFonts } from '@/hooks/useAppFonts';
 import { useAuthStore } from '@/store/auth.store';
 import { useRoomStore } from '@/store/room.store';
-import { usePalette } from '@/theme';
+import { WhiteTheme, usePalette, whitePalette } from '@/theme';
 
 // Keep the native splash up until the brand fonts are ready.
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
@@ -16,8 +16,8 @@ SplashScreen.preventAutoHideAsync().catch(() => undefined);
 /**
  * The root of the app. It loads fonts, the lamp setting and the saved session,
  * then shows only the screens that fit where the person is:
- * - signed out: the landing page and Google sign-in;
- * - signed in, profile not set up: the profile form;
+ * - signed out: the landing page (with Continue with Google);
+ * - signed in, new: "About you" (details from Google), then "Pick a username";
  * - signed in: home and edit profile (signed-in people never see the landing page;
  *   they get the splash screen while the session is checked).
  */
@@ -44,15 +44,24 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
-      <StatusBar style={palette.mode === 'dark' ? 'light' : 'dark'} />
+      {/* Dark text on the white app; light only on the landing page in the evening. */}
+      <StatusBar style={status === 'signedOut' && palette.mode === 'dark' ? 'light' : 'dark'} />
       {restoring ? null : (
-        <Stack screenOptions={{ headerShown: false, animation: 'fade', contentStyle: { backgroundColor: palette.wall } }}>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            animation: 'fade',
+            contentStyle: { backgroundColor: whitePalette.page },
+          }}
+        >
           <Stack.Protected guard={status === 'signedOut'}>
             <Stack.Screen name="index" />
-            <Stack.Screen name="sign-in" options={{ animation: 'slide_from_right' }} />
           </Stack.Protected>
-          <Stack.Protected guard={status === 'needsProfile'}>
-            <Stack.Screen name="setup-profile" />
+          <Stack.Protected guard={status === 'needsDetails'}>
+            <Stack.Screen name="about-you" />
+          </Stack.Protected>
+          <Stack.Protected guard={status === 'needsUsername'}>
+            <Stack.Screen name="choose-username" options={{ animation: 'slide_from_right' }} />
           </Stack.Protected>
           <Stack.Protected guard={status === 'signedIn'}>
             <Stack.Screen name="home" />
@@ -60,7 +69,9 @@ export default function RootLayout() {
           </Stack.Protected>
         </Stack>
       )}
-      <ToastHost />
+      <WhiteTheme>
+        <ToastHost />
+      </WhiteTheme>
       {splashDone ? null : <AnimatedSplash ready={!restoring} holdForMinimum={status !== 'signedOut'} onFinish={finishSplash} />}
     </SafeAreaProvider>
   );

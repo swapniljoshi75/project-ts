@@ -17,7 +17,10 @@ const verifyGoogle = async (token: string): Promise<Identity | null> => {
   if (kind !== 'good' || !sub) return null;
   return { provider: 'google', providerUserId: sub, email: email ?? null, firstName: 'Asha', lastName: 'Rao', avatarUrl: null };
 };
-const app = createApp({ config, db, verifyGoogle });
+// Stand-in for the People API: the access token "shares" a birthday and gender.
+const googleExtras = async (accessToken: string) =>
+  accessToken === 'people-ok' ? { dateOfBirth: '1994-08-15', gender: 'male' as const } : { dateOfBirth: null, gender: null };
+const app = createApp({ config, db, verifyGoogle, googleExtras });
 
 const profile = { username: 'Asha.Rao', firstName: 'Asha', lastName: 'Rao', dateOfBirth: '1995-04-12', gender: 'female' };
 
@@ -105,6 +108,38 @@ describe('profile', () => {
     const year = new Date().getUTCFullYear() - 10;
     const res = await request(app).put('/v1/me/profile').set(bearer(token)).send({ ...profile, dateOfBirth: `${year}-01-01` }).expect(400);
     assert.match(res.body.error.fields.dateOfBirth, /13/);
+  });
+});
+
+describe('two-step sign-up', () => {
+  const details = { firstName: 'Asha', lastName: 'Rao', dateOfBirth: '1995-04-12', gender: 'female' };
+
+  it('pre-fills birthday and gender that Google shares', async () => {
+    const res = await request(app).post('/v1/auth/google').send({ idToken: 'good:g-1:a@gmail.com', accessToken: 'people-ok' }).expect(200);
+    assert.equal(res.body.user.dateOfBirth, '1994-08-15');
+    assert.equal(res.body.user.gender, 'male');
+    assert.equal(res.body.user.detailsConfirmed, false);
+  });
+
+  it('confirms details, then the username finishes sign-up', async () => {
+    const { token } = await signIn();
+    const step1 = await request(app).put('/v1/me/details').set(bearer(token)).send(details).expect(200);
+    assert.equal(step1.body.user.detailsConfirmed, true);
+    assert.equal(step1.body.user.isProfileComplete, false);
+    const step2 = await request(app).put('/v1/me/username').set(bearer(token)).send({ username: 'asha.rao' }).expect(200);
+    assert.equal(step2.body.user.isProfileComplete, true);
+  });
+
+  it('suggests free usernames from the name', async () => {
+    const a = await signIn('good:g-1:a@gmail.com');
+    await request(app).put('/v1/me/details').set(bearer(a.token)).send(details).expect(200);
+    await request(app).put('/v1/me/username').set(bearer(a.token)).send({ username: 'asha.rao' }).expect(200);
+    const b = await signIn('good:g-2:b@gmail.com');
+    await request(app).put('/v1/me/details').set(bearer(b.token)).send(details).expect(200);
+    const res = await request(app).get('/v1/usernames/suggestions').set(bearer(b.token)).expect(200);
+    assert.equal(res.body.suggestions.length, 5);
+    assert.ok(!res.body.suggestions.includes('asha.rao'), 'taken name is not suggested');
+    assert.equal(res.body.suggestions[0], 'asharao');
   });
 });
 

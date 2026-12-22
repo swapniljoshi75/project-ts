@@ -12,39 +12,45 @@ import { GenderSelector } from '@/features/onboarding/components/GenderSelector'
 import { UsernameField } from '@/features/onboarding/components/UsernameField';
 import { useUsernameAvailability } from '@/features/onboarding/hooks/useUsernameAvailability';
 import { getErrorMessage, isAppError } from '@/services/api/errors';
-import type { ProfileInput } from '@/types/user';
-import { profileSchema, type ProfileFormOutput, type ProfileFormValues } from '@/validation/schemas';
+import type { Gender, ProfileInput } from '@/types/user';
+import { detailsSchema, profileSchema, type ProfileFormOutput, type ProfileFormValues } from '@/validation/schemas';
 
 type Props = {
   initial: ProfileFormValues;
+  /** With the username field (edit profile), or only name, date of birth and gender (sign-up step 1). */
+  withUsername: boolean;
   /** The person's username now (editing), so keeping it counts as fine. */
   currentUsername?: string | null;
   submitLabel: string;
-  onSubmit: (profile: ProfileInput) => Promise<void>;
+  onSubmit: (values: ProfileInput) => Promise<void>;
 };
 
 const FIELDS = ['username', 'firstName', 'lastName', 'dateOfBirth', 'gender'] as const;
 
 /**
- * The whole profile on one page: username (checked live), first and last
- * name, date of birth and gender. Used to finish sign-up and to edit later.
+ * The profile form: first and last name, date of birth and gender, plus the
+ * username (checked live) when editing the profile.
  */
-export function ProfileForm({ initial, currentUsername, submitLabel, onSubmit }: Props) {
+export function ProfileForm({ initial, withUsername, currentUsername, submitLabel, onSubmit }: Props) {
   const [formError, setFormError] = useState<string | null>(null);
   const firstNameRef = useRef<TextInputInstance>(null);
   const lastNameRef = useRef<TextInputInstance>(null);
   const { control, handleSubmit, watch, setError, formState } = useForm<ProfileFormValues, unknown, ProfileFormOutput>({
     // The form allows an unset gender while editing; the schema rejects it on submit.
-    resolver: zodResolver(profileSchema) as unknown as Resolver<ProfileFormValues, unknown, ProfileFormOutput>,
+    resolver: zodResolver(withUsername ? profileSchema : detailsSchema) as unknown as Resolver<
+      ProfileFormValues,
+      unknown,
+      ProfileFormOutput
+    >,
     defaultValues: initial,
     mode: 'onTouched',
   });
-  const availability = useUsernameAvailability(watch('username'), currentUsername);
-  const usernameBlocked = availability.status === 'taken' || availability.status === 'checking';
+  const availability = useUsernameAvailability(withUsername ? watch('username') : '', currentUsername);
+  const usernameBlocked = withUsername && (availability.status === 'taken' || availability.status === 'checking');
 
   const submit = handleSubmit(async (values) => {
     setFormError(null);
-    if (availability.status === 'taken') return;
+    if (withUsername && availability.status === 'taken') return;
     try {
       await onSubmit(values);
     } catch (error) {
@@ -67,22 +73,24 @@ export function ProfileForm({ initial, currentUsername, submitLabel, onSubmit }:
 
   return (
     <View style={styles.form}>
-      <Animated.View entering={step(0)}>
-        <Controller
-          control={control}
-          name="username"
-          render={({ field, fieldState }) => (
-            <UsernameField
-              value={field.value}
-              onChange={field.onChange}
-              onBlur={field.onBlur}
-              onSubmit={() => firstNameRef.current?.focus()}
-              availability={availability}
-              error={fieldState.error?.message}
-            />
-          )}
-        />
-      </Animated.View>
+      {withUsername ? (
+        <Animated.View entering={step(0)}>
+          <Controller
+            control={control}
+            name="username"
+            render={({ field, fieldState }) => (
+              <UsernameField
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                onSubmit={() => firstNameRef.current?.focus()}
+                availability={availability}
+                error={fieldState.error?.message}
+              />
+            )}
+          />
+        </Animated.View>
+      ) : null}
 
       <Animated.View entering={step(1)} style={styles.row}>
         <View style={styles.half}>
@@ -136,7 +144,9 @@ export function ProfileForm({ initial, currentUsername, submitLabel, onSubmit }:
         <Controller
           control={control}
           name="dateOfBirth"
-          render={({ field, fieldState }) => <DateOfBirthField value={field.value} onChange={field.onChange} error={fieldState.error?.message} />}
+          render={({ field, fieldState }) => (
+            <DateOfBirthField value={field.value} onChange={field.onChange} error={fieldState.error?.message} />
+          )}
         />
       </Animated.View>
 
@@ -144,7 +154,9 @@ export function ProfileForm({ initial, currentUsername, submitLabel, onSubmit }:
         <Controller
           control={control}
           name="gender"
-          render={({ field, fieldState }) => <GenderSelector value={field.value} onChange={field.onChange} error={fieldState.error?.message} />}
+          render={({ field, fieldState }) => (
+            <GenderSelector value={field.value as Gender | null} onChange={field.onChange} error={fieldState.error?.message} />
+          )}
         />
       </Animated.View>
 

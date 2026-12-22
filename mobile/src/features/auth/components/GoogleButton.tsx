@@ -1,16 +1,12 @@
-import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
-import Svg, { Path } from "react-native-svg";
-import { PressableScale } from "@/components/common/PressableScale";
-import { TOUCH_TARGET, fonts } from "@/theme";
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
+import { PressableScale } from '@/components/common/PressableScale';
+import { TOUCH_TARGET, fonts } from '@/theme';
 
 type Props = { onPress: () => void; loading?: boolean; label?: string };
 
 /** "Continue with Google", in Google's own button style (white, the four-colour G). */
-export function GoogleButton({
-  onPress,
-  loading,
-  label = "Continue with Google",
-}: Props) {
+export function GoogleButton({ onPress, loading, label = 'Continue with Google' }: Props) {
   return (
     <PressableScale
       onPress={loading ? undefined : onPress}
@@ -26,10 +22,7 @@ export function GoogleButton({
           <ActivityIndicator color="#1f1f1f" />
         ) : (
           <>
-            <View
-              accessibilityElementsHidden
-              importantForAccessibility="no-hide-descendants"
-            >
+            <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
               <Svg width={20} height={20} viewBox="0 0 48 48">
                 <Path
                   fill="#EA4335"
@@ -61,22 +54,22 @@ const styles = StyleSheet.create({
   button: {
     minHeight: Math.max(TOUCH_TARGET, 54),
     borderRadius: 999,
-    backgroundColor: "#ffffff",
+    backgroundColor: '#ffffff',
     borderWidth: 1,
-    borderColor: "#dadce0",
-    justifyContent: "center",
+    borderColor: '#dadce0',
+    justifyContent: 'center',
     paddingHorizontal: 24,
-    shadowColor: "#28190a",
+    shadowColor: '#28190a',
     shadowOpacity: 0.08,
     shadowRadius: 10,
     shadowOffset: { width: 0, height: 4 },
     elevation: 2,
   },
   row: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
     gap: 12,
   },
-  label: { fontFamily: fonts.sansSemiBold, fontSize: 16, color: "#1f1f1f" },
+  label: { fontFamily: fonts.sansSemiBold, fontSize: 16, color: '#1f1f1f' },
 });

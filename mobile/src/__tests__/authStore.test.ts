@@ -16,6 +16,7 @@ const user = (overrides: Partial<User> = {}): User => ({
   dateOfBirth: null,
   gender: null,
   avatarUrl: null,
+  detailsConfirmed: false,
   isProfileComplete: false,
   createdAt: '2026-12-22T00:00:00.000Z',
   updatedAt: '2026-12-22T00:00:00.000Z',
@@ -46,7 +47,8 @@ beforeEach(() => {
   }) as typeof fetch;
 });
 
-const complete = user({ username: 'dev.user', dateOfBirth: '1995-04-12', gender: 'male', isProfileComplete: true });
+const confirmed = user({ dateOfBirth: '1995-04-12', gender: 'male', detailsConfirmed: true });
+const complete = user({ username: 'dev.user', dateOfBirth: '1995-04-12', gender: 'male', detailsConfirmed: true, isProfileComplete: true });
 
 describe('auth store', () => {
   it('starts signed out when nothing is saved', async () => {
@@ -54,17 +56,29 @@ describe('auth store', () => {
     expect(useAuthStore.getState().status).toBe('signedOut');
   });
 
-  it('signs in a new person, then finishes the profile', async () => {
+  it('signs in a new person: details from Google first, then the username', async () => {
     routes['POST /v1/auth/dev'] = () => ({ status: 200, body: { token: 't1', user: user(), isNew: true } });
     await useAuthStore.getState().signInWithGoogle();
-    expect(useAuthStore.getState().status).toBe('needsProfile');
+    expect(useAuthStore.getState().status).toBe('needsDetails');
     expect(await SecureStore.getItemAsync(SECURE_KEYS.session)).toBe('t1');
 
-    routes['PUT /v1/me/profile'] = (init) => {
+    routes['PUT /v1/me/details'] = (init) => {
       expect((init.headers as Record<string, string>).Authorization).toBe('Bearer t1');
+      return { status: 200, body: { user: confirmed } };
+    };
+    await useAuthStore.getState().saveDetails({ firstName: 'Dev', lastName: 'User', dateOfBirth: '1995-04-12', gender: 'male' });
+    expect(useAuthStore.getState().status).toBe('needsUsername');
+
+    // Back to the details and forward again loses nothing.
+    useAuthStore.getState().editDetails();
+    expect(useAuthStore.getState().status).toBe('needsDetails');
+    useAuthStore.setState({ status: 'needsUsername' });
+
+    routes['PUT /v1/me/username'] = (init) => {
+      expect(JSON.parse(String(init.body))).toEqual({ username: 'dev.user' });
       return { status: 200, body: { user: complete } };
     };
-    await useAuthStore.getState().saveProfile({ username: 'dev.user', firstName: 'Dev', lastName: 'User', dateOfBirth: '1995-04-12', gender: 'male' });
+    await useAuthStore.getState().saveUsername('dev.user');
     expect(useAuthStore.getState().status).toBe('signedIn');
   });
 
@@ -97,15 +111,16 @@ describe('auth store', () => {
   });
 
   it('shows a taken username on the field', async () => {
-    useAuthStore.setState({ status: 'needsProfile', token: 't1', user: user() });
-    routes['PUT /v1/me/profile'] = () => ({
+    useAuthStore.setState({ status: 'needsUsername', token: 't1', user: confirmed });
+    routes['PUT /v1/me/username'] = () => ({
       status: 409,
       body: { error: { code: 'USERNAME_TAKEN', message: 'That username is taken.', fields: { username: 'That username is taken.' } } },
     });
-    await expect(
-      useAuthStore.getState().saveProfile({ username: 'taken', firstName: 'Dev', lastName: 'User', dateOfBirth: '1995-04-12', gender: 'male' }),
-    ).rejects.toMatchObject({ code: 'USERNAME_TAKEN', fields: { username: 'That username is taken.' } });
-    expect(useAuthStore.getState().status).toBe('needsProfile');
+    await expect(useAuthStore.getState().saveUsername('taken')).rejects.toMatchObject({
+      code: 'USERNAME_TAKEN',
+      fields: { username: 'That username is taken.' },
+    });
+    expect(useAuthStore.getState().status).toBe('needsUsername');
   });
 
   it('logs out: ends the session on the server and forgets it here', async () => {

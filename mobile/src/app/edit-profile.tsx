@@ -28,6 +28,7 @@ export default function EditProfileScreen() {
           dateOfBirth: user.dateOfBirth ?? '',
           gender: user.gender,
         }}
+        withUsername
         currentUsername={user.username}
         submitLabel="Save changes"
         onSubmit={async (profile) => {

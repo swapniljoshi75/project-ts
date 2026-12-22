@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, useAnimatedStyle, useSharedValue, withTiming, ZoomIn } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import { Logo } from '@/components/brand/Logo';
-import { WallSurface } from '@/components/room/WallSurface';
+import { WhiteTheme, whitePalette } from '@/theme';
 import { SPLASH_MIN_MS } from '@/constants/app';
 import { LoadingDots } from './LoadingDots';
 
@@ -42,8 +42,8 @@ export function AnimatedSplash({ ready, holdForMinimum, onFinish }: Props) {
 
   return (
     <Animated.View style={[StyleSheet.absoluteFill, styles.layer, fade]} accessibilityLabel="touchstack is loading">
-      <WallSurface>
-        <View style={styles.center}>
+      <WhiteTheme>
+        <View style={[styles.center, { backgroundColor: whitePalette.page }]}>
           <Animated.View entering={ZoomIn.springify().damping(14).mass(0.8)}>
             <Logo size={64} />
           </Animated.View>
@@ -51,7 +51,7 @@ export function AnimatedSplash({ ready, holdForMinimum, onFinish }: Props) {
             <LoadingDots />
           </Animated.View>
         </View>
-      </WallSurface>
+      </WhiteTheme>
     </Animated.View>
   );
 }

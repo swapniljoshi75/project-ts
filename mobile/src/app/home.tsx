@@ -37,7 +37,13 @@ export default function HomeScreen() {
         <Text style={[styles.name, { color: palette.ink }]}>{name || `@${user?.username}`}</Text>
         <Text style={[styles.username, { color: palette.inkMuted }]}>@{user?.username}</Text>
         <View style={styles.edit}>
-          <Button label="Edit profile" variant="secondary" fullWidth={false} onPress={() => router.push('/edit-profile')} testID="edit-profile" />
+          <Button
+            label="Edit profile"
+            variant="secondary"
+            fullWidth={false}
+            onPress={() => router.push('/edit-profile')}
+            testID="edit-profile"
+          />
         </View>
       </Animated.View>
 
@@ -67,10 +73,31 @@ const styles = StyleSheet.create({
   top: { alignItems: 'center' },
   content: { paddingTop: 28 },
   profile: { alignItems: 'center' },
-  name: { fontFamily: fonts.serif, fontSize: 28, lineHeight: 34, marginTop: 26, textAlign: 'center' },
+  name: {
+    fontFamily: fonts.serif,
+    fontSize: 28,
+    lineHeight: 34,
+    marginTop: 26,
+    textAlign: 'center',
+  },
   username: { fontFamily: fonts.sansMedium, fontSize: 15, marginTop: 4 },
   edit: { marginTop: 18 },
-  empty: { marginTop: 40, borderWidth: 1.5, borderStyle: 'dashed', borderRadius: 24, paddingVertical: 40, paddingHorizontal: 28, alignItems: 'center' },
+  empty: {
+    marginTop: 40,
+    borderWidth: 1.5,
+    borderStyle: 'dashed',
+    borderRadius: 24,
+    paddingVertical: 40,
+    paddingHorizontal: 28,
+    alignItems: 'center',
+  },
   emptyTitle: { fontFamily: fonts.serif, fontSize: 22, textAlign: 'center' },
-  emptyBody: { fontFamily: fonts.sans, fontSize: 14.5, lineHeight: 21, marginTop: 8, textAlign: 'center', maxWidth: 260 },
+  emptyBody: {
+    fontFamily: fonts.sans,
+    fontSize: 14.5,
+    lineHeight: 21,
+    marginTop: 8,
+    textAlign: 'center',
+    maxWidth: 260,
+  },
 });
