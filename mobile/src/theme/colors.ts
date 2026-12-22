@@ -57,8 +57,8 @@ export type Palette = {
 
 export const lightPalette: Palette = {
   mode: 'light',
-  wall: '#ebe3d6',
-  page: '#ebe3d6',
+  wall: '#ffffff',
+  page: '#ffffff',
   paper: '#fbf8f3',
   cream: '#f5efe6',
   card: '#ffffff',

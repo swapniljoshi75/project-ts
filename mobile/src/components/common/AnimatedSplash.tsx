@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, useAnimatedStyle, useSharedValue, withTiming, ZoomIn } from 'react-native-reanimated';
+import { Platform, StyleSheet, Text, View } from 'react-native';
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import { Logo } from '@/components/brand/Logo';
-import { WhiteTheme, whitePalette } from '@/theme';
-import { SPLASH_MIN_MS } from '@/constants/app';
+import { WhiteTheme, fonts, whitePalette } from '@/theme';
+import { APP_TAGLINE, SPLASH_MIN_MS } from '@/constants/app';
 import { LoadingDots } from './LoadingDots';
 
 type Props = {
@@ -16,19 +16,39 @@ type Props = {
 };
 
 /**
- * The branded splash: the wall, the touchstack logo and a quiet loading
- * animation, shown at launch while the saved session is checked. For a
- * signed-in person it stays at least SPLASH_MIN_MS so it never flashes, then
- * fades into the app; signed-out people go on to the landing page at once.
+ * The same image, size and spot as the native launch screen (app.json,
+ * expo-splash-screen), so the hand-over is seamless: Android 12+ draws the
+ * icon at 288dp, iOS and older Android at imageWidth (220).
+ */
+const MARK = require('../../../assets/splash-icon.png');
+const MARK_SIZE = Platform.OS === 'android' ? 288 : 220;
+const EASE = Easing.bezier(0.22, 1, 0.36, 1);
+
+/**
+ * The branded splash. It starts exactly where the native launch screen ends
+ * (the "ts" mark on white), then the mark softly fades away while the
+ * touchstack wordmark is written in from left to right and the tagline and
+ * loading dots fade up. For a signed-in person it stays at least
+ * SPLASH_MIN_MS, then fades into the app.
  */
 export function AnimatedSplash({ ready, holdForMinimum, onFinish }: Props) {
   const [minTimePassed, setMinTimePassed] = useState(false);
+  const [logoWidth, setLogoWidth] = useState(0);
   const opacity = useSharedValue(1);
+  const mark = useSharedValue(0);
+  const write = useSharedValue(0);
+  const settle = useSharedValue(0);
 
   useEffect(() => {
     const timer = setTimeout(() => setMinTimePassed(true), SPLASH_MIN_MS);
     return () => clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    mark.value = withDelay(150, withTiming(1, { duration: 450, easing: EASE }));
+    write.value = withDelay(300, withTiming(1, { duration: 750, easing: Easing.inOut(Easing.cubic) }));
+    settle.value = withDelay(300, withTiming(1, { duration: 900, easing: EASE }));
+  }, [mark, write, settle]);
 
   useEffect(() => {
     if (ready && (minTimePassed || !holdForMinimum)) {
@@ -39,17 +59,37 @@ export function AnimatedSplash({ ready, holdForMinimum, onFinish }: Props) {
   }, [ready, minTimePassed, holdForMinimum, opacity, onFinish]);
 
   const fade = useAnimatedStyle(() => ({ opacity: opacity.value }));
+  const markStyle = useAnimatedStyle(() => ({
+    opacity: 1 - mark.value,
+    transform: [{ scale: 1 - 0.08 * mark.value }],
+  }));
+  const wordStyle = useAnimatedStyle(() => ({
+    opacity: Math.min(1, settle.value * 3),
+    transform: [{ translateY: 10 * (1 - settle.value) }],
+  }));
+  // A white sheet over the wordmark slides off to the right: the name is "written" in.
+  const coverStyle = useAnimatedStyle(() => ({ transform: [{ translateX: write.value * (logoWidth + 40) }] }));
+  const extrasStyle = useAnimatedStyle(() => ({ opacity: Math.max(0, (settle.value - 0.7) / 0.3) }));
 
   return (
     <Animated.View style={[StyleSheet.absoluteFill, styles.layer, fade]} accessibilityLabel="touchstack is loading">
       <WhiteTheme>
-        <View style={[styles.center, { backgroundColor: whitePalette.page }]}>
-          <Animated.View entering={ZoomIn.springify().damping(14).mass(0.8)}>
-            <Logo size={64} />
-          </Animated.View>
-          <Animated.View entering={FadeIn.delay(450).duration(400)} style={styles.dots}>
-            <LoadingDots />
-          </Animated.View>
+        <View style={[styles.fill, { backgroundColor: whitePalette.page }]}>
+          <View style={styles.center} pointerEvents="none">
+            <Animated.Image source={MARK} style={[{ width: MARK_SIZE, height: MARK_SIZE }, markStyle]} resizeMode="contain" />
+          </View>
+          <View style={styles.center}>
+            <Animated.View style={[styles.word, wordStyle]} onLayout={(e) => setLogoWidth(e.nativeEvent.layout.width)}>
+              <Logo size={64} tagline={false} />
+              <Animated.View style={[styles.cover, { backgroundColor: whitePalette.page }, coverStyle]} />
+            </Animated.View>
+            <Animated.View style={extrasStyle}>
+              <Text style={[styles.tagline, { color: whitePalette.ink }]}>{APP_TAGLINE.toUpperCase()}</Text>
+            </Animated.View>
+            <Animated.View style={[styles.dots, extrasStyle]}>
+              <LoadingDots />
+            </Animated.View>
+          </View>
         </View>
       </WhiteTheme>
     </Animated.View>
@@ -58,6 +98,10 @@ export function AnimatedSplash({ ready, holdForMinimum, onFinish }: Props) {
 
 const styles = StyleSheet.create({
   layer: { zIndex: 50 },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingBottom: 40 },
-  dots: { marginTop: 44 },
+  fill: { flex: 1 },
+  center: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
+  word: { overflow: 'hidden', paddingHorizontal: 12, paddingVertical: 14 },
+  cover: { position: 'absolute', top: 0, bottom: 0, left: -20, right: -20 },
+  tagline: { fontFamily: fonts.sansSemiBold, fontSize: 13, letterSpacing: 5.4, paddingLeft: 5, marginTop: 8 },
+  dots: { marginTop: 40, alignItems: 'center' },
 });
