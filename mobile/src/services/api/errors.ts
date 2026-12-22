@@ -20,11 +20,11 @@ const DEFAULT_MESSAGES: Record<AppErrorCode, string> = {
   INVALID_INPUT: 'Please check the details and try again.',
   UNAUTHENTICATED: 'Please sign in again.',
   INVALID_GOOGLE_TOKEN: 'Google sign-in could not be verified. Please try again.',
-  DEV_SIGN_IN_DISABLED: 'Development sign-in is turned off on the server.',
+  DEV_SIGN_IN_DISABLED: 'Sign-in isn’t available right now. Please try again later.',
   USERNAME_TAKEN: 'That username is taken.',
   NOT_FOUND: 'Not found.',
   SIGN_IN_CANCELLED: 'Sign-in was cancelled.',
-  GOOGLE_UNAVAILABLE: 'Google sign-in isn’t available on this device.',
+  GOOGLE_UNAVAILABLE: 'Google sign-in isn’t available right now. Please try again later.',
   UNKNOWN: 'Something went wrong. Please try again.',
 };
 

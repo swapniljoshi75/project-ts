@@ -2,7 +2,6 @@ import { StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useState } from 'react';
 import { Logo } from '@/components/brand/Logo';
-import { env } from '@/config/env';
 import { GoogleButton } from '@/features/auth/components/GoogleButton';
 import { getErrorMessage, isAppError } from '@/services/api/errors';
 import { useAuthStore } from '@/store/auth.store';
@@ -52,8 +51,6 @@ export function IntroCard({ wide }: Props) {
               <Text style={[styles.error, { color: brand.danger }]} accessibilityRole="alert">
                 {error}
               </Text>
-            ) : env.useDevSignIn ? (
-              <Text style={[styles.devNote, { color: palette.inkMuted }]}>Development build: signs in as a test account.</Text>
             ) : null}
           </View>
         </Card>
@@ -67,13 +64,6 @@ const styles = StyleSheet.create({
     fontFamily: fonts.sans,
     fontSize: 13,
     lineHeight: 18,
-    textAlign: 'center',
-    marginTop: 12,
-  },
-  devNote: {
-    fontFamily: fonts.sans,
-    fontSize: 12,
-    lineHeight: 17,
     textAlign: 'center',
     marginTop: 12,
   },

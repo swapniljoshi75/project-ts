@@ -23,7 +23,7 @@ function loadGoogle(): GoogleModule | null {
 
 function ready(): GoogleModule {
   const module = loadGoogle();
-  if (!module) throw new AppError('GOOGLE_UNAVAILABLE', 'Google sign-in needs a development build (npx expo run:android). Expo Go can’t use it.');
+  if (!module) throw new AppError('GOOGLE_UNAVAILABLE');
   if (!configured) {
     module.GoogleSignin.configure({
       webClientId: env.googleWebClientId,
@@ -49,7 +49,7 @@ export async function getGoogleTokens(): Promise<{ idToken: string; accessToken?
     const response = await GoogleSignin.signIn();
     if (!isSuccessResponse(response)) throw new AppError('SIGN_IN_CANCELLED');
     const idToken = response.data.idToken;
-    if (!idToken) throw new AppError('INVALID_GOOGLE_TOKEN', 'Google didn’t return an ID token. Check the Web client ID.');
+    if (!idToken) throw new AppError('INVALID_GOOGLE_TOKEN');
     const accessToken = await GoogleSignin.getTokens()
       .then((tokens) => tokens.accessToken)
       .catch(() => undefined);
@@ -58,7 +58,7 @@ export async function getGoogleTokens(): Promise<{ idToken: string; accessToken?
     if (error instanceof AppError) throw error;
     if (isErrorWithCode(error)) {
       if (error.code === statusCodes.SIGN_IN_CANCELLED || error.code === statusCodes.IN_PROGRESS) throw new AppError('SIGN_IN_CANCELLED');
-      if (error.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) throw new AppError('GOOGLE_UNAVAILABLE', 'Google Play services are missing or out of date.');
+      if (error.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) throw new AppError('GOOGLE_UNAVAILABLE', 'Please update Google Play services and try again.');
     }
     throw new AppError('UNKNOWN', 'Google sign-in failed. Please try again.', { cause: error });
   }

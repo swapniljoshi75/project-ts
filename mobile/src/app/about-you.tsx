@@ -1,7 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Screen } from '@/components/layout/Screen';
-import { Avatar } from '@/features/profile/components/Avatar';
 import { ProfileForm } from '@/features/profile/components/ProfileForm';
 import { useAuthStore } from '@/store/auth.store';
 import { fonts, usePalette } from '@/theme';
@@ -20,8 +19,6 @@ export default function AboutYouScreen() {
   return (
     <Screen>
       <Animated.View entering={FadeInDown.duration(450)} style={styles.intro}>
-        <Avatar name={user?.firstName || '?'} photoUrl={user?.avatarUrl} size={64} />
-        <Text style={[styles.step, { color: palette.inkMuted }]}>STEP 1 OF 2</Text>
         <Text style={[styles.title, { color: palette.ink }]} accessibilityRole="header">
           About you
         </Text>
@@ -61,12 +58,6 @@ export default function AboutYouScreen() {
 
 const styles = StyleSheet.create({
   intro: { marginTop: 20, marginBottom: 30, alignItems: 'flex-start' },
-  step: {
-    fontFamily: fonts.sansSemiBold,
-    fontSize: 11.5,
-    letterSpacing: 1.6,
-    marginTop: 26,
-  },
   title: {
     fontFamily: fonts.serif,
     fontSize: 32,

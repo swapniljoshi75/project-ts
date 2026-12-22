@@ -69,7 +69,6 @@ export default function ChooseUsernameScreen() {
       footer={<Button label="Continue" onPress={submit} loading={saving} disabled={!ready} testID="username-submit" />}
     >
       <Animated.View entering={FadeInDown.duration(450)} style={styles.intro}>
-        <Text style={[styles.step, { color: palette.inkMuted }]}>STEP 2 OF 2</Text>
         <Text style={[styles.title, { color: palette.ink }]} accessibilityRole="header">
           Pick a username
         </Text>
@@ -127,7 +126,6 @@ export default function ChooseUsernameScreen() {
 
 const styles = StyleSheet.create({
   intro: { marginTop: 8, marginBottom: 28 },
-  step: { fontFamily: fonts.sansSemiBold, fontSize: 11.5, letterSpacing: 1.6 },
   title: {
     fontFamily: fonts.serif,
     fontSize: 32,
