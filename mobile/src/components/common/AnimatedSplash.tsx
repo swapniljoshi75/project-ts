@@ -10,8 +10,8 @@ import { LoadingDots } from './LoadingDots';
 type Props = {
   /** True once the saved session has been checked. */
   ready: boolean;
-  /** Signed-in people: stay at least SPLASH_MIN_MS. Signed-out people go straight to the landing page. */
-  holdForMinimum: boolean;
+  /** Kept for callers; the splash now always stays SPLASH_MIN_MS so its animation is seen. */
+  holdForMinimum?: boolean;
   onFinish: () => void;
 };
 
@@ -28,10 +28,10 @@ const EASE = Easing.bezier(0.22, 1, 0.36, 1);
  * The branded splash. It starts exactly where the native launch screen ends
  * (the "ts" mark on white), then the mark softly fades away while the
  * touchstack wordmark is written in from left to right and the tagline and
- * loading dots fade up. For a signed-in person it stays at least
- * SPLASH_MIN_MS, then fades into the app.
+ * loading dots fade up. It stays at least SPLASH_MIN_MS for
+ * everyone, then fades into the app.
  */
-export function AnimatedSplash({ ready, holdForMinimum, onFinish }: Props) {
+export function AnimatedSplash({ ready, onFinish }: Props) {
   const [minTimePassed, setMinTimePassed] = useState(false);
   const [logoWidth, setLogoWidth] = useState(0);
   const opacity = useSharedValue(1);
@@ -51,12 +51,13 @@ export function AnimatedSplash({ ready, holdForMinimum, onFinish }: Props) {
   }, [mark, write, settle]);
 
   useEffect(() => {
-    if (ready && (minTimePassed || !holdForMinimum)) {
+    // Everyone sees the whole animation (it ends at ~1.2s), then a short hold.
+    if (ready && minTimePassed) {
       opacity.value = withTiming(0, { duration: 380 }, (done) => {
         if (done) scheduleOnRN(onFinish);
       });
     }
-  }, [ready, minTimePassed, holdForMinimum, opacity, onFinish]);
+  }, [ready, minTimePassed, opacity, onFinish]);
 
   const fade = useAnimatedStyle(() => ({ opacity: opacity.value }));
   const markStyle = useAnimatedStyle(() => ({

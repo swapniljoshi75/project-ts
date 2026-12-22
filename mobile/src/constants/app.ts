@@ -10,4 +10,4 @@ export const MIN_AGE_YEARS = 13;
 export const OLDEST_BIRTH_YEAR = 1900;
 
 /** A signed-in person sees the splash at least this long, so it never just flashes. */
-export const SPLASH_MIN_MS = 1400;
+export const SPLASH_MIN_MS = 2000;
