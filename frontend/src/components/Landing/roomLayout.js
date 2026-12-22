@@ -40,8 +40,8 @@ export const TABLET = 640;
  */
 const STACK = {
   // heading: the heading and the button under it, together.
-  phone: { logoTop: 28, logo: 118, heading: 164 },
-  tablet: { logoTop: 40, logo: 170, heading: 186 },
+  phone: { logoTop: 28, logo: 106, heading: 144 },
+  tablet: { logoTop: 40, logo: 158, heading: 168 },
   /** Bare wall between the button and the top of the sunflower. */
   furnitureGap: 6,
 };

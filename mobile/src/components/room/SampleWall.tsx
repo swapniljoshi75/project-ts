@@ -8,7 +8,7 @@ import { WallItem, type WallItemData } from './WallItem';
 export type Wall = { width: number; height: number; items: WallItemData[] };
 
 /** One strip scrolls by every 90 seconds, as on the web. */
-const STRIP_DURATION_MS = 90_000;
+const STRIP_DURATION_MS = 70_000;
 
 type Props = {
   /** Width of the screen. */

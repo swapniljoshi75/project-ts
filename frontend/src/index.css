@@ -450,7 +450,7 @@ html.lamp-dark body { background: #1f1f21; }
   to { transform: translateX(calc(-1 * var(--strip))); }
 }
 .wall-scroll {
-  animation: wall-scroll 90s linear infinite;
+  animation: wall-scroll 70s linear infinite;
   will-change: transform;
 }
 
