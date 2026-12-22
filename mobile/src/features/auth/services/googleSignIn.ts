@@ -60,7 +60,11 @@ export async function getGoogleTokens(): Promise<{ idToken: string; accessToken?
       if (error.code === statusCodes.SIGN_IN_CANCELLED || error.code === statusCodes.IN_PROGRESS) throw new AppError('SIGN_IN_CANCELLED');
       if (error.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) throw new AppError('GOOGLE_UNAVAILABLE', 'Please update Google Play services and try again.');
     }
-    throw new AppError('UNKNOWN', 'Google sign-in failed. Please try again.', { cause: error });
+    // Development builds name the cause, e.g. DEVELOPER_ERROR (code 10) when the
+    // Android OAuth client's package name or SHA-1 doesn't match this build.
+    if (__DEV__) console.warn('Google sign-in failed', error);
+    const code = __DEV__ && isErrorWithCode(error) ? ` (${error.code})` : '';
+    throw new AppError('UNKNOWN', `Google sign-in failed. Please try again.${code}`, { cause: error });
   }
 }
 
