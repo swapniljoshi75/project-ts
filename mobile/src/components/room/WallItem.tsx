@@ -35,7 +35,7 @@ const TAPE_COLORS = ['#e9cf9a', '#e7b1a4', '#bcd3c6', '#cfc4e6', '#f1d77e', '#d8
 const INK = '#3a2f28';
 
 function photo(src: string | undefined) {
-  const name = src?.match(/([^/]+)\.(?:jpg|png)$/)?.[1];
+  const name = src?.match(/([^/]+)\.jpg$/)?.[1];
   return name ? WALL_PHOTOS[name] : undefined;
 }
 
