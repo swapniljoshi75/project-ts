@@ -61,13 +61,13 @@ export function Landing() {
   const fit = useWallFit(mainRef);
   const { wall, scale, copies, pad, roomScale, floorLift, cardBottom } = fit;
 
-  // Tablets and desktops (640px and up) tuck the welcome card into the
-  // bottom-right corner. Phones stack it instead: logo on top, then the
-  // photos, then the heading and the button (the same layout as the app).
+  // Wide screens tuck the welcome card into the bottom-right corner. Smaller
+  // screens stack it instead: logo on top, then the photos, then the heading
+  // and the button (the same layout as the mobile app).
   return (
     <main
       ref={mainRef}
-      className={`${lampOn ? 'lamp-dark' : ''} wall-warm relative flex min-h-0 flex-1 items-center justify-center overflow-hidden pb-[var(--card-bottom)] sm:items-end sm:justify-end sm:pr-[4vw] lg:pb-10`}
+      className={`${lampOn ? 'lamp-dark' : ''} wall-warm relative flex min-h-0 flex-1 items-center justify-center overflow-hidden pb-[var(--card-bottom)] lg:items-end lg:justify-end lg:pr-[4vw] lg:pb-10`}
       style={{ '--room-scale': roomScale, '--floor-lift': `${floorLift}px`, '--card-bottom': `${cardBottom}px`, '--couch-cut': fit.couchCut }}
     >
       {/* Sample wall: photos of life moments, quotes, notes and stickers, scrolling sideways. Decorative only. */}

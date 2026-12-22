@@ -7,8 +7,8 @@ import { buildWall } from './wallItems';
  * phone view and the app lay out the room with exactly the same numbers.
  *
  * Wide screens (>= WIDE_SCREEN): 3 rows of large photos, card in the corner.
- * Web tablets (TABLET up to WIDE_SCREEN): the same desktop-like layout, with 4 rows.
- * Phones (tablets too in the app) stack everything, with no card:
+ * Medium screens (web only, TABLET up to WIDE_SCREEN): 5 rows of photos, the card centered.
+ * Smaller screens (phones; tablets too in the app) stack everything, with no card:
  *   the logo at the top, 4 rows of photos, then the "Every moment deserves…"
  *   heading and the main button on the bare wall, the furniture and the floor.
  */
@@ -18,6 +18,7 @@ export const WALLS = {
   // The wide wall is one strip of 12 columns, using the first 16 regular photos.
   wide: buildWall(3, { columns: 12, small: true, photoLimit: 16 }),
   four: buildWall(4),
+  five: buildWall(5),
 };
 
 /** How far the couch back rises above the bottom of the screen, in room-scene units (see Room.jsx). */
@@ -62,13 +63,21 @@ export function layoutRoom(w, h, { floorMin = FLOOR_MIN, stackBelow = TABLET } =
   const roomScale = Math.min(0.6, h / 1500, Math.max(0.3, w / 2400));
   const bottomGap = Math.max(BOTTOM_GAP, h * 0.035);
 
-  // Desktop, and on the web tablets too (desktop-like, with 4 rows): photos
-  // above the couch, the card in the bottom-right corner.
-  if (w >= WIDE_SCREEN || w >= stackBelow) {
+  if (w >= WIDE_SCREEN) {
     const pad = Math.round(Math.min(16, Math.max(8, h * 0.012)));
-    const wall = w >= WIDE_SCREEN ? WALLS.wide : WALLS.four;
+    const wall = WALLS.wide;
     const scale = (h - COUCH_TOP * roomScale - bottomGap - pad) / wall.height;
-    return finish({ stacked: false, w, wall, scale, pad, roomScale, couchCut: COUCH_CUT.wide, floorLift: 0, floorHeight: 120 * roomScale, cardBottom: w >= WIDE_SCREEN ? 300 * roomScale : FURNITURE_TOP * roomScale + 16 });
+    return finish({ stacked: false, w, wall, scale, pad, roomScale, couchCut: COUCH_CUT.wide, floorLift: 0, floorHeight: 120 * roomScale, cardBottom: 300 * roomScale });
+  }
+
+  if (w >= stackBelow) {
+    // Medium screens: 5 rows of photos above the furniture, the card centered over them.
+    const floorLift = Math.max(0, floorMin - 120 * roomScale);
+    const pad = 20;
+    const wall = WALLS.five;
+    const scale = (h - floorLift - FURNITURE_TOP * roomScale - 10 - pad) / wall.height;
+    const cardBottom = 300 * roomScale + Math.max(0, 66 - 120 * roomScale);
+    return finish({ stacked: false, w, wall, scale, pad, roomScale, couchCut: COUCH_CUT.wide, floorLift, floorHeight: 120 * roomScale + floorLift, cardBottom });
   }
 
   // Stacked: logo, 4 rows of photos, heading and button, furniture, floor.
