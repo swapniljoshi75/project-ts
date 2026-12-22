@@ -11,7 +11,7 @@ import { WALL_PHOTOS } from './wallPhotos';
  */
 export type WallItemData = {
   id: string;
-  type: 'polaroid' | 'print' | 'frame' | 'quote' | 'note' | 'tickets' | 'strip';
+  type: 'polaroid' | 'print' | 'frame' | 'art' | 'quote' | 'note' | 'tickets' | 'strip';
   x: number;
   y: number;
   w: number;
@@ -26,6 +26,7 @@ export type WallItemData = {
   byline?: string;
   size?: number;
   wash?: boolean;
+  cutout?: boolean;
   bg?: string;
   text?: string[];
   sticker?: { kind?: 'pill' | 'heart'; text?: string; color?: string; corner?: 'br' | 'bl' | 'tr' | 'tl'; tilt?: number };
@@ -144,7 +145,18 @@ function Sticker({ sticker }: { sticker: WallItemData['sticker'] }) {
   );
 }
 
-const VIEWS = { polaroid: Polaroid, print: Print, frame: Print, quote: Quote, note: Note } as const;
+/** Quote art: posters hang as unframed prints; the hexagon is a cut-out with no card behind it. */
+function Art({ item }: { item: WallItemData }) {
+  const source = photo(item.src);
+  return (
+    <View style={[item.cutout ? null : styles.shadow, { width: item.w, height: item.h }]}>
+      {source ? <Image source={source} style={{ width: '100%', height: '100%' }} resizeMode={item.cutout ? 'contain' : 'cover'} /> : null}
+      <Extras item={item} />
+    </View>
+  );
+}
+
+const VIEWS = { polaroid: Polaroid, print: Print, frame: Print, art: Art, quote: Quote, note: Note } as const;
 
 export const WallItem = memo(function WallItem({ item, itemScale }: { item: WallItemData; itemScale: number }) {
   const View_ = VIEWS[item.type as keyof typeof VIEWS];
