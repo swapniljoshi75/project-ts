@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { View } from 'react-native';
 import Animated, { Easing, cancelAnimation, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 // The same wall layout the web landing page hangs (single source of truth).
-import { ITEM_SCALE } from '../../../../src/components/Landing/wallItems';
+import { ITEM_SCALE } from '../../../../frontend/src/components/Landing/wallItems';
 import { WallItem, type WallItemData } from './WallItem';
 
 export type Wall = { width: number; height: number; items: WallItemData[] };

@@ -110,5 +110,5 @@ mobile/
 ```
 
 The session token lives only in SecureStore (Keychain / Keystore). The landing page's wall is
-shared with the web app (`../src/components/Landing/`, `../public/wall`), which `metro.config.js`
+shared with the web app (`../frontend/src/components/Landing/`, `../frontend/public/wall`), which `metro.config.js`
 lets Metro read.
