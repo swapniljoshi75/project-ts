@@ -157,7 +157,8 @@ const BIG_ROWS = [0, 2, 1, 4, 3];
  * repeats this strip and slides it sideways for an endless horizontal scroll.
  */
 export function buildWall(rows, { columns = Infinity, small = false, photoLimit = PHOTOS.length } = {}) {
-  const pools = { photo: PHOTOS.slice(0, photoLimit), big: [...BIG_PHOTOS], quote: [...QUOTES], small: [...SMALL_PHOTOS] };
+  // Regular photos past photoLimit join the small pool, so no photo goes unused.
+  const pools = { photo: PHOTOS.slice(0, photoLimit), big: [...BIG_PHOTOS], quote: [...QUOTES], small: [...SMALL_PHOTOS, ...PHOTOS.slice(photoLimit)] };
   const smallColumns = Math.floor(columns / 3);
   const fitted = [];
   for (let c = 0; c < columns; c++) {
@@ -165,7 +166,8 @@ export function buildWall(rows, { columns = Infinity, small = false, photoLimit 
     if (kind === 'photo' && small) {
       // Share the small photos evenly between the remaining small columns.
       const left = smallColumns - fitted.filter((f) => f.small).length;
-      const take = Math.ceil(pools.small.length / Math.max(1, left));
+      // Every small column gets a full set of `rows` items, so none leaves a gap.
+      const take = Math.min(rows, Math.ceil(pools.small.length / Math.max(1, left)));
       if (!take) break;
       fitted.push({ col: pools.small.splice(0, take).map((item) => ({ ...item, small: true })), key: c, small: true });
       continue;
