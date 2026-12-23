@@ -42,7 +42,7 @@ export default function TabsLayout() {
       <ConfirmDialog
         visible={confirming}
         title="Log out?"
-        message="Your profile stays safe. Sign in with Google again any time to come back."
+        message="Are you sure you want to log out?"
         confirmLabel="Log out"
         destructive
         loading={leaving}

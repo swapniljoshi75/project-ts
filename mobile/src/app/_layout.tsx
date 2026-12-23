@@ -44,8 +44,8 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
-      {/* Dark text on the white app; light only on the landing page in the evening. */}
-      <StatusBar style={status === 'signedOut' && palette.mode === 'dark' ? 'light' : 'dark'} />
+      {/* Dark text in daylight; light on the landing page and the tabs in the evening. */}
+      <StatusBar style={(status === 'signedOut' || status === 'signedIn') && palette.mode === 'dark' ? 'light' : 'dark'} />
       {restoring ? null : (
         <Stack
           screenOptions={{
