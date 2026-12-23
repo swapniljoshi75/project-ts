@@ -57,8 +57,8 @@ export type Palette = {
 
 export const lightPalette: Palette = {
   mode: 'light',
-  wall: '#f5f1eb',
-  page: '#f5f1eb',
+  wall: '#f4f5f7',
+  page: '#f4f5f7',
   paper: '#fbf8f3',
   cream: '#f5efe6',
   card: '#ffffff',
@@ -77,11 +77,11 @@ export const lightPalette: Palette = {
   scrim: 'rgba(30, 18, 8, 0.45)',
 };
 
-/** The app outside the landing page: clean white, with the same ink and accent. */
+/** The app outside the landing page: the same cool-mist page, white cards, the same ink and accent. */
 export const whitePalette: Palette = {
   ...lightPalette,
-  wall: '#ffffff',
-  page: '#ffffff',
+  wall: '#f4f5f7',
+  page: '#f4f5f7',
   paper: '#ffffff',
   cream: '#f7f4ef',
   card: '#ffffff',
