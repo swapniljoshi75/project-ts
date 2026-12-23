@@ -159,6 +159,14 @@ export function buildWall(rows) {
   return { ...packSideways(items), height };
 }
 
+/** On the 4-row wall (phones and the app) the regular photos hang a little bigger. */
+const PHOTO_GROW = 1.12;
+const enlarge = (item) => ({
+  ...item,
+  w: Math.round(item.w * PHOTO_GROW),
+  ...(item.h ? { h: Math.round(item.h * PHOTO_GROW) } : {}),
+});
+
 function fillColumns(rows) {
   const pools = { photo: [...PHOTOS], big: [...BIG_PHOTOS], quote: [...QUOTES] };
   const fitted = [];
@@ -168,7 +176,7 @@ function fillColumns(rows) {
     if (special && !pools[kind].length) break;
     const need = rows - special;
     if (pools.photo.length < need) break;
-    const col = pools.photo.splice(0, need);
+    const col = pools.photo.splice(0, need).map(enlarge);
     if (special) {
       const at = (kind === 'big' ? BIG_ROWS : QUOTE_ROWS)[Math.floor(c / 3) % 5] % (col.length + 1);
       col.splice(at, 0, pools[kind].shift());
