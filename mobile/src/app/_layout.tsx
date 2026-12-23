@@ -64,7 +64,7 @@ export default function RootLayout() {
             <Stack.Screen name="choose-username" options={{ animation: 'slide_from_right' }} />
           </Stack.Protected>
           <Stack.Protected guard={status === 'signedIn'}>
-            <Stack.Screen name="home" />
+            <Stack.Screen name="(tabs)" />
           </Stack.Protected>
         </Stack>
       )}
