@@ -19,7 +19,7 @@ export const TAB_BAR_HEIGHT = 60;
 
 /**
  * The bottom tab bar: white, with a hairline on top. The active tab is in the
- * brand colour with a short line under it.
+ * brand colour.
  */
 export function AppTabBar({ state, navigateToTab }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
@@ -43,7 +43,6 @@ export function AppTabBar({ state, navigateToTab }: BottomTabBarProps) {
           >
             <Icon size={24} color={color} strokeWidth={focused ? 2.3 : 1.9} />
             <Text style={[styles.label, { color, fontFamily: focused ? fonts.sansSemiBold : fonts.sansMedium }]}>{tab.label}</Text>
-            <View style={[styles.mark, { opacity: focused ? 1 : 0 }]} />
           </Pressable>
         );
       })}
@@ -60,5 +59,4 @@ const styles = StyleSheet.create({
   },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 3, paddingTop: 6 },
   label: { fontSize: 11.5, letterSpacing: 0.2 },
-  mark: { width: 18, height: 2.5, borderRadius: 2, backgroundColor: brand.accent, marginTop: 2 },
 });
