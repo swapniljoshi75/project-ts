@@ -10,7 +10,7 @@ export const WALL_PHOTOS: Record<string, number> = {
   'family-sea': require('../../../../frontend/public/wall/family-sea.jpg'),
   'family-sunset': require('../../../../frontend/public/wall/family-sunset.jpg'),
   'friends-sunset': require('../../../../frontend/public/wall/friends-sunset.jpg'),
-  'golden-hour': require('../../../../frontend/public/wall/golden-hour.jpg'),
+  'sunny-park': require('../../../../frontend/public/wall/sunny-park.jpg'),
   'graduation': require('../../../../frontend/public/wall/graduation.jpg'),
   'heart-hands': require('../../../../frontend/public/wall/heart-hands.jpg'),
   'hiker-lake': require('../../../../frontend/public/wall/hiker-lake.jpg'),

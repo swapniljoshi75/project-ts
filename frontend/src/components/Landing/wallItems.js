@@ -54,7 +54,7 @@ const PHOTOS = [
   { type: 'print', src: photo('graduation'), w: 150, h: 120, tape: 3, sticker: { kind: 'pill', text: 'we did it!', color: '#e0a43c', corner: 'bl', tilt: -8 } },
   { type: 'polaroid', src: photo('art-day'), w: 130, caption: 'art day' },
   { type: 'frame', src: photo('baby-first-bite'), w: 130, h: 150, finish: 'white' },
-  { type: 'print', src: photo('golden-hour'), w: 150, h: 110, tape: 1 },
+  { type: 'print', src: photo('sunny-park'), w: 150, h: 110, tape: 1 },
   { type: 'print', src: photo('sunny-smile'), w: 140, h: 150, pin: '#c9584f' },
 ];
 
@@ -139,7 +139,7 @@ const WIDE_COLUMNS = [
   ['old-friends', 'family-sea', 'big-win'],
   ['heart-hands', ENJOY, 'little-champ'],
   ['art-day', 'hiker-lake', 'graduation'],
-  ['baby-first-bite', 'golden-hour', 'sunny-smile'],
+  ['baby-first-bite', 'sunny-park', 'sunny-smile'],
 ].map((col) => col.map((item) => (typeof item === 'string' ? BY_NAME[item] : item)));
 
 /**

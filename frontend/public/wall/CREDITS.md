@@ -26,7 +26,7 @@ All images are free photos from [Unsplash](https://unsplash.com), used under the
 | family-sea.jpg | photo-1559734840-f9509ee5677f |
 | baby-first-bite.jpg | photo-1491013516836-7db643ee125a |
 | graduation.jpg | photo-1627556704290-2b1f5853ff78 |
-| golden-hour.jpg | photo-1544005313-94ddf0286df2 |
+| sunny-park.jpg | photo-1513097633097-329a3a64e0d4 |
 | little-champ.jpg | photo-1471286174890-9c112ffca5b4 |
 | old-friends.jpg | photo-1517486808906-6ca8b3f04846 |
 | sunny-smile.jpg | photo-1492562080023-ab3db95bfbce |
