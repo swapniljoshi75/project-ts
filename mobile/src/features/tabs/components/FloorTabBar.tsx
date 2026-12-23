@@ -29,8 +29,9 @@ const ON = '#fff7ec';
 const OFF = 'rgba(255, 240, 222, 0.62)';
 
 /**
- * The tab bar is the landing page's wooden floor, split into four boards:
- * Home, Create, Friends and Profile. The chosen board is lit and underlined.
+ * The tab bar is the landing page's wooden floor with four tabs on it:
+ * Home, Create, Friends and Profile, straight on the floor. The active tab
+ * is brighter, with a short red line under it.
  */
 export function FloorTabBar({ state, navigateToTab }: BottomTabBarProps) {
   const { floorHeight } = useTabFloorHeight();
@@ -38,7 +39,7 @@ export function FloorTabBar({ state, navigateToTab }: BottomTabBarProps) {
 
   return (
     <View style={{ height: floorHeight }}>
-      <Floor height={floorHeight} sections={TABS.length}>
+      <Floor height={floorHeight} sections={1}>
         <View style={[styles.row, { paddingBottom: insets.bottom }]}>
           {state.routes.map((route, index) => {
             const tab = TABS.find((t) => t.name === route.name);
@@ -55,7 +56,6 @@ export function FloorTabBar({ state, navigateToTab }: BottomTabBarProps) {
                 style={({ pressed }) => [styles.tab, pressed && { opacity: 0.7 }]}
                 testID={`tab-${tab.name}`}
               >
-                {focused && <View style={styles.glow} />}
                 <Icon size={24} color={focused ? ON : OFF} strokeWidth={focused ? 2.3 : 1.9} />
                 <Text style={[styles.label, { color: focused ? ON : OFF, fontFamily: focused ? fonts.sansSemiBold : fonts.sansMedium }]}>{tab.label}</Text>
                 <View style={[styles.mark, { opacity: focused ? 1 : 0 }]} />
@@ -71,14 +71,6 @@ export function FloorTabBar({ state, navigateToTab }: BottomTabBarProps) {
 const styles = StyleSheet.create({
   row: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, flexDirection: 'row' },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 4, paddingTop: 6 },
-  glow: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: 'rgba(255, 214, 160, 0.12)',
-  },
   label: { fontSize: 11.5, letterSpacing: 0.3 },
   mark: { width: 18, height: 2.5, borderRadius: 2, backgroundColor: '#e4502a', marginTop: 2 },
 });
