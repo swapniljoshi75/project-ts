@@ -8,6 +8,14 @@ import { fonts } from '@/theme';
 // The same floor height as the landing page (single source of truth).
 import { APP_LAYOUT, layoutRoom } from '../../../../../frontend/src/components/Landing/roomLayout';
 
+/** Height of the floor tab bar, safe area included. Shared with the furniture standing on it. */
+export function useTabFloorHeight() {
+  const { width, height } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const layout = layoutRoom(width, height - insets.top - insets.bottom, APP_LAYOUT);
+  return { floorHeight: Math.max(64, layout.floorHeight) + insets.bottom, layout };
+}
+
 type BottomTabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
 
 export const TABS: { name: string; label: string; icon: LucideIcon }[] = [
@@ -25,10 +33,8 @@ const OFF = 'rgba(255, 240, 222, 0.62)';
  * Home, Create, Friends and Profile. The chosen board is lit and underlined.
  */
 export function FloorTabBar({ state, navigateToTab }: BottomTabBarProps) {
-  const { width, height } = useWindowDimensions();
+  const { floorHeight } = useTabFloorHeight();
   const insets = useSafeAreaInsets();
-  const layout = layoutRoom(width, height - insets.top - insets.bottom, APP_LAYOUT);
-  const floorHeight = Math.max(64, layout.floorHeight) + insets.bottom;
 
   return (
     <View style={{ height: floorHeight }}>
