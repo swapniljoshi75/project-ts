@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Tabs } from 'expo-router';
 import { LogOut } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -7,18 +7,17 @@ import { Logo } from '@/components/brand/Logo';
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import { IconButton } from '@/components/common/IconButton';
 import { WallSurface } from '@/components/room/WallSurface';
-import { FloorTabBar, useTabFloorHeight } from '@/features/tabs/components/FloorTabBar';
+import { AppTabBar } from '@/features/tabs/components/AppTabBar';
 import { useAuthStore } from '@/store/auth.store';
 
 /**
- * The signed-in app: the landing page's room with an empty wall (photos come
- * later). Its floor is the tab bar: Home, Create, Friends and Profile, all
- * blank for now. The
- * small wordmark sits top left and log out top right on every tab.
+ * The signed-in app: the landing page's wall, empty for now (photos come
+ * later), above a white tab bar: Home, Create, Friends and Profile, all
+ * blank for now. The small wordmark sits top left and log out top right.
  */
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
-  const { layout } = useTabFloorHeight();
+  const tablet = useWindowDimensions().width >= 600;
   const signOut = useAuthStore((state) => state.signOut);
   const [confirming, setConfirming] = useState(false);
   const [leaving, setLeaving] = useState(false);
@@ -26,10 +25,10 @@ export default function TabsLayout() {
   return (
     <WallSurface vignette={false}>
       <View pointerEvents="none" style={[styles.logo, { top: insets.top + 10 }]}>
-        <Logo size={layout.tablet ? 40 : 32} tagline={false} />
+        <Logo size={tablet ? 40 : 32} tagline={false} />
       </View>
       <Tabs
-        tabBar={(props) => <FloorTabBar {...props} />}
+        tabBar={(props) => <AppTabBar {...props} />}
         screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: 'transparent' } }}
       >
         <Tabs.Screen name="home" />
