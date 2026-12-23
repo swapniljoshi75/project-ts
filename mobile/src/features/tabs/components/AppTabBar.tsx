@@ -33,7 +33,7 @@ export function AppTabBar({ state, navigateToTab }: BottomTabBarProps) {
         {
           height: TAB_BAR_HEIGHT + insets.bottom,
           paddingBottom: insets.bottom,
-          backgroundColor: dark ? '#262628' : '#ffffff',
+          backgroundColor: dark ? '#222428' : '#ffffff',
           borderTopColor: dark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(43, 36, 32, 0.12)',
         },
       ]}

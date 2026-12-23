@@ -8,7 +8,7 @@ export function Logo({ className = '' }) {
           <path d="M4 34 C100 14 250 6 396 10 C392 13 380 14 360 14 C250 15 110 24 4 34 Z" fill="#e4502a" />
         </svg>
       </div>
-      <div className="mt-5 pl-[0.42em] text-[11px] font-semibold tracking-[0.42em] text-ink uppercase sm:mt-7 sm:text-[13px]">
+      <div className="logo-tagline mt-5 pl-[0.42em] text-[11px] font-semibold tracking-[0.42em] text-ink uppercase sm:mt-7 sm:text-[13px]">
         a wall of moments
       </div>
     </div>
